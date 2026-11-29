@@ -1,0 +1,9 @@
+---
+layout: base.njk
+pagination:
+  data: journal.months
+  size: 1
+  alias: month
+permalink: "archive-{{ month.key }}.html"
+---
+<h1>{{ month.key }} 归档</h1>{% for issue in month.days %}<section><div class="rule"><h2>{{ issue.date }}</h2></div>{% set entries=issue.papers %}{% include "list.njk" %}<details class="usage"><summary>当日用量与余额</summary><p>{{ issue.usage }}</p></details></section>{% endfor %}

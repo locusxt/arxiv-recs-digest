@@ -1,0 +1,9 @@
+---
+layout: base.njk
+pagination:
+  data: journal.topics
+  size: 1
+  alias: topic
+permalink: "topic-{{ topic.id }}.html"
+---
+<h1>{{ topic.name }}</h1><p>{{ topic.posts.length }} 篇文章</p>{% set entries=topic.posts %}{% include "list.njk" %}

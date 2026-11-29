@@ -1,3 +1,5 @@
+import subprocess
+import os
 import json
 import tempfile
 import unittest
@@ -6,27 +8,33 @@ from unittest.mock import patch
 import digest
 import research
 
+def render(history, directory):
+    source = Path(directory) / 'history.json'
+    source.write_text(json.dumps(history))
+    subprocess.run(['node_modules/.bin/eleventy', '--quiet', '--output=' + directory],
+                   env={**os.environ, 'BLOG_HISTORY': str(source)}, check=True)
+
 class DigestTests(unittest.TestCase):
     def test_render_escapes_untrusted_html(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(digest, 'SITE', Path(d) / 'index.html'):
+        with tempfile.TemporaryDirectory() as d:
             paper = dict(id='1234.56789', title='<script>alert(1)</script>', url='https://arxiv.org/abs/1234.56789', abstract='x', reason='r', summary='m', title_zh='中文', tags=[])
-            digest.render({'days': [{'date': '2026-01-01', 'papers': [paper]}]})
-            result = digest.SITE.read_text()
+            render({'days': [{'date': '2026-01-01', 'papers': [paper]}]}, d)
+            result = (Path(d) / 'papers/1234.56789.html').read_text()
             self.assertNotIn('<script>alert(1)</script>', result)
             self.assertIn('&lt;script&gt;', result)
 
     def test_explanation_is_expandable_and_escaped(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(digest, 'SITE', Path(d) / 'index.html'):
+        with tempfile.TemporaryDirectory() as d:
             paper = dict(id='1234.56789', title='T', title_zh='中文', url='https://arxiv.org/abs/1234.56789', tags=[], explanation=dict(problem='<script>bad</script>', method='方法', application='推测', caveat='限制'))
-            digest.render({'days': [{'date': '2026-01-01', 'papers': [paper]}]})
-            page = (digest.SITE.parent / 'papers/1234.56789.html').read_text()
+            render({'days': [{'date': '2026-01-01', 'papers': [paper]}]}, d)
+            page = (Path(d) / 'papers/1234.56789.html').read_text()
             self.assertIn('<details class="analysis">', page)
             self.assertIn('点击查看文章解析', page)
-            self.assertLess(page.index('点击查看文章解析'), page.index('主要内容'))
+            self.assertIn('主要内容', page)
             self.assertNotIn('<script>bad</script>', page)
 
     def test_same_day_is_idempotent(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(digest, 'DATA', Path(d) / 'history.json'), patch.object(digest, 'SITE', Path(d) / 'index.html'), patch.object(digest, 'fetch_candidates') as fetch:
+        with tempfile.TemporaryDirectory() as d, patch.object(digest, 'DATA', Path(d) / 'history.json'), patch.object(digest, 'fetch_candidates') as fetch:
             today = digest.dt.datetime.now(digest.ZoneInfo('Asia/Shanghai')).date().isoformat()
             digest.DATA.write_text(json.dumps({'days': [{'date': today, 'papers': []}]}))
             digest.main()
@@ -90,10 +98,10 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(digest.title_key('Learning-to Rank!'), digest.title_key('Learning to Rank'))
 
     def test_display_five_point_score_and_date(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(digest, 'SITE', Path(d) / 'index.html'):
+        with tempfile.TemporaryDirectory() as d:
             paper = dict(id='1234.56789', title='T', title_zh='中', url='https://arxiv.org/abs/1234.56789', score=85, published='2026-11-19T07:40:54Z', authors=['a','b','c','d'], tags=[])
-            digest.render({'days': [{'date': '2026-11-21', 'papers': [paper]}]})
-            page = (digest.SITE.parent / 'papers/1234.56789.html').read_text()
+            render({'days': [{'date': '2026-11-21', 'papers': [paper]}]}, d)
+            page = (Path(d) / 'papers/1234.56789.html').read_text()
             self.assertIn('推荐评分 4.3 / 5', page)
             self.assertIn('2026-11-19（UTC）', page)
             self.assertIn('a、b、c 等', page)

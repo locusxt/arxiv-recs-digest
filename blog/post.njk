@@ -1,0 +1,14 @@
+---
+layout: base.njk
+pagination:
+  data: journal.posts
+  size: 1
+  alias: p
+permalink: "papers/{{ p.id }}.html"
+root: ../
+---
+<article class="reading"><div class="byline"><a href="../topic-{{ p.topic_id }}.html">{{ p.topic }}</a><time>{{ p.day }}</time></div><h1>{{ p.heading }}</h1><p class="english">{{ p.title }}</p>
+<p class="rating">推荐评分 {{ p.rating or '—' }} / 5</p><p class="credits">{{ p.authors_short }}{% if p.institutions.length %} · {{ p.institutions | join('、') }}{% endif %}<br>arXiv 首次提交 {{ p.published | dayOnly }}（UTC）</p>
+<h2>主要内容</h2><p>{{ p.summary }}</p><h2>推荐理由</h2><p>{{ p.reason }}</p>
+{% if p.explanation %}<details class="analysis"><summary>点击查看文章解析</summary>{% for key,label in [['problem','研究问题'],['method','方法怎么做'],['application','业务启发 · 推测'],['caveat','证据边界']] %}<h3>{{ label }}</h3><p>{{ p.explanation[key] }}</p>{% endfor %}{% if p.evidence %}<h3>原文证据</h3><p>{{ p.evidence.finding }} <a href="{{ p.pdf_url }}#page={{ p.evidence.page }}">PDF 第 {{ p.evidence.page }} 页 ↗</a></p>{% endif %}</details>{% endif %}
+<p class="links"><a href="{{ p.pdf_url or p.url }}">阅读论文 PDF ↗</a> · <a href="{{ p.url }}">arXiv ↗</a></p></article>

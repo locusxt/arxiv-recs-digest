@@ -1,0 +1,7 @@
+---
+layout: base.njk
+---
+<script>if(new URLSearchParams(location.search).has('q')||new URLSearchParams(location.search).has('tag'))location.replace('search.html'+location.search)</script>
+<div class="mast"><h1>推荐与搜索<br><em>研究笔记</em></h1><p>从最新 arXiv 论文里，挑出值得推荐工程师细读的方法。</p></div>
+{% for issue in journal.recent %}<section><div class="rule"><h2>{{ issue.date }}</h2><span>{{ issue.papers.length }} 篇文章</span></div>{% set entries = issue.papers %}{% include "list.njk" %}{% if not entries.length %}<p>当天暂无入选论文。</p>{% endif %}<details class="usage"><summary>当日用量与余额</summary><p>{{ issue.usage }}</p></details></section>{% endfor %}
+<a class="next" href="archive.html">浏览全部归档 →</a>

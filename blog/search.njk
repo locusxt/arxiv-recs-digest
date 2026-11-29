@@ -1,0 +1,5 @@
+---
+layout: base.njk
+permalink: search.html
+---
+<h1>搜索文章</h1><form id="filters"><label>关键词<input type="search" name="q" placeholder="标题、作者、方法"></label><label>主题<select name="tag"><option value="">全部主题</option>{% for t in journal.topics %}<option>{{ t.name }}</option>{% endfor %}</select></label><button type="reset">清除</button></form><p id="matches" role="status"></p><div id="results"></div><button id="more" hidden>查看更多</button><p id="recent"><a href="archive.html">按主题或月份浏览 →</a></p><script defer src="assets/search.js"></script>

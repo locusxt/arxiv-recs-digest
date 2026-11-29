@@ -17,7 +17,6 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data' / 'history.json'
-SITE = ROOT / 'site' / 'index.html'
 NS = {'a': 'http://www.w3.org/2005/Atom'}
 QUERIES = [
     '(cat:cs.IR OR cat:cs.LG OR cat:cs.AI OR cat:stat.ML OR cat:stat.ME) AND (all:"counterfactual" OR all:"uplift" OR all:"treatment effect" OR all:"online experiment" OR all:"off-policy evaluation" OR all:"causal inference") AND (all:"user" OR all:"engagement" OR all:"conversion" OR all:"retention" OR all:"advertising" OR all:"online experiment")',
@@ -96,127 +95,6 @@ def select(candidates, cache, recent_topics):
     return select_research(candidates, cache, recent_topics, save_reviews)
 
 
-def blog_page(title, body, prefix):
-    page_class = 'single' if prefix == '../' else 'list'
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
-<link rel="icon" href="{prefix}radar.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png"><link rel="stylesheet" href="{prefix}theme/papermod.css"><link rel="stylesheet" href="{prefix}digest.css"><script>if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"</script></head>
-<body class="{page_class}"><header><nav class="nav"><div class="logo"><img src="{prefix}radar.svg" width="32" height="32" alt=""><a class="brand" href="{prefix}index.html">论文雷达</a></div><a href="{prefix}index.html#archive">按月归档</a></nav></header><main class="main">{body}</main></body></html>'''
-
-
-# Navigation topics stay stable as the model generates new paper-specific keywords.
-BLOG_TOPICS = {
-    '精排与价值建模': {'ranking', 'value'},
-    '召回与搜索': {'retrieval', 'search'},
-    '重排与生成式推荐': {'llm4rec'},
-    '因果、实验与增长': {'causal', 'growth'},
-    '系统与效率': {'systems', 'training'},
-    '推荐建模': {'recommendation'},
-}
-
-
-def blog_topic(paper):
-    title = paper.get('title', '').lower()
-    for pattern, topic in (
-        (r'offline evaluation|causal|counterfactual', '因果、实验与增长'),
-        (r'reranking|whole.page|generative recommendation', '重排与生成式推荐'),
-        (r'\bsearch\b', '召回与搜索'),
-        (r'ml engineering', '系统与效率'),
-        (r'\bctr\b', '精排与价值建模'),
-    ):
-        if re.search(pattern, title):
-            return topic
-    if '推荐流水线编排' in paper.get('tags', []):
-        return '系统与效率'
-    return next((label for label, keys in BLOG_TOPICS.items() if paper.get('primary_topic') in keys), '推荐建模')
-
-
-def render(history):
-    esc = lambda value: html.escape(str(value), quote=True)
-    by_date = {day["date"]: day for day in history["days"]}
-    posts = SITE.parent / "papers"
-    posts.mkdir(parents=True, exist_ok=True)
-    all_tags = set()
-    months = {}
-    records = []
-    sections = []
-    for day in reversed(history['days']):
-        cards = []
-        for p in day['papers']:
-            paper_tags = [blog_topic(p)]
-            all_tags.update(paper_tags)
-            tags = ''.join(f'<a class="tag" href="../index.html?{esc(urllib.parse.urlencode({"tag": t}))}">{esc(t)}</a>' for t in paper_tags)
-            author_list = p.get('authors', [])
-            authors = '、'.join(author_list[:3]) + (' 等' if len(author_list) > 3 else '') if author_list else '未记录'
-            institutions = '、'.join(p.get('institutions', [])) or '未记录'
-            title_zh = p.get('title_zh') or '中文标题未记录'
-            summary = p.get('summary') or p.get('method', '未记录')
-            reason = p.get('reason', '未记录')
-            score = p.get('score')
-            rating = (Decimal(str(score)) / 20).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP) if isinstance(score, (int, float)) and not isinstance(score, bool) and 0 <= score <= 100 else None
-            score_label = f'<span class="score">推荐评分 {rating} / 5</span>' if rating is not None else '<span class="score">暂无评分</span>'
-            published = str(p.get('published', ''))[:10] or '未记录'
-            explanation = p.get('explanation')
-            if isinstance(explanation, dict) and all(explanation.get(k) for k in ('problem', 'method', 'application', 'caveat')):
-                expl_blocks = ''.join(f'<div class="analysis-block"><h4>{label}</h4><p>{esc(explanation[key])}</p></div>' for label, key in [('研究问题', 'problem'), ('方法怎么做', 'method'), ('业务启发 · 推测', 'application'), ('阅读时注意', 'caveat')])
-                evidence = p.get('evidence')
-                if evidence:
-                    href = esc(p['pdf_url']) + '#page=' + str(int(evidence['page']))
-                    expl_blocks += f'<div class="analysis-block"><h4>原文证据</h4><p>{esc(evidence["finding"])} <a href="{href}">PDF 第 {int(evidence["page"])} 页 ↗</a></p></div>'
-                expl_html = f'<details class="analysis"><summary><span class="show-label">点击查看文章解析</span><span class="hide-label">收起文章解析</span></summary><div class="analysis-body">{expl_blocks}<p class="analysis-note">基于论文原文生成，具体细节请结合原文核对。</p></div></details>'
-            else:
-                expl_html = '<p class="analysis-unavailable">这篇历史论文暂无详细解析。</p>'
-            paper_id = p['id']
-            if not re.fullmatch(r'\d{4}\.\d{4,5}', paper_id):
-                raise ValueError(f'Unexpected arXiv ID: {paper_id}')
-            post = f'''<nav><a href="../index.html">← 全部论文</a></nav><article><h1>{esc(title_zh)}</h1><p class="english" lang="en">{esc(p['title'])}</p><div class="meta">{score_label}{tags}</div><p class="authors">作者：{esc(authors)}<br>机构：{esc(institutions)}<br>arXiv 首次提交：{esc(published)}（UTC）</p>{expl_html}<div class="details"><div><h4>主要内容</h4><p>{esc(summary)}</p></div><div><h4>推荐理由</h4><p>{esc(reason)}</p></div></div><p class="paper-link"><a href="{esc(p.get('pdf_url', p['url']))}" target="_blank" rel="noopener noreferrer">阅读论文 PDF</a> · <a href="{esc(p['url'])}">arXiv</a></p></article>'''
-            (posts / f'{paper_id}.html').write_text(blog_page(title_zh, post, '../'), encoding='utf-8')
-            search = ' '.join([title_zh, p['title'], *author_list, institutions, summary, reason, *paper_tags, *p.get('tags', []), paper_id])
-            records.append(dict(id=paper_id, title=title_zh, date=day['date'], topic=paper_tags[0], text=search))
-            index_tags = tags.replace('href="../index.html?', 'href="index.html?')
-            cards.append(f'''<article class="post-entry"><h3><a href="papers/{paper_id}.html">{esc(title_zh)}</a></h3><p class="english" lang="en">{esc(p['title'])}</p><p class="entry-content">{esc(summary)}</p><div class="entry-footer">{score_label}{index_tags}</div></article>''')
-        content = ''.join(cards) or '<div class="empty">当天没有达到筛选标准的新论文。</div>'
-        runs = day.get('usage_runs', [])
-        if runs:
-            latest = runs[-1]
-            amounts = '、'.join(f'{esc(b["currency"])} {esc(b["total_balance"])}' for b in latest.get('balance_after', [])) or '查询失败'
-            total = sum(run.get('total_tokens', 0) for run in runs)
-            prompt = sum(run.get('prompt_tokens', 0) for run in runs)
-            completion = sum(run.get('completion_tokens', 0) for run in runs)
-            yesterday = (dt.date.fromisoformat(day['date']) - dt.timedelta(days=1)).isoformat()
-            previous_runs = by_date.get(yesterday, {}).get('usage_runs', [])
-            baseline = previous_runs[-1].get('balance_after', []) if previous_runs else []
-            period = '较昨日最后一次记录'
-            if not baseline:
-                baseline = runs[0].get('balance_before', [])
-                period = '自当日首次运行开始'
-                if not baseline and len(runs) > 1:
-                    baseline = runs[0].get('balance_after', [])
-                    period = '自当日首次运行结束'
-            changes = []
-            for item in balance_changes(baseline, latest.get('balance_after', [])):
-                value = Decimal(item['decrease'])
-                direction = '减少' if value > 0 else '增加'
-                change = f'{direction} {esc(item["currency"])} {abs(value)}' if value else f'{esc(item["currency"])} 余额持平'
-                changes.append(change)
-            change = period + '，' + '、'.join(changes) if changes else '缺少可比较的余额记录'
-            incomplete = '；此前运行未记录，用量不完整' if day.get('usage_incomplete') else ''
-            usage_text = f'<details class="usage-detail"><summary>查看当日用量与余额</summary><p class="usage">本任务已记录 {len(runs)} 次运行，共 {total} tokens（输入 {prompt} / 输出 {completion}）；{change}；当次查询余额 {amounts}{incomplete}。账户变化受结算时间、其他调用和充值影响；失败运行可能未计入。</p></details>'
-        else:
-            usage_text = '<p class="usage">该日期的用量和余额未记录。</p>'
-        sections.append(f'<section><div class="date"><h2>{esc(day["date"])}</h2><span>{len(day["papers"])} 篇精选 · {esc(day.get("candidates", 0))} 篇候选</span></div>{usage_text}{content}</section>')
-        months.setdefault(day['date'][:7], []).append(sections[-1])
-    (SITE.parent / 'paper-index.json').write_text(json.dumps(records, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    month_links = ' · '.join(f'<a href="archive-{month}.html">{month}</a>' for month in months)
-    archive = f'<nav id="archive" aria-label="按月归档"><details><summary>按月归档</summary>{month_links}</details></nav>' if months else ''
-    for month, entries in months.items():
-        month_body = f'<nav><a href="index.html">← 返回论文归档</a></nav><h1>{month} 论文</h1>' + ''.join(entries)
-        (SITE.parent / f'archive-{month}.html').write_text(blog_page(month, month_body, './'), encoding='utf-8')
-    options = ''.join(f'<option>{esc(t)}</option>' for t in BLOG_TOPICS if t in all_tags)
-    controls = f'''<h1 class="index-title">论文归档</h1><form id="filters" hidden><label>搜索论文<input type="search" name="q" placeholder="标题、作者、关键词" /></label><label>主题<select name="tag"><option value="">全部主题</option>{options}</select></label><button type="reset">清除</button></form><p id="matches" role="status"></p>'''
-    body = ''.join(sections[:3]) or '<p>尚无论文。</p>'
-    SITE.write_text(blog_page('论文归档 · 论文雷达', controls + '<div id="results" hidden></div><button id="more" hidden>查看更多结果</button><div id="recent">' + body + '</div>' + archive + '<script src="search.js" defer></script>', './'), encoding='utf-8')
-
-
 def get_balance():
     key = os.environ.get('DEEPSEEK_API_KEY')
     if not key:
@@ -254,7 +132,6 @@ def main():
     # Reruns on the same day must be idempotent, including days with zero results.
     if any(day['date'] == today for day in history['days']):
         print('Already processed today; regenerating site.')
-        render(history)
         return
     seen = set(history.get('recommended_ids', [])) | {p['id'] for day in history['days'] for p in day['papers']}
     # Same-day manual refresh can re-review its own papers, never older results.
@@ -306,7 +183,6 @@ def main():
     history['recommended_titles'] = sorted(t for t in ever_titles if t)
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps(history, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    render(history)
     if not refresh_existing:
         audit = json.dumps({'date': today, **AUDIT}, ensure_ascii=False, indent=2) + '\n'
         archive = DATA.parent / 'audits'

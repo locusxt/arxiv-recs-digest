@@ -1,0 +1,5 @@
+---
+layout: base.njk
+permalink: archive.html
+---
+<h1>文章归档</h1><h2 class="rule">按主题</h2><ul>{% for t in journal.topics %}<li><a href="topic-{{ t.id }}.html">{{ t.name }}</a> <small>{{ t.posts.length }} 篇</small></li>{% endfor %}</ul><h2 class="rule">按月份</h2><ul>{% for m in journal.months %}<li><a href="archive-{{ m.key }}.html">{{ m.key }}</a></li>{% endfor %}</ul>

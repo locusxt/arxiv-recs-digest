@@ -33,7 +33,7 @@ jobs:
           needed=true
           if [[ "$EVENT" == schedule ]] && curl -fsSL --max-time 20 \
               "https://locusxt.github.io/arxiv-recs-digest/?date=$today" -o "$RUNNER_TEMP/digest.html" && \
-              grep -Fq "<h2>$today</h2>" "$RUNNER_TEMP/digest.html"; then
+              grep -Fq "name=\"digest-date\" content=\"$today\"" "$RUNNER_TEMP/digest.html"; then
             needed=false
           fi
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
@@ -61,9 +61,13 @@ jobs:
           REFRESH_TODAY: ${{ inputs.refresh_today }}
           REFRESH_EXISTING: ${{ inputs.refresh_existing }}
         run: python digest.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
       - name: Save history
         run: |
-          git add data site
+          git add data
           if ! git diff --cached --quiet; then
             git commit -m 'Update daily paper digest'
             git push
@@ -71,7 +75,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - name: Wait for artifact availability
         run: sleep 20
       - id: deployment
