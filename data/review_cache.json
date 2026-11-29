@@ -1643,5 +1643,53 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 44
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.31656v1": {
+    "id": "2611.31656",
+    "title": "BRAG: Bayesian Retrieval Augmented Generation",
+    "abstract": "Retrieval-augmented generation (RAG) ranks memory chunks by semantic similarity to the query. Many methods improve on this by learning from feedback on what was retrieved, but each is a separate heuristic, with no account of when it is the right choice. We introduce BRAG, a generative model of retrieval with use. Each chunk generates the queries it answers from a mixture of von Mises-Fisher components anchored at its original embedding, and each chunk has a latent utility that drifts over time. The model gives the optimal inference, a closed-form filter that stores a few keys and two scalars per chunk and updates them online from the labels of a curator, and it frames retrieval as a control problem. It also shows when existing methods are optimal. Query averaging, Rocchio-style feedback and frequency reranking are special cases with fixed parameters, NUDGE is the case of one key per chunk with no dynamics, and LADER the limit of one key per past query. On two public long-term memory benchmarks, BRAG matches these methods on queries asked before, as expected, because when nothing changes over time the assumptions behind these special cases hold. On harder problems, where a new chunk makes an old one obsolete, BRAG outscores them. They all stay at plain-search level (Recall@5 0.67-0.71), while BRAG retrieves the new chunk 0.80-0.86 of the time. We also ran BRAG on three of NUDGE's seven text benchmarks, and it matches or beats NUDGE on all three. On nine months of a personal agent's memory (20,640 chunks), BRAG raises Recall@5 on held-out queries from 0.75 to 0.98 and Recall@1 from 0.44 to 0.97, with little change on chunks never queried.",
+    "authors": [
+      "Javier Movellan",
+      "Manjot Bilkhu",
+      "Young-mok Jung",
+      "Sirajul Salekin",
+      "Henry Tran",
+      "Zhao Huang"
+    ],
+    "published": "2026-11-23T22:41:00Z",
+    "url": "https://arxiv.org/abs/2611.31656v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31656v1",
+    "explanation": {
+      "problem": "语义相似不等于用户真正需要，且旧内容会因新内容出现而过时，检索排序需要随使用反馈动态调整。",
+      "method": "把每个记忆块视为可能生成查询的来源，给它一个会随时间衰减的“有用概率”，用Beta分布记录均值和置信度；查询命中标签后做共轭更新，无标签则向低效用漂移；同时用EM把块的查询键向它真正回答过的查询旋转；最终按“效用后验几率×语义对齐”重排候选。",
+      "application": "推测可把商品或内容的曝光点击/成交作为标签，为每个item维护效用信念并做时间衰减，在精排前对召回候选做轻量重排，尤其适合新品替代旧品的场景。",
+      "caveat": "实验均为记忆检索基准与单一用户模拟，无真实电商A/B，收益未拆分到各模块。"
+    },
+    "title_zh": "BRAG：贝叶斯检索增强生成",
+    "summary": "把每个记忆块的检索价值建模为随时间衰减的隐效用，用Beta信念在线更新、用EM旋转查询键，检索按效用与语义对齐的乘积排序；在长期记忆基准上，当新块使旧块过时，新块召回率0.80–0.86，而所有无动态方法仅0.67–0.71。",
+    "reason": "为精排引入“按使用反馈在线更新价值+时间衰减”的可落地框架，但证据限于小规模记忆检索基准，未验证电商场景。",
+    "score": 65,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 7,
+      "finding": "在LongMemEval-M更新场景与PersonaMem-v2遗忘场景中，BRAG把新块Recall@5提到0.860/0.801，而无动态方法停留在0.711/0.669–0.673；但这是离线基准，标签来自gold evidence且仅对plain search前10打标。"
+    },
+    "tags": [
+      "贝叶斯信念更新",
+      "检索重排",
+      "时间衰减",
+      "反馈学习",
+      "长期记忆"
+    ],
+    "institutions": [
+      "Apple"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 20
   }
 }
