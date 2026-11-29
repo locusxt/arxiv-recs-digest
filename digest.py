@@ -135,6 +135,8 @@ def render(history):
     posts = SITE.parent / "papers"
     posts.mkdir(parents=True, exist_ok=True)
     all_tags = set()
+    months = {}
+    records = []
     sections = []
     for day in reversed(history['days']):
         cards = []
@@ -168,8 +170,9 @@ def render(history):
             post = f'''<nav><a href="../index.html">← 全部论文</a></nav><article><h1>{esc(title_zh)}</h1><p class="english" lang="en">{esc(p['title'])}</p><div class="meta">{score_label}{tags}</div><p class="authors">作者：{esc(authors)}<br>机构：{esc(institutions)}<br>arXiv 首次提交：{esc(published)}（UTC）</p>{expl_html}<div class="details"><div><h4>主要内容</h4><p>{esc(summary)}</p></div><div><h4>推荐理由</h4><p>{esc(reason)}</p></div></div><p class="paper-link"><a href="{esc(p.get('pdf_url', p['url']))}" target="_blank" rel="noopener noreferrer">阅读论文 PDF</a> · <a href="{esc(p['url'])}">arXiv</a></p></article>'''
             (posts / f'{paper_id}.html').write_text(blog_page(title_zh, post, '../'), encoding='utf-8')
             search = ' '.join([title_zh, p['title'], *author_list, institutions, summary, reason, *paper_tags, *p.get('tags', []), paper_id])
-            index_tags = tags.replace('href="../index.html?', 'href="?')
-            cards.append(f'''<article class="entry" data-search="{esc(search)}" data-tags="{esc(json.dumps(paper_tags, ensure_ascii=False))}"><h3><a href="papers/{paper_id}.html">{esc(title_zh)}</a></h3><p class="english" lang="en">{esc(p['title'])}</p><p>{esc(summary)}</p><div class="meta">{score_label}{index_tags}</div></article>''')
+            records.append(dict(id=paper_id, title=title_zh, date=day['date'], topic=paper_tags[0], text=search))
+            index_tags = tags.replace('href="../index.html?', 'href="index.html?')
+            cards.append(f'''<article class="entry"><h3><a href="papers/{paper_id}.html">{esc(title_zh)}</a></h3><p class="english" lang="en">{esc(p['title'])}</p><p>{esc(summary)}</p><div class="meta">{score_label}{index_tags}</div></article>''')
         content = ''.join(cards) or '<div class="empty">当天没有达到筛选标准的新论文。</div>'
         runs = day.get('usage_runs', [])
         if runs:
@@ -200,10 +203,17 @@ def render(history):
         else:
             usage_text = '<p class="usage">该日期的用量和余额未记录。</p>'
         sections.append(f'<section><div class="date"><h2>{esc(day["date"])}</h2><span>{len(day["papers"])} 篇精选 · {esc(day.get("candidates", 0))} 篇候选</span></div>{usage_text}{content}</section>')
+        months.setdefault(day['date'][:7], []).append(sections[-1])
+    (SITE.parent / 'paper-index.json').write_text(json.dumps(records, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    month_links = ' · '.join(f'<a href="archive-{month}.html">{month}</a>' for month in months)
+    archive = f'<nav aria-label="按月归档"><details><summary>按月归档</summary>{month_links}</details></nav>' if months else ''
+    for month, entries in months.items():
+        month_body = f'<nav><a href="index.html">← 返回论文归档</a></nav><h1>{month} 论文</h1>' + ''.join(entries)
+        (SITE.parent / f'archive-{month}.html').write_text(blog_page(month, month_body, './'), encoding='utf-8')
     options = ''.join(f'<option>{esc(t)}</option>' for t in BLOG_TOPICS if t in all_tags)
     controls = f'''<h1 class="index-title">论文归档</h1><form id="filters" hidden><label>搜索论文<input type="search" name="q" placeholder="标题、作者、关键词" /></label><label>主题<select name="tag"><option value="">全部主题</option>{options}</select></label><button type="reset">清除</button></form><p id="matches" role="status"></p>'''
-    body = ''.join(sections) or '<p>尚无论文。</p>'
-    SITE.write_text(blog_page('论文归档 · 论文雷达', controls + body + '<script src="search.js" defer></script>', './'), encoding='utf-8')
+    body = ''.join(sections[:3]) or '<p>尚无论文。</p>'
+    SITE.write_text(blog_page('论文归档 · 论文雷达', controls + '<div id="results" hidden></div><button id="more" hidden>查看更多结果</button><div id="recent">' + body + '</div>' + archive + '<script src="search.js" defer></script>', './'), encoding='utf-8')
 
 
 def get_balance():
