@@ -1596,5 +1596,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.33627v1": {
+    "id": "2611.33627",
+    "title": "Welfare-Enhancing Mechanism Design for Agent Ecosystems",
+    "abstract": "The emerging Agentic Web forms a multi-agent ecosystem: a decentralized service market where the user agent selects which content agents to query from their submitted profiles, before seeing any documents. Profiles therefore become a new target of optimization. Existing Generative Engine Optimization studies how a single supplier rewrites documents the engine can already retrieve, to improve their citation. In the Agentic Web, multiple content agents optimize profiles to compete for limited opportunities to deliver documents. To study this repeated interaction, we build WildRegistry, a simulation framework and benchmark based on a real agentic-search request stream, and model it as a dynamic game under private monitoring. Long-horizon experiments show that this competition lowers website-selection quality and settles at a harmful stable point, which our empirical criterion identifies as an approximate rewriting equilibrium. We therefore design a welfare-enhancing mechanism, DEC (Delivery-Evidence Credit), a platform-side policy that uses recorded delivery outcomes to reallocate later opportunities and reduce information asymmetry. DEC improves this endpoint, raising website-selection quality while preserving most of providers' exposure gains, for a Welfare Gain of +2.01 points and a healthier long-horizon outcome. More broadly, our findings highlight the importance of mechanism design in agent ecosystems: turning recorded delivery outcomes into evidence that endogenously shapes later user-agent selection and content-agent adaptation can steer long-horizon adaptation toward delivered capabilities.",
+    "authors": [
+      "Zitian Guo",
+      "Chen Xu",
+      "Beibei Li",
+      "Chenyan Xiong"
+    ],
+    "published": "2026-11-25T01:57:22Z",
+    "url": "https://arxiv.org/abs/2611.33627v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33627v1",
+    "explanation": {
+      "problem": "多个内容提供方会改写自我介绍来争夺被用户智能体选中的机会，长期下来可能把生态带到一个对用户不利的稳定状态。",
+      "method": "用真实搜索请求流按天回放，固定文档，只让部分网站智能体根据自己过去的被选与引用记录改写简介；平台侧在选站前检索相似历史请求，把已验证的交付记录作为证据卡附在简介后，并对反复被选却从未被引用的改写网站撤回当次机会、用有交付记录的候选补位；最后比较用户侧选站质量与提供方曝光。",
+      "application": "推测可迁移到电商生成式搜索/推荐的商家标题与卖点改写治理：用历史成交或点击履约记录为商家描述背书，并对反复曝光无转化的改写做降权补位。",
+      "caveat": "全部结论来自仿真回放与离线相关性标注，无真实线上流量实验，福利增益依赖人为标定的质量-曝光换算系数。"
+    },
+    "title_zh": "面向智能体生态的福利增强机制设计",
+    "summary": "论文构建WILDREGISTRY仿真基准，用真实智能体搜索请求流模拟内容智能体改写网站简介争夺被选机会的长期博弈，发现竞争收敛到损害用户选择质量的近似改写均衡；提出平台侧DEC机制，用已记录的交付结果在后续请求中奖励有交付证据的网站、撤回反复未交付者，仿真中用户侧选择质量与提供方曝光同时改善。",
+    "reason": "对做生成式检索/推荐中供给方策略性优化与平台机制设计的工程师有直接借鉴，但全部证据来自仿真回放而非线上A/B。",
+    "score": 60,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 3
+    },
+    "primary_topic": "search",
+    "evidence": {
+      "page": 7,
+      "finding": "30天协议下DEC在三个模型骨干上均取得最高W-nDCG@5与福利增益，但均为仿真回放结果而非线上实验。"
+    },
+    "tags": [
+      "机制设计",
+      "生成式引擎优化",
+      "智能体生态",
+      "网站选择",
+      "仿真基准"
+    ],
+    "institutions": [
+      "University of California, San Diego",
+      "Carnegie Mellon University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 44
   }
 }
