@@ -102,6 +102,33 @@ def blog_page(title, body, prefix):
 <body><header><div class="wrap masthead"><img src="{prefix}radar.svg" width="46" height="46" alt=""><a class="brand" href="{prefix}index.html">论文雷达</a><p>推荐与搜索 · arXiv 日报</p></div></header><main class="wrap">{body}</main></body></html>'''
 
 
+# Navigation topics stay stable as the model generates new paper-specific keywords.
+BLOG_TOPICS = {
+    '精排与价值建模': {'ranking', 'value'},
+    '召回与搜索': {'retrieval', 'search'},
+    '重排与生成式推荐': {'llm4rec'},
+    '因果、实验与增长': {'causal', 'growth'},
+    '系统与效率': {'systems', 'training'},
+    '推荐建模': {'recommendation'},
+}
+
+
+def blog_topic(paper):
+    title = paper.get('title', '').lower()
+    for pattern, topic in (
+        (r'offline evaluation|causal|counterfactual', '因果、实验与增长'),
+        (r'reranking|whole.page|generative recommendation', '重排与生成式推荐'),
+        (r'\bsearch\b', '召回与搜索'),
+        (r'ml engineering', '系统与效率'),
+        (r'\bctr\b', '精排与价值建模'),
+    ):
+        if re.search(pattern, title):
+            return topic
+    if '推荐流水线编排' in paper.get('tags', []):
+        return '系统与效率'
+    return next((label for label, keys in BLOG_TOPICS.items() if paper.get('primary_topic') in keys), '推荐建模')
+
+
 def render(history):
     esc = lambda value: html.escape(str(value), quote=True)
     by_date = {day["date"]: day for day in history["days"]}
@@ -112,9 +139,9 @@ def render(history):
     for day in reversed(history['days']):
         cards = []
         for p in day['papers']:
-            paper_tags = p.get('tags', [])
+            paper_tags = [blog_topic(p)]
             all_tags.update(paper_tags)
-            tags = ''.join(f'<a class="tag" href="../index.html?{esc(urllib.parse.urlencode({"tag": t}))}">#{esc(t)}</a>' for t in paper_tags)
+            tags = ''.join(f'<a class="tag" href="../index.html?{esc(urllib.parse.urlencode({"tag": t}))}">{esc(t)}</a>' for t in paper_tags)
             author_list = p.get('authors', [])
             authors = '、'.join(author_list[:3]) + (' 等' if len(author_list) > 3 else '') if author_list else '未记录'
             institutions = '、'.join(p.get('institutions', [])) or '未记录'
@@ -140,7 +167,7 @@ def render(history):
                 raise ValueError(f'Unexpected arXiv ID: {paper_id}')
             post = f'''<nav><a href="../index.html">← 全部论文</a></nav><article><h1>{esc(title_zh)}</h1><p class="english" lang="en">{esc(p['title'])}</p><div class="meta">{score_label}{tags}</div><p class="authors">作者：{esc(authors)}<br>机构：{esc(institutions)}<br>arXiv 首次提交：{esc(published)}（UTC）</p>{expl_html}<div class="details"><div><h4>主要内容</h4><p>{esc(summary)}</p></div><div><h4>推荐理由</h4><p>{esc(reason)}</p></div></div><p class="paper-link"><a href="{esc(p.get('pdf_url', p['url']))}" target="_blank" rel="noopener noreferrer">阅读论文 PDF</a> · <a href="{esc(p['url'])}">arXiv</a></p></article>'''
             (posts / f'{paper_id}.html').write_text(blog_page(title_zh, post, '../'), encoding='utf-8')
-            search = ' '.join([title_zh, p['title'], *author_list, institutions, summary, reason, *paper_tags, paper_id])
+            search = ' '.join([title_zh, p['title'], *author_list, institutions, summary, reason, *paper_tags, *p.get('tags', []), paper_id])
             index_tags = tags.replace('href="../index.html?', 'href="?')
             cards.append(f'''<article class="entry" data-search="{esc(search)}" data-tags="{esc(json.dumps(paper_tags, ensure_ascii=False))}"><h3><a href="papers/{paper_id}.html">{esc(title_zh)}</a></h3><p class="english" lang="en">{esc(p['title'])}</p><p>{esc(summary)}</p><div class="meta">{score_label}{index_tags}</div></article>''')
         content = ''.join(cards) or '<div class="empty">当天没有达到筛选标准的新论文。</div>'
@@ -173,8 +200,8 @@ def render(history):
         else:
             usage_text = '<p class="usage">该日期的用量和余额未记录。</p>'
         sections.append(f'<section><div class="date"><h2>{esc(day["date"])}</h2><span>{len(day["papers"])} 篇精选 · {esc(day.get("candidates", 0))} 篇候选</span></div>{usage_text}{content}</section>')
-    options = ''.join(f'<option>{esc(t)}</option>' for t in sorted(all_tags))
-    controls = f'''<h1 class="index-title">论文归档</h1><form id="filters" hidden><label>搜索论文<input type="search" name="q" placeholder="标题、作者、关键词" /></label><label>标签<select name="tag"><option value="">全部标签</option>{options}</select></label><button type="reset">清除</button></form><p id="matches" role="status"></p>'''
+    options = ''.join(f'<option>{esc(t)}</option>' for t in BLOG_TOPICS if t in all_tags)
+    controls = f'''<h1 class="index-title">论文归档</h1><form id="filters" hidden><label>搜索论文<input type="search" name="q" placeholder="标题、作者、关键词" /></label><label>主题<select name="tag"><option value="">全部主题</option>{options}</select></label><button type="reset">清除</button></form><p id="matches" role="status"></p>'''
     body = ''.join(sections) or '<p>尚无论文。</p>'
     SITE.write_text(blog_page('论文归档 · 论文雷达', controls + body + '<script src="search.js" defer></script>', './'), encoding='utf-8')
 

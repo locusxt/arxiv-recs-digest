@@ -39,6 +39,11 @@ function update() {
 const params = new URLSearchParams(location.search);
 query.value = params.get('q') || '';
 tag.value = params.get('tag') || '';
+// Older shared URLs used the original paper keywords as tags.
+if (params.get('tag') && !tag.value) {
+  query.value = [query.value, params.get('tag')].filter(Boolean).join(' ');
+  update();
+}
 form.hidden = false;
 form.addEventListener('input', update);
 form.addEventListener('submit', event => { event.preventDefault(); update(); });
