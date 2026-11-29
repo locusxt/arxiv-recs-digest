@@ -1456,5 +1456,50 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.33844v1": {
+    "id": "2611.33844",
+    "title": "When Rerankers Work Together: Better and Faster Reranking without Joint Training",
+    "abstract": "Standalone reranker quality does not determine its value in a multistage RAG pipeline. We systematically study heterogeneous rerankers composed without joint training, spanning lexical, single-vector, late-interaction, and joint query-context scoring. Two lightweight semantic coarse scorers, Cache-Pointwise and Cache-Shapley, learn from passage relevance labels and share cacheable representations and linear-time singleton inference. Under matched candidates and budgets, we compare cascades with stage-removal references to measure evidence retention, repair and breakage, reader accuracy, and online pruning cost. On NoLiMa 32K with Gemma, inserting these scorers before CrossEncoder or Provence improves answer accuracy by 4.02-9.43 percentage points while accelerating online pruning by 1.57-1.88x relative to the corresponding reranker alone. Cache-Pointwise composed with ColBERTv2 through reciprocal rank fusion improves accuracy by 4.60 points at 1.36x speedup over direct ColBERTv2. The stage-removal comparisons reveal an asymmetry: a cascade can outperform its final reranker alone while underperforming its coarse selector alone. Two readers, a second multi-hop dataset, and three-stage extensions show that the gains depend on the reader, reranker pairing, and stage configuration. These findings demonstrate a practical route to better and faster reranking without joint training and motivate studying stage order, candidate budgets, and rank fusion as determinants of composition quality.",
+    "authors": [
+      "Yanqiao Chen",
+      "Dongsheng Hou",
+      "Yuhan Rui"
+    ],
+    "published": "2026-11-25T06:15:15Z",
+    "url": "https://arxiv.org/abs/2611.33844v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33844v1",
+    "explanation": {
+      "problem": "多级检索里，单独看一个重排器好不好，并不能说明它放进流水线后是否真的有用。",
+      "method": "先用冻结句向量为每个候选句算好可复用的表示，再拼上查询与候选的交互特征，用一个轻量集合打分器给每个候选单独打分；训练时分别用逐点相关标签和采样排列估计的Shapley边际贡献两种信用，部署时都退化为线性时间的单例打分；粗排按比例筛出候选交给固定的精排器，再按预算截断并还原原文顺序送入阅读器。",
+      "application": "推测：电商精排前可插入类似的轻量可缓存粗排，用阶段移除对照判断该保留粗排还是精排，并用修复/破坏率定位证据互补性。",
+      "caveat": "证据仅来自RAG长上下文QA基准与两个开源阅读器，无电商数据、无线上A/B，且收益随阅读器和配对变化。"
+    },
+    "title_zh": "当重排器协同工作：无需联合训练的更好更快重排",
+    "summary": "提出两个可缓存语义粗排器（点式与Shapley信用训练），与固定精排器级联且不联合训练；在NoLiMa 32K上插入CrossEncoder或Provence前使Gemma答题准确率提升4.02–9.43个百分点、在线剪枝加速1.57–1.88倍，但阶段移除对比显示级联可能优于精排单独、却劣于粗排单独。",
+    "reason": "为多级重排的粗排插入与阶段取舍提供可复用的对照协议和证据修复/破坏指标，但仅限RAG长上下文QA基准，未验证电商排序与线上A/B。",
+    "score": 60,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 3
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "NoLiMa 32K上Cache-Pointwise接CrossEncoder相对精排单独保留率+21.84点、QA+7.01点、加速1.58倍，但相对粗排单独保留率-13.56点、QA-2.99点，说明级联收益不对称。"
+    },
+    "tags": [
+      "多级重排",
+      "粗排级联",
+      "Shapley信用",
+      "证据保留",
+      "RAG"
+    ],
+    "institutions": [
+      "南方科技大学"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 27
   }
 }
