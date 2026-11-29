@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "candidates": [
     {
       "id": "2611.33950",
@@ -93,16 +93,6 @@
       "published": "2026-11-25T16:32:38Z",
       "keyword_score": 0,
       "topics": []
-    },
-    {
-      "id": "2611.34436",
-      "title": "Grounding User Preferences in Shared Multimodal Concepts for Recommendation",
-      "abstract": "Multimodal recommendation has substantially advanced item understanding by incorporating rich visual and textual content. Yet user preferences are still commonly encoded as implicit signals tied to individual items, leaving recurring semantic factors without persistent identities that can be shared across items. We introduce MKGE, a multimodal knowledge graph framework that represents these factors as canonical, addressable concepts. MKGE induces a domain-adaptive concept vocabulary from item images and titles, grounds each user's interaction history in supported concepts, and jointly models direct user-item evidence and concept-mediated preference signals. By turning recurring semantics into shared coordinates, MKGE enables evidence from different items to accumulate around the same preference factors. Extensive experiments on three public benchmarks demonstrate that MKGE consistently outperforms collaborative, knowledge-graph, multimodal, and recent LLM/MLLM-based recommenders across all six reported metrics. Controlled studies further demonstrate the importance of canonical concept identities and personalized user-concept correspondence, with especially pronounced gains over removing or rewiring the user graph for low-activity users. These results establish canonical multimodal concepts as effective units for preference modeling and transfer. Code, constructed knowledge graphs, and prompts are available at https://github.com/Garden1a-X/MKGE.",
-      "published": "2026-11-25T14:20:51Z",
-      "keyword_score": 12,
-      "topics": [
-        "recommendation"
-      ]
     },
     {
       "id": "2611.34428",
@@ -200,17 +190,6 @@
       "keyword_score": 21,
       "topics": [
         "llm4rec",
-        "ranking",
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2611.33240",
-      "title": "Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers",
-      "abstract": "Educational recommenders are usually compared offline, by how well they predict the next activity in logs of tutoring systems, learning applications and MOOCs, where the next activity is largely decided by the platform: teachers assign problem sets, tutors draw problems until mastery, engines select questions. On eight public datasets from five platforms, we compare four structural predictors, which use nothing about the learner beyond the last activity, with ten personalised recommenders and with open-weight LLM rankers from 0.5 to 7 billion parameters, under two protocols. The structural predictors reach between 0.81 and 1.00 of the best accuracy of any method (median 0.95), mostly through population transitions rather than the course order; the best personalised recommender is significantly better on five datasets, by 0.007 to 0.102 NDCG@10, and on Eedi in three of four training runs. Every method is far less accurate on steps along transitions never seen in training and on steps chosen by learners. LLM rankers look competent with random negatives but are never much better than a word-matching baseline, and with negatives that are plausible under the course structure they stay close to random or well behind the transition heuristic, whatever their size. In a simulation with known learner needs, the structural share tracks the share of steps decided by the platform, and offline accuracy ranks an oracle of the learners' needs below imitators of the platform. Weighting test steps by how unlikely the structure makes them restores much of the link with usefulness and, on the real data, reveals a significant personalisation signal on seven of the eight datasets. We propose a syllabus-aware evaluation checklist and release a Python package that reports the lift of any recommender over the structure.",
-      "published": "2026-11-24T13:48:16Z",
-      "keyword_score": 21,
-      "topics": [
         "ranking",
         "recommendation"
       ]
@@ -360,45 +339,6 @@
       "published": "2026-11-23T01:54:46Z",
       "keyword_score": 0,
       "topics": []
-    },
-    {
-      "id": "2611.29663",
-      "title": "Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests",
-      "abstract": "Teams enable serving features such as prefix caching, chunked prefill and speculative decoding after checking that benchmark accuracy is unchanged, because the engine documents them as exact. Accuracy is an aggregate, so a feature can hold it while flipping which requests are answered correctly. We serve one 4B instruction model in vLLM under nine single feature configurations and five replicas of a reference configuration, grade 3,380 requests from five benchmarks in every run, and compare each candidate with a restart floor (fresh process) and a scheduling floor (same requests in a different order). With default kernels every configuration keeps accuracy within one point, and the seven exact features flip the graded outcome of 1.47% (95% CI 1.13 to 1.85) to 1.78% (1.39 to 2.20) of requests, none above the scheduling floor of 1.72%, while the FP8 KV cache flips 3.36% (2.80 to 3.96), as many as FP8 weights. With batch invariant kernels all seven exact features, speculative decoding included, reproduce the reference text on every request, while the FP8 KV cache still flips 3.91% (3.28 to 4.53) of graded outcomes. A gate that compares against a single replica pair rejected an unchanged configuration, so we recommend certifying a serving change under batch invariant kernels, where the floor is zero, or against a scheduling floor measured from at least three replicas.",
-      "published": "2026-11-22T18:06:09Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2611.29510",
-      "title": "GeoFusion: An Uncertain Machine Learning Framework for Sensor Fusion",
-      "abstract": "High positioning precision is a critical requirement in many Global Positioning System (GPS) applications, yet achieving it with affordable smartphone sensors remains an open challenge. Existing approaches treat each GPS observation as an absolute point, discarding the uncertainty inherent in the measurement conditions and leaving the cooperative potential of multiple phones observing the same location untapped. In this work, we propose GeoFusion, a three-stage uncertain machine learning framework for cooperative sensor fusion. In the first stage, each GPS observation is modeled as an uncertain object using one of two proposed models: the volcano function, grounded in satellite geometry, and the empirically derived mountain function, built from the statistical structure of real smartphone data. In the second stage, uncertain objects are clustered by location event using partitional and graph-based algorithms. In the third stage, the cluster output is refined using filter-based and learning-based estimators. Experiments on the Google Smartphone Decimeter Challenge dataset show that uncertainty modeling is a primary driver of precision gains: the mountain function significantly outperforms the geometry-only volcano function, and uncertainty-aware UK-medoids significantly outperforms its certain counterpart, k-medoids. A post-clustering deep neural network further refines the cluster estimates, and the recommended configuration achieves a mean absolute error of 2.90 +/- 0.15 meters on held-out test drives, comparable to and on average below the best reported single-phone precision of approximately 3 meters, demonstrating the potential of cooperative uncertainty-aware fusion for affordable GPS sensors.",
-      "published": "2026-11-22T14:27:55Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2611.29462",
-      "title": "MoR4Rec: Mixture-of-Recursion for Sequential Recommendation",
-      "abstract": "Sequential recommender systems aim to predict a user's next interaction by modeling temporal dependencies in historical behavior sequences. To capture such dependencies, recent approaches increasingly rely on attention-based architectures, particularly transformers. While effective at modeling long-range sequential patterns, these models apply a fixed computation depth to all interaction items, treating them as equally complex. However, user behavior is inherently heterogeneous, with many interactions following simple repetitive patterns, whereas others require modeling higher-order dependencies. This mismatch leads to inefficient utilization of model capacity and unnecessary computational overhead, particularly in deep transformer-based architectures. To address this issue, we propose MoR4Rec, a sequential recommendation framework based on a Mixture-of-Recursion paradigm, which enables item-wise adaptive computation through a shared transformer backbone. A learned routing mechanism dynamically assigns each item to an appropriate recursion depth, allocating deeper computation to complex interactions while processing simpler patterns more efficiently. To improve computational efficiency, we develop a cascade-based strategy with key-value sharing across recursion steps. We further introduce a gated attention mechanism that adaptively regulates contextual information during recursive sequence modeling. Extensive experiments on three benchmark datasets show that MoR4Rec consistently outperforms strong transformer-based baselines, achieving average gains of 2.28% in Recall@5, 2.50% in NDCG@5, and 2.0% in MRR@5 over the strongest baseline. The improvements remain consistent across top-10 and top-20 recommendation cutoffs, while comparisons with vanilla transformers demonstrate the computational efficiency of adaptive recursive processing.",
-      "published": "2026-11-22T13:02:59Z",
-      "keyword_score": 24,
-      "topics": [
-        "recommendation",
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2611.29094",
-      "title": "HME-PFD: Heterogeneous Mixture-of-Experts Privileged Feature Distillation",
-      "abstract": "Knowledge distillation (KD) is widely used to transfer knowledge from large teacher models to smaller student models, facilitating efficient serving of machine learning systems. In the context of ads recommendation, privileged features distillation (PFD) extends KD by allowing the teacher model to leverage privileged features, i.e., features available only during training, to enhance distillation performance. However, in real-world scenarios, privileged features often have limited coverage and exhibit heterogeneous distributions, resulting in training examples of varying importance for distillation and model learning. We propose Heterogeneous Mixture-of-Experts Privileged Feature Distillation (HME-PFD), a novel approach that incorporates privileged features into the routing module of a Mixture-of-Experts-based student model. Our method introduces both hard-coded and learnable routing modules, enabling the student to dynamically determine expert assignment based on the availability and values of privileged features. This design allows the student model to better handle the heterogeneous data scenario, where privileged features are partially observed, by differentiating between high- and low-signal samples. Extensive experiments on two post-click conversion prediction tasks demonstrate that HME-PFD consistently outperforms baseline methods. Our results show that leveraging privileged features for expert routing in the student model leads to improved model performance, even when privileged features are incomplete or sparse.",
-      "published": "2026-11-21T23:32:01Z",
-      "keyword_score": 14,
-      "topics": [
-        "recommendation",
-        "systems",
-        "value"
-      ]
     },
     {
       "id": "2611.34930",
@@ -1758,214 +1698,6 @@
       "topics": []
     },
     {
-      "id": "2611.29664",
-      "title": "Position-Skipped Distillation of Sparse-Attention Indexers: Train Short, Serve Long",
-      "abstract": "Top-k sparse attention relies on an indexer, a lightweight per-layer module that ranks cached tokens so attention covers only the k highest-scoring ones. Indexers are usually distilled from dense attention at the full serving length, so every training step pays for long-context dense attention. We show that when an indexer is distilled on short sequences, its failure to generalise to longer contexts is driven mainly by rotary positional encoding (RoPE), not by degraded content matching. We propose position-skipped distillation: the indexer and the frozen teacher see short sequences whose position IDs contain a randomly placed gap, so neither ever processes more than the short training length. On DeepSeek-V2-Lite and Qwen3-30B-A3B, an indexer distilled on 8K tokens this way matches a 32K-distilled indexer to within about 0.5 perplexity up to 32K, and on DeepSeek-V2-Lite matches a 64K-distilled indexer at 64K with roughly 6x less training compute per token. On Llama-3.1-8B it trails the stronger 32K run by 0.6 perplexity, and at 64K simple position compression is often as good, so the main gain is training cost rather than quality. We also quantise indexer keys to 3-4 bits without retraining and score them with a fused integer kernel: at 4 bits, perplexity changes by at most 0.05 and the scan is 1.6-2.2x faster than half precision. In a current serving engine, the indexer speeds up decoding only for long contexts with multiple concurrent streams.",
-      "published": "2026-11-22T18:12:28Z",
-      "keyword_score": 6,
-      "topics": [
-        "systems"
-      ]
-    },
-    {
-      "id": "2611.29600",
-      "title": "Aggregation Dispersion: An Information-Geometric Diagnostic of Oversmoothing in Graph Neural Networks",
-      "abstract": "Message-passing neural networks (MPNNs) learn node representations by iteratively aggregating information from neighbors, but stacking too many layers causes all representations to converge, an effect known as oversmoothing. We propose a geometric perspective on this phenomenon. At each depth $k$, the propagation operator assigns to every node $v$ a walk distribution $p_v^{(k)}$, a probability distribution over source nodes. These walk distributions form a point cloud on the probability simplex, whose contraction to a single point characterizes complete mixing of the propagation operator, and thus oversmoothing. To measure this contraction, we use the Fisher-Rao metric, the unique Riemannian metric on the simplex invariant up to scale under sufficient statistics, whose scaled chordal distance under the square-root embedding $p \\mapsto \\sqrt{p}$ is the Hellinger distance. The resulting diagnostic, the aggregation dispersion $D_k$, is the variance of the embedded point cloud on the unit sphere. We prove that: (i) $D_k = 0$ if and only if the $k$-th step propagation matrix has rank one, a necessary and sufficient condition for complete operator mixing; (ii) $D_k$ is non-increasing with depth; (iii) the spectral gap of the propagation matrix controls the rate of this decay; and (iv) for contractive MPNNs, the aggregation dispersion upper-bounds the representation dispersion up to graph- and initialization-dependent constants. Across 14 model configurations and 11 datasets, $D_k$ attains the highest mean absolute Pearson correlation with test accuracy across depths among eight diagnostics ($|r| = 0.721$, using log-transformed diagnostic values), numerically comparable to the post-training effective rank ($|r| = 0.688$), while requiring no training.",
-      "published": "2026-11-22T16:41:51Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29596",
-      "title": "Similarity-Constrained Reweighting for Complex Query Answering on Knowledge Graphs",
-      "abstract": "Machine learning models for Complex Query Answering (CQA) on knowledge graphs estimate the likelihood of answers that are not reachable via direct traversal. Recent work has proposed extending such queries with soft entity constraints, which require the target variable to be similar or dissimilar to specified sets of entities. We study a more general formulation where similarity constraints are specified on an arbitrary variable in a query, and introduce SCORE: a computationally efficient and interpretable method for incorporating similarity constraints on an arbitrary variable of a query. SCORE is based on a lightweight and interpretable score adjustment function that only requires tuning two hyperparameters on a validation set. Our experiments show that SCORE effectively incorporates preferences while maintaining strong query answering performance. It significantly improves ranking quality when constraints apply to the target variable and performs effectively in the more general case involving constraints on intermediate variables, and its performance remains robust when applied to several existing methods for CQA. Our implementation is available at https://github.com/dfdazac/score.",
-      "published": "2026-11-22T16:34:55Z",
-      "keyword_score": 13,
-      "topics": [
-        "ranking",
-        "search"
-      ]
-    },
-    {
-      "id": "2611.29589",
-      "title": "Scalar Tuned Lens Summaries Offer Limited Incremental Value for Mid-Generation Abstention",
-      "abstract": "Mid-generation abstention aims to stop an unpromising response before spending its remaining computation budget. Intermediate transformer states may help predict eventual correctness, but whether scalar summaries of their vocabulary predictions add useful evidence is less clear. We compare Tuned Lens entropy and divergence features with final-state and raw intermediate-state probes under matched, causal evaluation. Across eight instruction-tuned models on MATH-500, raw intermediate states improve ranking, whereas scalar-only probes usually trail the final-state baseline. Scalar hybrids have positive exceptions, but their advantage over position-matched permutation controls is small. Cross-fitted residual comparisons further show that gains over a final-state probe need not require aligned scalar features. Actual stopping runs on two model sizes and two benchmarks reveal a separate accuracy--computation trade-off, with token savings overstating wall-time savings for scalar policies. The evidence supports a restricted empirical conclusion about these scalar features, not a general negative claim about intermediate representations.",
-      "published": "2026-11-22T16:23:37Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29566",
-      "title": "Think Before You Forecast: Scaling Test-Time Compute for Time Series Forecasting",
-      "abstract": "Test-time compute has become an important paradigm in computer vision and language modeling, where additional computation at inference time enables models to explore multiple candidate solutions and select or refine the most reliable one. However, time series forecasting models typically produce predictions through a single forward pass, leaving them vulnerable to distribution shifts and non-stationarity that frequently arise in real-world temporal data. We propose Time Test Compute for Time Series (TTC4TS), an architecture-agnostic framework that improves the predictive performance of frozen forecasting models at inference time. Given a pretrained backbone, the generator produces multiple candidate forecast trajectories using augmentation, retrieval, adapter. The synthesizer then selects or combines these candidates using aggregation, classification, or candidate-scoring and ranking methods to produce the final forecast. By increasing the number of candidates, TTC4TS scales test-time compute without retraining the forecasting backbone. Beyond improving point-forecast accuracy, TTC4TS can exploit candidate forecasts for uncertainty quantification, which supports improved interval forecasts. We also theoretically analyze when additional test-time computation improves forecasting. Experiments across diverse datasets and backbones demonstrate consistent gains in accuracy and calibration. Code is provided in https://github.com/Anoise/TTC4TS.",
-      "published": "2026-11-22T15:44:05Z",
-      "keyword_score": 7,
-      "topics": [
-        "ranking",
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2611.29553",
-      "title": "Detecting Is Not Choosing: What a World Model Needs to Keep a VLA Policy Safe",
-      "abstract": "Vision-language-action (VLA) policies complete most benchmark tasks but often violate safety constraints. Since they are stochastic, one remedy is to sample several candidate action chunks and execute one that a world model predicts is safe. We ask what such a model must do. In simulation, a lookahead safety filter with the simulator as an exact world model raises the safety rate of three VLA policies on LIBERO and of pi0.5 on LIBERO-Plus by 11.5 to 25.7 points. It also helps pi0.5 on three RoboCasa tasks. Learned critics trained on one policy's data detect dangerous states (pooled AUROC up to 0.864) but rank candidates at one state close to chance (within-decision AUROC 0.551-0.560), and the learned dynamics and video models we test do no better. When the simulator's state is perturbed, selection degrades long before detection. In the loop, a median position error of 3.18 mm removes 70% of the gain on LIBERO-Spatial, partly because the error also corrupts the displacement check. On LIBERO-10 the loss is smaller, and the intervals overlap. The median does not predict the cost: a pixel reader with a 0.56 mm median error keeps 6.5 points less of the gain than Gaussian error of a similar median. A world model for safety should thus be judged by within-state ranking, and its state must be accurate in the tail and on handled objects, not only in the median.",
-      "published": "2026-11-22T15:30:55Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29518",
-      "title": "Reset Dependence Is Embodied: Training Protocol Changes Which Morphologies Appear Optimal",
-      "abstract": "Robot co-design benchmarks rank bodies after training their controllers under a fixed episode protocol, but that protocol can change the ranking itself. Consequently, two studies can select different bodies from the same corpus even when they use the same task and evaluator. We study one part of that protocol, the reset rule, which ends a training episode when the robot's torso falls below a height threshold. We train proximal policy optimization (PPO) controllers for 100 DERL-evolved UNIMAL bodies with this threshold at 20% of each body's starting torso height (Standard), at 50% (Strict), or with no threshold (Reset-free), and score every controller with the same evaluator. The threshold changes which bodies look best: the rankings after Strict and Reset-free training correlate at only 0.21, against about 0.89 if seed noise were the only difference. Removing fall resets costs some bodies far more than others. Bodies evolved on flat ground lose 45% of their per-step reward relative to Standard training, and those evolved on variable terrain only 16%. Permutation tests over bodies support this difference, and on 24 bodies, flat-ground bodies gain the most from Strict over Reset-free training under both PPO and soft actor-critic (SAC). Choosing bodies by their worst reward across the three protocols costs little: in sample, they keep at least 91% of the reward of each protocol's best bodies, and over 80% averaged across held-out seeds. Co-design benchmarks should state their reset rule, test whether their rankings depend on it, and report bodies that stay strong across protocols. Project page: https://reset-dependence.github.io.",
-      "published": "2026-11-22T14:34:14Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29513",
-      "title": "Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement",
-      "abstract": "Recursive self-improvement asks a system to improve the very system that improves it. Today's language models improve themselves through data, training recipes or scaffolds. Whenever their weights change, gradient descent writes the update, not the model. We let the model write its own weights. In SELFWRITE, each generation the current model studies its own reasoning on fresh training problems, inspects its own weights and activations in a persistent Python session, and writes a program that constructs a low-rank weight edit for itself from white-box primitives (singular directions, activation contrasts between its right and wrong answers, rank-one projections, tensor computations), with no training or gradient tool. Every candidate is graded once on a hidden gate set against the current model; the best strictly improving edit is merged into the weights, and the edited model writes the next edit. On Qwen3.8-27B and math problems from DAPO-Math, five generations of SELFWRITE raise gate accuracy from 73.95% to 76.45% and accuracy on a held-out test split that the loop never sees from 76.30% to 77.75% (avg@4) and from 82.60% to 84.80% (pass@4), without a single gradient step. A language model can author useful changes to its own weights without gradients, and the edited model keeps writing useful edits.",
-      "published": "2026-11-22T14:30:51Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2611.29494",
-      "title": "CoHABIT: Complementary Evaluation of Furniture Layouts through Spatial Rules and Household Routines",
-      "abstract": "We introduce CoHABIT, a framework for evaluating furniture layouts through complementary spatial rules and household routines. Static assessment captures geometric validity, ergonomic access, functional organization, and configurable design preferences, including Feng Shui. Dynamic assessment uses learned resident policies to simulate everyday activities, resource sharing, coordination, and individual burdens in multi-agent households. Controlled comparisons show how spatial criteria and household behavior reveal distinct aspects of layout quality, while resident profiles and scheduling influence furnishing rankings. Independent verification of household needs grounds dynamic comparisons in observed outcomes, enabling interpretable assessments of how furnished environments serve different households.",
-      "published": "2026-11-22T14:02:51Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2611.29484",
-      "title": "Vanishing Initialization Turns Diagonal Tensor Gradient Flow into Greedy Matching",
-      "abstract": "We study gradient-flow (GF) learning of tensors from vanishing initialization in canonical polyadic (CP) factorization models. For tensors of order $ν\\geq3$ whose targets are diagonal in mode-wise orthonormal bases, we prove that the limiting learning dynamics follows a simple greedy bipartite matching process. Each rank-one component of the model, called an atom, can potentially learn each rank-one component of the target, called a scalar sector. Every atom--sector pair has an initialization-dependent activation clock, representing the time at which the atom would grow to macroscopic size in that sector if the pair evolved in isolation. Processing these clocks in increasing order and selecting a pair whenever neither its atom nor its sector has been selected before determines the sequence of actual learning events. We prove that the GF trajectory converges to the corresponding staircase of learned target components. The task of learning modular addition by a CP model with complex weights falls exactly into this framework after Fourier diagonalization. Its activation clocks are independent and identically distributed, allowing us to combine the GF reduction with known random matching asymptotics and derive an explicit, distribution-free large-system loss curve after time reparametrization. We also obtain an asymptotic formula relating this curve to the original GF training time. For models with real weights, conjugate Fourier modes instead form two-dimensional blocks with richer internal structure. We characterize their rank and border-rank cascade and conjecture that the corresponding GF dynamics follows interleaved multi-stage learning processes.",
-      "published": "2026-11-22T13:40:34Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29381",
-      "title": "Gaussian Belief Propagation and Periodic Jacobi Matrices on Trees: Spectral Curve, Antibound Poles, and Fixed Points",
-      "abstract": "Diagonal Green functions of a periodic Jacobi operator on a universal covering tree satisfy the scalar Gaussian belief propagation covariance equations on the finite connected loopless base multigraph. At cycle rank at least two, the Green functions continue to simple antibound poles at both Perron values for arbitrary real potentials and nonzero real weights. This proves the conjecture of Christiansen, Simon and Zinchenko. For positive weights the pole result includes self-loops. On loopless graphs the lower pole is the walk-summability threshold. Each energy strictly between it and the spectral bottom has at least two fixed points with positive definite local beliefs. On a connected simple graph, some coefficients yield a compact component of positive solutions exactly when the graph contains two vertex-disjoint connected subgraphs of cycle rank at least two. The covariance curve is generically irreducible, with one sheet per edge subset with no vertex of degree one. For cycle rank at least two and generic real coefficients, the diagonal Green functions, infinite half-tree $m$-functions and the density-of-states Stieltjes transform all have this degree, answering a question of Avni, Breuer and Simon. Then all eigenvalues of the signed Jacobi matrices are antibound poles. Signed principal submatrices classify finite points with nonzero residue of $(\\sum_i V_i) dz$, where $V_i$ are the vertex variances. We give a genus formula. Near zero potentials and unit weights on $K_4$, independently varying the coefficients leaves the cover spectrum an interval. This refutes Avni, Breuer and Simon's conjecture on the density of parameters with all gaps open. In block models, generic irreducibility and a uniqueness criterion extend, and at uniform dimension $p$ the degree can exceed $L^p$ for scalar degree $L$. Part of the scalar theory is formally verified in Lean 4 with Mathlib.",
-      "published": "2026-11-22T10:51:20Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29367",
-      "title": "BenchMint: From Real-World Tasks to Executable Benchmarks",
-      "abstract": "Large language models (LLMs) need evaluations of everyday reasoning and tool use, such as planning itineraries under user constraints and grounding numerical answers in evidence. We introduce BenchMint, an automated benchmark-construction workflow, and Daily-Life, its collection of 100 selected tasks across 11 real-world domains. BenchMint jointly constructs tasks and scoring criteria from the same source documents. Language-model judges assess possible answers against these criteria using tool traces and private evidence. We report 26 model/harness configurations, including GPT, Claude and Gemini families; 17 have complete domain profiles. These are descriptive configuration results, not a controlled model ranking. In one selected travel task, we corrected the reference total from 320 to 380 minutes while keeping both answers unchanged. The incorrect answer's arithmetic verdict switched from pass to fail; the correct answer's switched from fail to pass. With one ballot per cell, this exposes a reference error without establishing repeatability or collection-wide validity. Incomplete construction comparisons establish no general advantage of joint authoring or feedback-guided revision.",
-      "published": "2026-11-22T10:13:31Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29364",
-      "title": "SleepXA: Composing Pretrained Neural and Cardiac Foundation Models for Sleep Representation Learning",
-      "abstract": "Physiological signals recorded during sleep provide synchronized views of neural, cardiac, respiratory, and other bodily systems, while preserving modality-specific information. Existing EEG and ECG foundation models already capture rich but distinct physiological structure, motivating an alternative to training a multimodal sleep model from scratch: composing existing pretrained models. We introduce SleepXA, a framework that uses synchronized polysomnography (PSG) to compose independently pretrained neural and cardiac foundation models. SleepXA combines pretrained EEG and ECG encoders with lightweight encoders for additional PSG modalities, and learns shared and modality-specific representations through sleep-guided alignment. We pretrain SleepXA on 9,230 overnight PSG recordings from three large cohorts and evaluate it on 27 downstream tasks spanning sleep representation, clinical and disease prediction, and daytime physiological transfer. SleepXA ranks among the top two methods on 22 of 27 tasks. Controlled experiments further show consistent benefits across sensor configurations and EEG-ECG backbone choices, while pretrained initialization outperforms architecture-matched training from scratch and SleepXA surpasses alternative multimodal composition strategies. These results suggest that synchronized multimodal physiology can serve as a natural interface for composing existing physiological foundation models, yielding reusable representations that extend beyond sleep to clinical and daytime physiological settings.",
-      "published": "2026-11-22T10:09:12Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2611.29340",
-      "title": "DeciForm: Incorporating Task Structure into Decision Models",
-      "abstract": "Decision models unify candidate selection, Boolean judgment, and numerical scoring within a single model. Their answer spaces nevertheless carry different structures: classification candidates form an unordered set, while numerical scores have an intrinsic order and distance. We introduce Deciform, which incorporates these distinctions into computation and supervision. Candidate-free queries and isolated candidate branches support consistent classification under reordering. A log--spherical objective trains candidate probabilities, while a decimal-prefix readout combines individual-value and interval-weighted cumulative supervision for numerical scoring. Shared adapters, task-private residuals, and output-channel gains support joint adaptation. On a shared 15,000-request test set, Deciform improves all three decision metrics on Qwen and ModernBERT; source-normalized errors support the Score gains across the data mixture. Canonicalized joint encoding also eliminates tested order flips, while isolation further improves prediction metrics. Separate objective studies and main-configuration ablations examine the classification and numerical components. After one epoch of MIND-small adaptation, Deciform improves multi-positive news ranking on both backbones. These results support matching encoding and supervision to answer-space structure within a unified decision interface.",
-      "published": "2026-11-22T09:16:53Z",
-      "keyword_score": 10,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2611.29286",
-      "title": "LLM-Based Assistant for Dog Care Guidance",
-      "abstract": "This study investigates whether domain grounding through Retrieval-Augmented Generation (RAG) and parameter-efficient fine-tuning using Low-Rank Adaptation (LoRA) can enhance the accuracy and reliability of pet care advice generated by large language models (LLMs). We curated a dataset of breed-specific dog care information and used it to develop two systems: a RAG pipeline based on TinyLlama-1.1B-Chat-v1.0, and a fine-tuned LLaMA-3.2-1B model adapted using LoRA. Both systems were evaluated on 15 dog care questions. The RAG model achieved a perfect average score of 2.0, outperforming the fine-tuned model (mean = 1.47). Statistical analyses, including Welch's t-test, Mann-Whitney U, and Wilcoxon signed-rank tests (all p < 0.05), confirmed the significance of the performance gap. Our findings suggest that retrieval-based domain grounding leads to more accurate, consistent, and trustworthy responses than standalone fine-tuning in specialized LLM applications.",
-      "published": "2026-11-22T07:19:38Z",
-      "keyword_score": 7,
-      "topics": [
-        "ranking",
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2611.29275",
-      "title": "DriveOddsBench: Are Driving Video World Models Aligned with Real-World Odds?",
-      "abstract": "Video world models predict how a scene will evolve, and their sampled futures are increasingly used in place of the real one, from planning to simulation. These uses assume that the samples are aligned with real-world odds, with each future appearing among them as often as it would follow the same history in reality, yet current evaluations only score how real each sample looks. Testing this assumption on real driving data is hard for three reasons. Each recorded history has only one real future, so the true probabilities are unknown. Physical quantities must be read from video, where reading errors can look like model errors. Finally, the many possible analyses invite selective reporting. We introduce DriveOddsBench, a pre-registered benchmark that addresses all three. First, if the samples follow the real distribution, the rank of the real outcome among them is uniform in every history, so pooled ranks test them without probability labels. Second, one validated instrument reads the same quantities, such as the lead-vehicle gap and the ego motion, from the generated futures and from the real future, which first passes through the world model's autoencoder so that both are read alike. Third, all confirmatory analyses were frozen before any test clip was measured. We test eleven general and driving world models on 200 held-out Argoverse 2 histories in five scenario families, with 35,200 generated futures. None is aligned, and every model underestimates its uncertainty. The real outcome falls outside the range of all 16 samples in 28-61% of cases instead of the 11.8% expected under the real distribution. Five models are significantly skewed, in opposite directions, and the largest errors are in the ego motion. Nine models beat climatology without being aligned, and among these models neither type nor scale predicts which comes closest.",
-      "published": "2026-11-22T06:46:57Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29269",
-      "title": "Dually Constrained Parameter Projection for Continual Learning",
-      "abstract": "Continual learning requires a model to learn multiple new tasks sequentially while retaining performance on previous tasks. Projecting model parameters onto the Jacobian null space of previous tasks after unconstrained training on a new task has emerged as an effective paradigm. However, unidirectional projection merely minimizes the parameter distance to the new-task optimum, overlooking the new-task loss landscape. To address this limitation, we propose DUET, a bidirectional projection algorithm that imposes Jacobian null-space constraints from both previous and new tasks during post-training projection. Specifically, DUET formulates the post-training adjustment as a dually constrained optimization problem. It minimizes the distance between parameters before and after training on a new task, subject to loss preserving constraints on both tasks. To solve the optimization problem, we develop an alternating bidirectional projection algorithm, whose convergence is guaranteed by the contraction mapping theorem. For reliable multi-step projection, we rectify existing step size selection criteria via an effective-rank aware formulation, overcoming their failure under rank-deficient Jacobians. Extensive experiments demonstrate that DUET consistently outperforms existing unidirectional projection methods and achieves state-of-the-art performance on multiple datasets.",
-      "published": "2026-11-22T06:23:48Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29155",
-      "title": "ContextFact: Remembering Facts in Context for Long-Term Conversational Agents",
-      "abstract": "Agents built on large language models must maintain continuity across repeated interactions with users. However, long-term conversations scatter facts across turns and sessions, making it difficult to retrieve the right evidence with enough context. Memory for such conversations must therefore preserve facts with their context while keeping evidence selectively accessible. We first study how memory construction and retrieval-unit boundaries affect answerability and evidence access. Reading the entire memory bank reveals gaps that cannot be resolved by retrieval selection alone, showing that some context must be preserved during memory construction. Adjacent-turn grouping improves evidence access at matched unique-turn budgets, while wider windows do not consistently help. This motivates keeping fact-specific context local while organizing cross-session evidence separately. We propose ContextFact, which links context-preserving fact memories with source-grounded entity representations. Within sessions, it gathers the context needed to interpret each fact. Across sessions, it aligns recurring referents and revisits the source dialogue to reconstruct coherent entity representations linked to the supporting facts. At query time, ContextFact retrieves fact and entity views, reranks them independently, and uses entity-linked expansion to surface related facts; complete entity representations then provide organized cross-session evidence. With Qwen3.5-27B as the backbone, ContextFact achieves state-of-the-art performance while using only $21\\%$ of the evidence tokens consumed by the strongest evaluated baseline, obtaining $86.49\\%$ overall judge accuracy on LoCoMo and $91.00\\%$ on LongMemEval-S. Controlled ablations support context-preserving fact boundaries and source-grounded entity reconstruction, while entity readout improves multi-hop accuracy beyond adding more facts.",
-      "published": "2026-11-22T02:25:07Z",
-      "keyword_score": 6,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2611.29151",
-      "title": "Medical Specialty Prediction from Bangla Patient Narratives: A Comparative Study of ML, DL, Transformers, and LLMs",
-      "abstract": "Timely access to appropriate medical specialists remains a bottleneck in Bangladesh's healthcare system, as patients describe symptoms in informal Bangla rather than clinical terms, leading to ineffective referrals. This paper compares four model families for predicting medical specialties from Bangla patient narratives: six machine learning (ML) models using hybrid TF-IDF features, four deep learning (DL) models using Word2Vec embeddings trained on the corpus, four fine-tuned transformers, and five large language models (LLMs) evaluated zero-shot. From a corpus of 3798 patient records covering 20 specialties, we retained the five with the most records (Medicine, Gynecology, Dermatology, Pediatrics, Gastroenterology) and split the resulting 2730 records 80:20 into training and test sets shared by all families. The best transformer was XLM-RoBERTa (86.26% accuracy, 86.21% macro-F1), the best ML model was SVM (84.98%, 84.92%), the best DL model was Bidirectional GRU (80.77%, 80.83%), and the best LLM was Gemini (90.29%, 90.15%). Holm-corrected paired McNemar tests show SVM significantly outperforming Bi-LSTM (adjusted p = 0.004), whereas the Gemini-versus-Grok gap does not survive correction (adjusted p = 0.104), and neither the strongest transformer versus the weakest LLM (Grok) nor SVM versus the strongest transformer reaches significance. A tuned classical model is thus statistically indistinguishable from the strongest transformer, so accuracy rankings alone should not be read as evidence of one family's superiority. The findings provide a comparative baseline for Bangla medical text classification.",
-      "published": "2026-11-22T02:18:18Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2611.29058",
-      "title": "Sub-Gaussian HDLSS Principal Component Analysis: High-Probability Theory and Numerical Evidence for NRM, CDM, and Block Noise Reduction",
-      "abstract": "We study principal component analysis when the dimension d is much larger than the sample size n under an independent-factor sub-Gaussian model. The dual sample covariance is decomposed into a finite-rank score matrix, an isotropic bulk shift, and a high-probability remainder governed by the bulk trace τ_0, Frobenius scale q_0, and largest noise eigenvalue b_0 = ||Λ_0||_{op}. This decomposition separates fixed-score HDLSS limits from joint limits in which n also grows. It shows that sequential noise reduction generally targets a score oracle containing a later-spike subtraction, while an oracle block correction avoids that subtraction when the signal rank is known. A parallel cross-data-matrix bound explains the benefit and cost of sample splitting. Reproducible Gaussian-factor simulations with 1,000 replications per configuration confirm the score-oracle approximation, the multi-spike subtraction, the separation between eigenvalue and eigenvector scales, and the population transition when n grows.",
-      "published": "2026-11-21T21:37:47Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2611.29050",
-      "title": "Certified Comparative Statics for Conservation-Law Equilibrium Layers, with an Application to RNA Interference",
-      "abstract": "Implicit and equilibrium neural layers define their output as the fixed point of a map. Existing theory certifies that this fixed point exists; it does not certify how it responds to its inputs. For a conservation-law layer with order-preserving coupling we give a form-independent answer: every input-output comparative static is sign-certified if and only if the residual Jacobian is a nonsingular M-matrix, and the certified sign depends only on the sign of the occupancy derivative, so one guarantee covers Langmuir, Hill, and saturating-exponential occupancies. The M-matrix machinery is classical; the contribution is form-independence as the portable invariant, the first certified-sign sensitivity result for a layer of this class, and a sharp phase boundary at which certification is lost while the equilibrium remains well posed. Three consequences follow: the phase boundary, which is strictly stronger than the M-matrix condition; competitive derepression, whose derivative is identically zero for any independent per-target scorer and provably nonzero here; and non-submodularity of resource-coupled suppression. We instantiate on siRNA off-target competition and validate on real public data only, across seventeen microRNAs, two titration studies, and a paired chemical-modification experiment; a second, non-biological instantiation shows the same certified sign on measured physical data. As a trainable layer the operator learns end-to-end while remaining certified-monotone by construction, reaching magnitude parity with a parameter-matched feedforward baseline while expressing a competition effect that baseline cannot represent for any weights. The single-pool instantiation validates the mechanism but does not rank off-target magnitude or resolve position-specific design. Code: https://github.com/shadi97kh/certified-equilibrium-layers",
-      "published": "2026-11-21T21:28:19Z",
-      "keyword_score": 4,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
       "id": "2611.34576",
       "title": "Procedure Inference as Memory: Learning Recruiter Decision Procedures from OKF-Structured Episodes in Multi-Session Hiring Assistants",
       "abstract": "Multi-session hiring assistants must infer evolving recruiter preferences and decision patterns across projects and time. We introduce Open Knowledge Format (OKF)-indexed episodic memory to organize interactions and retrieve related events through their lineage. We also introduce Procedure Memory, which learns reusable decision procedures from these episodes through prompted reflection or reinforcement learning. We compare these approaches with no memory, full-history context, and conversation search, and evaluate Jev-class models for index navigation and GPT-5.6 Luna as a lower-cost alternative to GPT-5.4. In our evaluation, OKF-indexed retrieval achieves low-priority preference F1 scores of 0.93-0.95 at medium and high preference overlap between hiring projects. It significantly outperforms full-history context and conversation search in both settings, and no memory at high overlap, while using 69% fewer context tokens than full history. Procedure Memory reduces conversational turns by up to 39% relative to no memory. Qualitative and long-horizon evaluations provide evidence of temporal reasoning, with RL-learned procedures achieving 60% on both correct abstention and exact-field identification. Jev-class models improve conversational efficiency but more frequently miss temporally relevant evidence, highlighting the importance of evidence selection. On PersonaMem-v2, Procedure Memory with OKF retrieval achieves 50.2% accuracy versus 48.6% for full-history context and 29.0% for no memory, using 90.5% fewer reader input tokens than full history. GPT-5.6 Luna performs comparably to GPT-5.4 at lower cost. These findings highlight the value of structured episodic memory and learned decision procedures for efficient personalization and temporal reasoning.",
@@ -2246,72 +1978,6 @@
         "search",
         "systems"
       ]
-    },
-    {
-      "id": "2611.29697",
-      "title": "Where Do Fact-Checking Errors Arise? Separating Retrieval, Search Control and Judgement in Evidence-Grounded Verification",
-      "abstract": "An evidence-grounded fact-checker can fail because it does not find the evidence or because it does not use it; end-to-end accuracy does not tell the two apart. We present a protocol that follows the reference evidence from the store to the verdict and separates retrieval, search control, judgement and verdict validation. We assess 293 claims from FEVER, FEVER 2.0 and AVeriTeC with one open-weights 9B model under two evidence conditions: small stores of annotated evidence, where discovery is easy, and the full source collections. In the control condition a single hybrid retrieval pass delivers complete reference evidence for 226 of 228 evidence-bearing claims, and adaptive controllers and a tool agent spend two to nine times as many model calls without a consistent gain. Of 34 decisive claims labelled as lacking evidence, 33 have the complete evidence in the packet: in 15 the judge abstains, and in 18 validation rules overturn a decisive verdict. On AVeriTeC these rules lower single-pass accuracy by six points, to 65.0% (balanced accuracy 57.6%). Ten judges from eight model families also show abstentions and validation conversions on fixed packets. Against the full stores hybrid single-pass accuracy falls by 17 to 29 points. Wikipedia evidence recovery declines; AVeriTeC recovery changes from annotated answers to cited pages and is measured separately. No controller recovers the accuracy loss. The agent also shows no resolved gain on 714 further Wikipedia claims. Evidence recovery, judgement and validation should be measured separately before an error is attributed to search.",
-      "published": "2026-11-22T18:58:15Z",
-      "keyword_score": 18,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2611.29419",
-      "title": "VistaTree: Question Answering over Long Multimodal Documents with Image-Derived Summary Trees",
-      "abstract": "Answering questions over long multimodal documents requires locating relevant evidence across pages containing text, tables, and figures. When the document exceeds the model's context window, selective retrieval becomes necessary. We introduce VistaTree, a document question-answering agent that builds a summary tree directly from rendered page images. VistaTree segments documents into contiguous page spans, recursively groups them into a topic hierarchy, and refines sibling summaries to distinguish neighboring sections. At query time, the agent uses node summaries to select relevant nodes and reads the corresponding pages, using hierarchical navigation when the full outline exceeds the context budget. Experiments on MMLongBench-Doc and LongDocURL evaluate answer quality and retrieval cost using a locally hosted vision-language model, and quantify the performance gap between global and hierarchical access to the index.",
-      "published": "2026-11-22T11:55:45Z",
-      "keyword_score": 6,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2611.29255",
-      "title": "NoeVera: Can Knowledge Guide Experiments and Experiments Refine Knowledge?",
-      "abstract": "With the growing demand for large language model (LLM) services, optimizing LLM serving systems is becoming increasingly complex, and the bottleneck is no longer predicting how a given configuration will perform. The harder problem is deciding what to investigate: which mechanisms matter for a workload, which configurations are worth testing, and what evidence a decision still needs. In this work, we present NoeVera, an agentic Second Brain that goes beyond just one-shot retrieval by turning papers, code, benchmarks, and experimental results into a persistent, provenance-preserving knowledge base with three planes: source evidence, reusable synthesis, and agent memory. Decision-aware retrieval assembles compact evidence packs, role-specific agents reason over them and invoke a simulator (Vidur or GAUSS) whenever quantitative support is needed, and every finding is written back as a scoped evidence record, so knowledge guides experiments and experiments refine knowledge. In configuration search over four serving scenarios, NoeVera comes within 5% of the optimum in a median of 6-7 simulator calls, versus 9 for Bayesian optimization and 15 for a knowledge-free agent with the same tools; on A100 GPUs, its representative configurations deliver ~1.30x vLLM-default throughput and meet every scenario's latency objective. When reused, provenance-preserving evidence records over-generalize on only 8% of applicability traps, versus 28% for a general-purpose agent memory. On the held-out 48-task split of a 72-task benchmark, NoeVera scores 29% higher than an equally equipped agent and 36% higher than its single-call retrieval counterpart (0.80 vs. 0.62 and 0.59), and even when baselines receive NoeVera's own prompts, a statistically significant part of its evidence-evolution advantage remains.",
-      "published": "2026-11-22T05:49:43Z",
-      "keyword_score": 8,
-      "topics": [
-        "retrieval",
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2611.29252",
-      "title": "Zarc: Exact Nearest Neighbors over a Billion Vectors in Seconds",
-      "abstract": "Exact k-nearest-neighbor vector search lies on the critical path of machine learning systems, from sparse attention in the latest large language models (LLMs) to long-context memories and training-data deduplication. Exhaustive GPU search scans the whole dataset for every query, while approximate indexes return inexact neighbors. Recent methods skip almost every vector with a cheap half-precision proof that it lies too far away, but only on one GPU that holds the whole dataset. Our insight is to keep only the short rows of these proofs in GPU memory and to fetch the few remaining full vectors from host memory. Our system, Zarc, answers Euclidean, cosine, inner-product, and filtered queries exactly under updates. On four H100 GPUs, it answers 10,000 exact queries over one billion vectors in 1.1 seconds instead of five minutes. On eleven open LLMs, it retrieves the exact top-10 attention keys 2.2x to 13.1x faster than exhaustive search. In sparse attention over one million tokens, it runs 3.1x faster than bf16 selection with FlashInfer, which misses the exact top-64 for most queries.",
-      "published": "2026-11-22T05:45:22Z",
-      "keyword_score": 6,
-      "topics": [
-        "search"
-      ]
-    },
-    {
-      "id": "2611.29206",
-      "title": "DataRecycle: Trustworthy Distillation of Structured Data from Scattered Web Evidence",
-      "abstract": "The web contains vast amounts of scattered quantitative evidence that is difficult to organize into comparable and verifiable structures. Yet its unstructured, sparse, and sometimes conflicting nature makes a systematic distillation costly and error-prone. Existing approaches force users to make a trade-off: search engines return document lists that require labor-intensive extraction and reconciliation, while generative AI systems produce fluent summaries that obscure data provenance, introduce reporting bias, and hide inconsistencies. We present DataRecycle, an interactive system that helps transform scattered web evidence into structured tables of comparable numerical facts. Given a user's query or statement, DataRecycle decomposes it into entities and attributes, retrieves candidate evidence, and organizes scattered, potentially conflicting records in a table-based evidence view. To address key challenges in automated data distillation (i.e., incomplete retrieval, untraceable generation, sparse data distribution, and multi-source inconsistency), DataRecycle adopts an ontology-guided, top-down data acquisition strategy, visualizes the recorded lineage from retrieved snippets to extracted values, and aligns heterogeneous data across dimensions such as time, definition, and scale. We evaluate DataRecycle through module-level experiments, a usage scenario, and a user study, showing that the system helps users organize numerical web evidence into provenance-linked tables and inspect uncertainty and conflicting sources.",
-      "published": "2026-11-22T04:06:48Z",
-      "keyword_score": 15,
-      "topics": [
-        "retrieval",
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2611.29112",
-      "title": "Bridging Blind Spots With Words: Decentralized Multi-View Spatial Reasoning via Language-Constrained Communication",
-      "abstract": "As multimodal LLMs (MLLMs) get increasingly used as collaborative partners across embodied robotics, AR/VR, and multi-user systems, spatial reasoning is now often distributed across agents with partial environment visibility, necessitating spatial reasoning integration. Prior work in language-mediated spatial integration is however strictly limited to simplified two-agent scenarios. To address this gap, we first formalize the general problem of decentralized multi-view spatial reasoning, where N agents observe distinct viewpoints, exchange budget-constrained natural language messages, and collaborate to enable a listener to answer spatial queries. We then introduce a novel multi-view spatial benchmark to isolate queries that demand non-trivial multi-view integration. Through an extensive empirical study, we discover that the penalty of restricting decentralized spatial reasoning to natural language with limited budget is far smaller than suggested by prior two-agent literature. Nevertheless, we observe that substantial headroom still remains for multi-agent spatial reasoning in this setting, as evidenced by a significant gap between current centralized performance and an oracle best-of-K ceiling. Moreover, we show that reinforcement learning with credit assignment substantially bolsters the decentralized model, effectively closing the gap with the centralized baseline.",
-      "published": "2026-11-22T00:23:01Z",
-      "keyword_score": 3,
-      "topics": [
-        "search"
-      ]
     }
   ],
   "prefilter": [
@@ -2321,18 +1987,15 @@
     "2611.30142",
     "2611.33036",
     "2611.31344",
-    "2611.29462",
     "2611.34366",
     "2611.33890",
     "2611.33844",
     "2611.31656",
     "2611.32780",
-    "2611.33240",
     "2611.29966",
     "2611.29948",
     "2611.33497",
     "2611.30243",
-    "2611.29697",
     "2611.29988",
     "2611.34407",
     "2611.30554",
@@ -2341,15 +2004,11 @@
     "2611.32203",
     "2611.32118",
     "2611.31185",
-    "2611.29206",
     "2611.33542",
     "2611.33322",
     "2611.30423",
-    "2611.29094",
     "2611.32147",
     "2611.29978",
-    "2611.29596",
-    "2611.34436",
     "2611.31951",
     "2611.31767",
     "2611.30156",
@@ -2358,7 +2017,6 @@
     "2611.34707",
     "2611.30715",
     "2611.31319",
-    "2611.29340",
     "2611.34576",
     "2611.33627",
     "2611.31882",
@@ -2372,43 +2030,30 @@
     "2611.31496",
     "2611.31038",
     "2611.30509",
+    "2611.30087",
+    "2611.29859",
+    "2611.34708",
+    "2611.34509",
+    "2611.33119",
+    "2611.32823",
+    "2611.32439",
+    "2611.32406",
     "2611.30111",
     "2611.34760",
     "2611.30773"
   ],
   "reviews": [
     {
-      "id": "2611.29094",
-      "cached": true,
-      "status": "eligible",
-      "score": 66,
-      "reason": "为特权特征缺失下的蒸馏路由提供可借鉴设计，但仅离线NE、增益极小且无线上验证。"
-    },
-    {
       "id": "2611.32125",
       "status": "error",
       "error": "Review failed after retry: Evidence excerpt absent from cited page"
     },
     {
-      "id": "2611.33240",
-      "cached": true,
-      "status": "eligible",
-      "score": 72,
-      "reason": "提供“结构基线+提升量+结构占比”的评估框架和按步类型拆分的做法，可迁移到电商精排与生成式重排的离线评估；但证据限于教育日志的离线观察，无线上A/B。"
-    },
-    {
-      "id": "2611.32200",
-      "cached": false,
-      "status": "rejected",
-      "score": null,
-      "reason": null
-    },
-    {
-      "id": "2611.29462",
+      "id": "2611.33844",
       "cached": false,
       "status": "eligible",
-      "score": 68,
-      "reason": "逐物品自适应计算深度对精排序列建模有迁移价值，但仅在三个公开数据集离线验证，无线上A/B。"
+      "score": 60,
+      "reason": "为多级重排的粗排插入与阶段取舍提供可复用的对照协议和证据修复/破坏指标，但仅限RAG长上下文QA基准，未验证电商排序与线上A/B。"
     },
     {
       "id": "2611.31951",
@@ -2416,160 +2061,176 @@
       "error": "Review failed after retry: Evidence excerpt absent from cited page"
     },
     {
-      "id": "2611.34436",
-      "cached": false,
-      "status": "eligible",
-      "score": 73,
-      "reason": "把多模态语义变成可跨商品复用的显式偏好坐标，对精排价值建模和冷启动/低活用户有直接借鉴价值；但仅在公开数据集离线评测，无线上A/B，且概念构建依赖离线大模型。"
-    },
-    {
-      "id": "2611.30156",
+      "id": "2611.31185",
       "cached": false,
       "status": "eligible",
       "score": 60,
-      "reason": "为跨域迁移中的多样性退化提供可插拔的推拉干预，但仅离线评测、无线上验证。"
+      "reason": "为精排/生成式重排的RL增益归因提供可迁移的角色级干预分解思路，但实验限于问答搜索智能体与EM指标，未涉及电商排序或线上A/B。"
+    },
+    {
+      "id": "2611.34707",
+      "status": "error",
+      "error": "Review failed after retry: Evidence excerpt absent from cited page"
+    },
+    {
+      "id": "2611.33653",
+      "cached": false,
+      "status": "eligible",
+      "score": 73,
+      "reason": "统一生成式查询理解与多任务RL奖励设计对电商搜索上游有直接参考价值，但线上收益未做模块级归因，且拼写纠错在小模型上未超基线。"
+    },
+    {
+      "id": "2611.33627",
+      "cached": false,
+      "status": "eligible",
+      "score": 60,
+      "reason": "对做生成式检索/推荐中供给方策略性优化与平台机制设计的工程师有直接借鉴，但全部证据来自仿真回放而非线上A/B。"
+    },
+    {
+      "id": "2611.31656",
+      "cached": false,
+      "status": "eligible",
+      "score": 65,
+      "reason": "为精排引入“按使用反馈在线更新价值+时间衰减”的可落地框架，但证据限于小规模记忆检索基准，未验证电商场景。"
     }
   ],
   "abstract_candidates": [
     {
-      "id": "2611.32125",
-      "score": 80
+      "id": "2611.33653",
+      "score": 68
     },
     {
-      "id": "2611.29462",
-      "score": 70
+      "id": "2611.32917",
+      "score": 58
+    },
+    {
+      "id": "2611.32125",
+      "score": 82
     },
     {
       "id": "2611.33844",
-      "score": 64
-    },
-    {
-      "id": "2611.33240",
       "score": 76
     },
     {
-      "id": "2611.34407",
+      "id": "2611.31656",
+      "score": 66
+    },
+    {
+      "id": "2611.29948",
+      "score": 64
+    },
+    {
+      "id": "2611.34188",
       "score": 60
     },
     {
       "id": "2611.31185",
-      "score": 58
-    },
-    {
-      "id": "2611.29094",
-      "score": 88
-    },
-    {
-      "id": "2611.34436",
-      "score": 68
-    },
-    {
-      "id": "2611.31951",
-      "score": 70
-    },
-    {
-      "id": "2611.30156",
-      "score": 66
-    },
-    {
-      "id": "2611.32200",
       "score": 72
     },
     {
+      "id": "2611.31951",
+      "score": 74
+    },
+    {
       "id": "2611.34707",
-      "score": 64
+      "score": 72
+    },
+    {
+      "id": "2611.33627",
+      "score": 68
+    },
+    {
+      "id": "2611.34708",
+      "score": 55
     }
   ],
   "shortlist": [
     {
-      "id": "2611.29094",
-      "score": 88
-    },
-    {
       "id": "2611.32125",
-      "score": 80
+      "score": 82
     },
     {
-      "id": "2611.33240",
+      "id": "2611.33844",
       "score": 76
     },
     {
-      "id": "2611.32200",
+      "id": "2611.31951",
+      "score": 74
+    },
+    {
+      "id": "2611.31185",
       "score": 72
     },
     {
-      "id": "2611.29462",
-      "score": 70
+      "id": "2611.34707",
+      "score": 72
     },
     {
-      "id": "2611.31951",
-      "score": 70
-    },
-    {
-      "id": "2611.34436",
+      "id": "2611.33653",
       "score": 68
     },
     {
-      "id": "2611.30156",
+      "id": "2611.33627",
+      "score": 68
+    },
+    {
+      "id": "2611.31656",
       "score": 66
     }
   ],
   "eligible": [
     {
-      "id": "2611.29094",
-      "rubric": {
-        "fit": 4,
-        "evidence": 2,
-        "action": 4
-      },
-      "primary_topic": "ranking",
-      "score": 66
-    },
-    {
-      "id": "2611.33240",
+      "id": "2611.33844",
       "rubric": {
         "fit": 3,
-        "evidence": 4,
-        "action": 4
-      },
-      "primary_topic": "ranking",
-      "score": 72
-    },
-    {
-      "id": "2611.29462",
-      "rubric": {
-        "fit": 4,
         "evidence": 3,
         "action": 3
       },
-      "primary_topic": "recommendation",
-      "score": 68
+      "primary_topic": "ranking",
+      "score": 60
     },
     {
-      "id": "2611.34436",
+      "id": "2611.31185",
+      "rubric": {
+        "fit": 3,
+        "evidence": 3,
+        "action": 3
+      },
+      "primary_topic": "llm4rec",
+      "score": 60
+    },
+    {
+      "id": "2611.33653",
       "rubric": {
         "fit": 4,
         "evidence": 3,
         "action": 4
       },
-      "primary_topic": "recommendation",
+      "primary_topic": "llm4rec",
       "score": 73
     },
     {
-      "id": "2611.30156",
+      "id": "2611.33627",
       "rubric": {
         "fit": 3,
         "evidence": 3,
         "action": 3
       },
-      "primary_topic": "recommendation",
+      "primary_topic": "search",
       "score": 60
+    },
+    {
+      "id": "2611.31656",
+      "rubric": {
+        "fit": 3,
+        "evidence": 3,
+        "action": 4
+      },
+      "primary_topic": "retrieval",
+      "score": 65
     }
   ],
   "recent_topics": [
-    "ctr",
-    "calibration",
-    "bundling",
     "retrieval",
     "value",
     "llm4rec",
@@ -2587,11 +2248,14 @@
     "llm4rec",
     "ranking",
     "llm4rec",
-    "llm4rec"
+    "llm4rec",
+    "recommendation",
+    "ranking",
+    "recommendation"
   ],
   "selected": [
-    "2611.34436",
-    "2611.33240",
-    "2611.29462"
+    "2611.33653",
+    "2611.31656",
+    "2611.33627"
   ]
 }
