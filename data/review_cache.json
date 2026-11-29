@@ -1546,5 +1546,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 14
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.33653v1": {
+    "id": "2611.33653",
+    "title": "OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding",
+    "abstract": "Multilingual e-commerce search requires robust query understanding to convert cross-lingual user queries with varied linguistic patterns into standardized semantic representations that support retrieval and ranking. However, traditional Query Understanding systems suffer from error accumulation, separately optimized subtasks that ignore their mutual correlations, and high maintenance costs. To address these issues, this paper proposes OneQuery, a unified generative framework for multilingual query understanding based on domain-specific large language models in e-commerce. We reformulate four subtasks, namely Language Recognition, Spelling Correction, Translation, and Query Tagging, into a unified Sequenceto-Structure autoregressive generation process constrained by predefined schemas, and design a three-stage progressive training pipeline with multi-task reinforcement learning alignment. OneQuery demonstrates consistent gains over baselines across all tasks and remains effective across different backbone sizes, and online experiments in the AliExpress e-commerce search scenario further confirm its practical value for industrial deployment.",
+    "authors": [
+      "Mingyu Zhang",
+      "Jiejie Qin",
+      "Jianhui Ji",
+      "Rong Xiao",
+      "Meishan Zhang",
+      "Xiaoyi Zeng"
+    ],
+    "published": "2026-11-25T02:19:27Z",
+    "url": "https://arxiv.org/abs/2611.33653v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33653v1",
+    "explanation": {
+      "problem": "多语言电商搜索里，语种识别、纠错、翻译、打标各用一个模型串行处理，上游出错会一路传到下游，维护也麻烦。",
+      "method": "把原始查询作为输入，让一个领域大模型直接输出包含语种、纠错后查询、英文翻译和语义标签的JSON。先用四个子任务的混合数据做单任务联合微调；再用该模型对部分标注数据逐字段补全，合成约360万条完整样本，与31万人工标注数据一起做联合微调；最后用分组采样的强化学习，按各子任务定制的规则奖励和不同权重做对齐。",
+      "application": "推测可借鉴其“部分标注数据逐字段补全+联合结构生成”思路，把电商查询改写、类目意图、属性抽取等合并为单次结构化输出，并用规则奖励做多任务对齐。",
+      "caveat": "线上A/B只报告整体L2P和相关性提升，未拆分各子任务或统一生成范式的单独贡献，且离线评测仅一个平台测试集。"
+    },
+    "title_zh": "OneQuery：面向多语言电商查询理解的统一序列到结构生成",
+    "summary": "将语种识别、拼写纠错、翻译和查询打标四个子任务统一为一次受模式约束的JSON结构生成，采用三阶段训练（单任务联合SFT、迭代字段补全合成数据后联合SFT、任务感知多奖励GRPO对齐）。在AliExpress 19,087条多语言查询测试集上，14B模型各任务均优于独立流水线基线，线上A/B报告L2P提升0.5%、相关性人工评测提升0.8分。",
+    "reason": "统一生成式查询理解与多任务RL奖励设计对电商搜索上游有直接参考价值，但线上收益未做模块级归因，且拼写纠错在小模型上未超基线。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 6,
+      "finding": "离线主实验：14B模型第三阶段相比独立流水线基线，语种识别Acc从0.9514升至0.9665、翻译ROUGE-2从78.20升至80.50、拼写纠错F1从0.8568升至0.8717、查询打标F1从0.8128升至0.8366，属单一平台测试集上的离线对比。"
+    },
+    "tags": [
+      "查询理解",
+      "统一生成",
+      "多任务强化学习",
+      "多语言电商搜索",
+      "数据合成"
+    ],
+    "institutions": [
+      "Xiamen University",
+      "Alibaba Group",
+      "Harbin Institute of Technology"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 10
   }
 }
