@@ -63,7 +63,7 @@ jobs:
         run: python digest.py
       - name: Save history
         run: |
-          git add data site/index.html
+          git add data site
           if ! git diff --cached --quiet; then
             git commit -m 'Update daily paper digest'
             git push

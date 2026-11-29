@@ -19,7 +19,7 @@ class DigestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(digest, 'SITE', Path(d) / 'index.html'):
             paper = dict(id='1234.56789', title='T', title_zh='中文', url='https://arxiv.org/abs/1234.56789', tags=[], explanation=dict(problem='<script>bad</script>', method='方法', application='推测', caveat='限制'))
             digest.render({'days': [{'date': '2026-01-01', 'papers': [paper]}]})
-            page = digest.SITE.read_text()
+            page = (digest.SITE.parent / 'papers/1234.56789.html').read_text()
             self.assertIn('<details class="analysis">', page)
             self.assertIn('点击查看文章解析', page)
             self.assertLess(page.index('点击查看文章解析'), page.index('主要内容'))
@@ -93,7 +93,7 @@ class DigestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(digest, 'SITE', Path(d) / 'index.html'):
             paper = dict(id='1234.56789', title='T', title_zh='中', url='https://arxiv.org/abs/1234.56789', score=85, published='2026-11-19T07:40:54Z', authors=['a','b','c','d'], tags=[])
             digest.render({'days': [{'date': '2026-11-21', 'papers': [paper]}]})
-            page = digest.SITE.read_text()
+            page = (digest.SITE.parent / 'papers/1234.56789.html').read_text()
             self.assertIn('推荐评分 4.3 / 5', page)
             self.assertIn('2026-11-19（UTC）', page)
             self.assertIn('a、b、c 等', page)

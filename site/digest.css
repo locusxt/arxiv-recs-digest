@@ -60,3 +60,14 @@ footer { font-size: .8rem }
   article { padding: 1.35rem 0 }
   .details { grid-template-columns: 1fr }
 }
+.brand { font: bold clamp(1.8rem, 5vw, 2.6rem) Georgia, serif; color: var(--ink); text-decoration: none }
+.index-title { margin: 2rem 0 1rem }
+#filters { display: flex; gap: .8rem; flex-wrap: wrap; align-items: end }
+#filters[hidden] { display: none }
+#filters label { display: grid; gap: .35rem; font-size: .85rem; color: var(--muted); flex: 1 1 12rem; min-width: 0 }
+#filters input, #filters select, #filters button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: .35rem; min-height: 44px; padding: .5rem .75rem; min-width: 0 }
+#filters button { cursor: pointer }
+#matches, nav { margin: .8rem 0; color: var(--muted) }
+.entry .english { margin-bottom: .65rem }
+.tag { color: var(--accent); text-decoration: none }
+main { padding-bottom: 3rem }
