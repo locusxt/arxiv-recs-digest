@@ -97,9 +97,10 @@ def select(candidates, cache, recent_topics):
 
 
 def blog_page(title, body, prefix):
+    page_class = 'single' if prefix == '../' else 'list'
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
-<link rel="icon" href="{prefix}radar.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png"><link rel="stylesheet" href="{prefix}digest.css"></head>
-<body><header><div class="wrap masthead"><img src="{prefix}radar.svg" width="46" height="46" alt=""><a class="brand" href="{prefix}index.html">论文雷达</a><p>推荐与搜索 · arXiv 日报</p></div></header><main class="wrap">{body}</main></body></html>'''
+<link rel="icon" href="{prefix}radar.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png"><link rel="stylesheet" href="{prefix}theme/papermod.css"><link rel="stylesheet" href="{prefix}digest.css"><script>if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"</script></head>
+<body class="{page_class}"><header><nav class="nav"><div class="logo"><img src="{prefix}radar.svg" width="32" height="32" alt=""><a class="brand" href="{prefix}index.html">论文雷达</a></div><a href="{prefix}index.html#archive">按月归档</a></nav></header><main class="main">{body}</main></body></html>'''
 
 
 # Navigation topics stay stable as the model generates new paper-specific keywords.
@@ -172,7 +173,7 @@ def render(history):
             search = ' '.join([title_zh, p['title'], *author_list, institutions, summary, reason, *paper_tags, *p.get('tags', []), paper_id])
             records.append(dict(id=paper_id, title=title_zh, date=day['date'], topic=paper_tags[0], text=search))
             index_tags = tags.replace('href="../index.html?', 'href="index.html?')
-            cards.append(f'''<article class="entry"><h3><a href="papers/{paper_id}.html">{esc(title_zh)}</a></h3><p class="english" lang="en">{esc(p['title'])}</p><p>{esc(summary)}</p><div class="meta">{score_label}{index_tags}</div></article>''')
+            cards.append(f'''<article class="post-entry"><h3><a href="papers/{paper_id}.html">{esc(title_zh)}</a></h3><p class="english" lang="en">{esc(p['title'])}</p><p class="entry-content">{esc(summary)}</p><div class="entry-footer">{score_label}{index_tags}</div></article>''')
         content = ''.join(cards) or '<div class="empty">当天没有达到筛选标准的新论文。</div>'
         runs = day.get('usage_runs', [])
         if runs:
@@ -206,7 +207,7 @@ def render(history):
         months.setdefault(day['date'][:7], []).append(sections[-1])
     (SITE.parent / 'paper-index.json').write_text(json.dumps(records, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     month_links = ' · '.join(f'<a href="archive-{month}.html">{month}</a>' for month in months)
-    archive = f'<nav aria-label="按月归档"><details><summary>按月归档</summary>{month_links}</details></nav>' if months else ''
+    archive = f'<nav id="archive" aria-label="按月归档"><details><summary>按月归档</summary>{month_links}</details></nav>' if months else ''
     for month, entries in months.items():
         month_body = f'<nav><a href="index.html">← 返回论文归档</a></nav><h1>{month} 论文</h1>' + ''.join(entries)
         (SITE.parent / f'archive-{month}.html').write_text(blog_page(month, month_body, './'), encoding='utf-8')

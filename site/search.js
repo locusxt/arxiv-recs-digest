@@ -12,6 +12,7 @@ let shown = 0;
 function showPage() {
   for (const record of matches.slice(shown, shown + 20)) {
     const article = document.createElement('article');
+    article.className = 'post-entry';
     const title = document.createElement('h3');
     const link = document.createElement('a');
     link.href = 'papers/' + encodeURIComponent(record.id) + '.html';
