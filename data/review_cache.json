@@ -2100,5 +2100,50 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.39930v1": {
+    "id": "2611.39930",
+    "title": "Unified Slate and Top-k User Modeling Under the Mixed Multinomial Logit Model",
+    "abstract": "When users can choose only one of multiple recommended items, items compete with one another. Existing top-k recommendation methods ignore this competition, producing monotone recommendation lists that under-perform at drawing user engagement. Existing slate recommendation methods require complex architectures that are incompatible with top-k recommendation, rendering building and maintaining these systems expensive, especially when top-k tasks need to be served simultaneously. In this paper, we propose employing the mixed multinomial logit model (MXL) as a light-weight alternative that can perform both tasks. Similar to multi-embedding methods, the MXL learns the importance of different user needs and substitutes. Its generalistic and theoretically grounded framework can explain both top-k and slate choice behaviour. We derive an implementation of the MXL that is compatible with common matrix factorization-based recommendation models and evaluate it on synthetic and real-world data. We find that the MXL matches and even succeeds baselines on top-k recommendation tasks while producing more relevant and more diverse slates, making it a promising candidate for unifying relevance and diversity under one elegant framework.",
+    "authors": [
+      "Thorsten Krause",
+      "Harrie Oosterhuis"
+    ],
+    "published": "2026-11-29T18:02:17Z",
+    "url": "https://arxiv.org/abs/2611.39930v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.39930v1",
+    "explanation": {
+      "problem": "用户只能从推荐列表里选一个时，商品之间会互相抢流量，而现有Top-k排序忽略这种竞争，容易推出高度同质的列表。",
+      "method": "把每个用户的偏好从单一向量改成一组可能的向量分布，先按分布采样多个用户向量，各自对候选集算softmax选择概率，再对采样取平均得到最终选择概率；用变分推断和采样近似训练，可替换现有模型的交叉熵损失；推理时按选择概率排序做Top-k，或用贪心逐步挑选使“不选”概率最小的列表。",
+      "application": "推测：可在电商精排把softmax损失换成该混合logit损失，用曝光未点击作为真实负例，再用贪心去重生成多样性列表；需先确认日志含完整曝光集合。",
+      "caveat": "列表相关性与多样性收益仅来自半合成仿真，无线上A/B，且依赖真实曝光负例。"
+    },
+    "title_zh": "混合多项Logit模型下统一的列表与Top-k用户建模",
+    "summary": "用混合多项Logit模型（用户偏好为分布而非单点）统一建模Top-k与列表推荐，以变分推断实现并兼容矩阵分解与SASRec骨干；在真实数据上Top-k指标略优于MNL，列表收益仅在基于ContentWise的半合成仿真中验证。",
+    "reason": "把softmax换成可建模替代效应的轻量损失，可直接嵌入现有精排，但列表收益仅半合成仿真、无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 7,
+      "finding": "真实数据Top-k实验中，SASRec骨干下Diag. MXL在ContentWise的nll为1.649、nDCG为0.716，优于MNL的1.727和0.703，属离线真实数据对比而非线上A/B。"
+    },
+    "tags": [
+      "混合Logit",
+      "列表推荐",
+      "选择模型",
+      "多样性",
+      "Top-k排序"
+    ],
+    "institutions": [
+      "Radboud University",
+      "University of Amsterdam"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
