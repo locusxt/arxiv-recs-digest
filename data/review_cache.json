@@ -2145,5 +2145,59 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.40710v1": {
+    "id": "2611.40710",
+    "title": "CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking",
+    "abstract": "Industrial ranking models need expressive feature interactions without increasing serving cost. RankMixer uses parameter-free token mixing and independent per-token feed-forward networks (P-FFNs). We propose CC-RankMixer, a view-centered training parameterization that couples P-FFNs through a shared weight center while preserving view-specific transformations through multiplicative offsets. The learned effective weights fold exactly into ordinary independent P-FFNs before deployment, preserving the deployed P-FFN graph and its theoretical inference computation. We derive cross-view gradient coupling and effective-weight updates to characterize how shared and specialized learning signals interact. Using the original ranking loss with Adagrad, CC-RankMixer improves both AUC and LogLoss over RankMixer on KuaiRand-27K, MovieLens-1M, and industrial music. On industrial music, AUC increases from 0.7119 to 0.7245 and LogLoss decreases from 0.6190 to 0.6103. A five-day online A/B test observes gains of 3.83% in duration per play and 7.41% in duration per user. Measured view CKA and cross-view gradient-cosine statistics show greater representation similarity and alignment, providing empirical support for coordinated learning across views.",
+    "authors": [
+      "Chao Ma",
+      "Shun Jia",
+      "Chuan Qin",
+      "Qiangsheng Bai",
+      "Heng Li",
+      "Yang Zhang",
+      "Yang Zhao",
+      "Jiawei Kang",
+      "Li Zhang",
+      "Qiang Fu"
+    ],
+    "published": "2026-11-30T08:58:06Z",
+    "url": "https://arxiv.org/abs/2611.40710v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.40710v1",
+    "explanation": {
+      "problem": "在推理成本不能涨的前提下，让排序模型里各自独立的逐Token前馈网络在训练时互相协调、学到共享规律。",
+      "method": "先把特征切成多个Token，经无参数重排得到若干混合Token，视为同一用户样本的不同潜在视图。每个视图的前馈网络权重写成共享中心乘以（1加视图专属偏移），偏置写成共享中心加偏移，偏移零初始化使各视图起点一致。训练仍只用原排序损失，不加额外监督；上线前把中心与偏移乘加合成每个视图的普通权重，推理路径与原来完全相同。",
+      "application": "推测可把该共享中心加偏移的参数化用于电商精排中多Token/多视图FFN的训练，上线前折叠以保持时延不变，并配合消融与多种子验证。",
+      "caveat": "线上A/B仅五天、样本少，两项指标p值0.1169和0.1575均未达0.05，且离线为单次运行、Taobao-UB出现回退。"
+    },
+    "title_zh": "CC-RankMixer：面向工业排序的逐Token前馈网络视图中心化训练",
+    "summary": "提出视图中心化的P-FFN训练参数化：共享权重中心加零初始化的视图专属乘性偏移，训练后精确折叠回普通独立P-FFN，推理图与算力不变。在KuaiRand-27K、MovieLens-1M和工业音乐上AUC与LogLoss均优于RankMixer，但Taobao-UB回退；五天线上A/B的时长提升未达p<0.05。",
+    "reason": "给出不改推理成本的训练期参数共享思路，可迁移到精排FFN改造；但线上收益不显著、单次运行无多种子，需谨慎。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "五天线上A/B按用户分桶，人均播放时长提升3.83%、人均使用时长提升7.41%，但p值分别为0.1169和0.1575，仅满足运营p<0.20标准而未达0.05。"
+    },
+    "tags": [
+      "排序模型",
+      "参数共享",
+      "特征交互",
+      "工业A/B",
+      "推理折叠"
+    ],
+    "institutions": [
+      "China Mobile / Migu Music Co., Ltd.",
+      "Nankai University",
+      "Computer Network Information Center, Chinese Academy of Sciences"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 8
   }
 }
