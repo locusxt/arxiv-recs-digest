@@ -1944,5 +1944,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.36008v1": {
+    "id": "2611.36008",
+    "title": "Experience-Driven Online Learning for Agentic Recommender Systems",
+    "abstract": "Large language models have enabled a new generation of agentic recommender systems, where recommendation can be formulated as an interactive decision-making process. However, most existing approaches learn either from offline training on historical interaction data or through reward-guided optimization, making it difficult to learn continually from post-deployment interactions. This limitation is amplified in dynamic recommendation environments, where evolving user preferences and interaction patterns generate rich and structured feedback that is difficult to faithfully capture with scalar reward proxies alone. This raises a fundamental question: how can rich interaction trajectories be transformed into reusable knowledge for continual improvement? To address this issue, we propose Online Experience-Driven Agentic Recommendation (OEAR), which introduces experience as an intermediate form of reusable knowledge that bridges interaction and model improvement. OEAR extracts transferable experiences from runtime agent interactions and internalizes them into agent backbones through on-policy experience distillation. Across successive learning rounds, updated agents generate new interaction trajectories that in turn provide supervision for subsequent improvement, forming a closed interaction-learning loop. Extensive experiments on three benchmarks show that OEAR consistently outperforms existing baselines in both recommendation and user simulation, with performance improving progressively over successive online learning rounds.",
+    "authors": [
+      "Xin Xia",
+      "Junliang Yu",
+      "Min Gao",
+      "Hongzhi Yin",
+      "Shane Culpepper"
+    ],
+    "published": "2026-11-26T12:33:41Z",
+    "url": "https://arxiv.org/abs/2611.36008v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.36008v1",
+    "explanation": {
+      "problem": "推荐系统上线后积累的交互数据大多没有真正用来持续改进模型，如何把这些交互变成可复用的监督信号是核心问题。",
+      "method": "让推荐智能体和用户模拟智能体多轮对话，每轮推荐附带理由、用户给出接受与否及强度。每个会话结束后由智能体自己抽出一条不含具体物品的简短经验规则，再把这条经验放回原决策场景重放，看目标物品是否更早出现、用户判断是否更合理，只保留有正向效果的经验。训练时用学生模型自己生成的轨迹前缀，让能看到经验和目标物品的教师模型指导学生学习，经验按当前错误的类型检索匹配，从而把经验写进参数而非推理时外挂。",
+      "application": "推测可借鉴其“经验抽取+回放验证+按失败类型检索”的思路，用于生成式重排的在线迭代和用户反馈模拟器校准；但需替换为真实曝光与点击/转化日志，并单独验证各模块贡献。",
+      "caveat": "全部实验基于三个离线基准和LLM模拟用户，无真实线上流量、无A/B或仿真到线上的验证。"
+    },
+    "title_zh": "面向智能体推荐系统的经验驱动在线学习",
+    "summary": "提出OEAR框架，让推荐智能体与用户模拟智能体多轮交互，从轨迹中抽取可复用经验，经回放验证后按失败类型检索，再用同策略上下文蒸馏写入模型参数，形成在线闭环。在LastFM、ML100k、Instruments三个离线基准上，HitRatio@1与用户模拟F1均优于SASRec、AFL、iAgent、RecoWorld，且六轮逐步提升。",
+    "reason": "经验抽取—回放验证—蒸馏内化的闭环可迁移到LLM重排与用户反馈建模，但仅在离线基准的模拟交互中验证，无真实线上A/B。",
+    "score": 60,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 3
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 7,
+      "finding": "表2显示OEAR在三个数据集上HitRatio@1与用户模拟F1均超过SASRec、AFL、iAgent、RecoWorld，但均为离线基准上的模拟交互评测，非线上A/B。"
+    },
+    "tags": [
+      "智能体推荐",
+      "在线持续学习",
+      "经验蒸馏",
+      "用户模拟",
+      "大模型推荐"
+    ],
+    "institutions": [
+      "Griffith University",
+      "Chongqing University",
+      "The University of Queensland"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
