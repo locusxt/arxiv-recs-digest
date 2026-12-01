@@ -2360,6 +2360,223 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-02",
+      "candidates": 291,
+      "papers": [
+        {
+          "id": "2611.40289",
+          "title": "OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking",
+          "abstract": "Unified ranking, which replaces the retrieval-and-ranking cascade with one model, is gaining attention in recommendation, but industrial advertising systems tightly couple each stage with bidding, candidate filtering, and business rules, making wholesale replacement costly. We pursue an incremental path: stages retain their decision roles while their models and computation are progressively merged, so later stages continue earlier computation rather than restarting. We instantiate this design as OmniPreRank, a multitask Transformer that merges computation across a filter within pre-ranking. Shallow and Deep heads at two depths of a shared backbone each predict a ranking signal and the transaction value used for bidding. The shallow round scores all candidates; after bidding and engine-side filtering, the deep round resumes from retained candidates' intermediate states. GPU state caching and request routing enable continuation across requests, while lowlatency data exchange between the prediction and GPU bidding services keeps the second bidding call within the latency budget. Deployed with a 16,000 $\\to$ 2,000 $\\to$ 400 funnel, OmniPreRank improves consistency with fine-ranking at both depths and increases RPM by 2.14%, retaining 91.1% of the RPM gain of full-candidate deep scoring, with 36.7% fewer prediction machines than the complete production fleet serving separate LTR and GMV models under equal request load. Fully deployed in production, OmniPreRank represents a practical step toward unified ranking, enabling successive decisions to share one model and progressively reuse computation.",
+          "authors": [
+            "Zhi Kou",
+            "Zhangming Chan",
+            "Yichao Liu",
+            "Jingchen Gao",
+            "Chenxi Wang",
+            "Jianqi Xie",
+            "Yan Jiang",
+            "Zhenyuan Lai",
+            "Chaochao Zhao",
+            "Wenchao Wang",
+            "Dagui Chen",
+            "Jian Xu",
+            "Bo Zheng"
+          ],
+          "published": "2026-11-30T02:32:44Z",
+          "url": "https://arxiv.org/abs/2611.40289v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.40289v1",
+          "explanation": {
+            "problem": "预排序要对上万候选逐个算，模型加深或加特征就会让全部候选一起变贵，能否只对过滤后留下的候选做深层计算。",
+            "method": "用一个共享主干的多任务Transformer，在浅层和深层各挂一套预测头，同时预测排序信号和成交价值。第一轮只跑前几层给全部候选打分，结合竞价和业务规则筛出保留候选，并把它们的中间状态缓存在GPU上。第二轮请求路由回原机器，从缓存状态继续跑剩余层并重新竞价，输出最终候选。",
+            "application": "推测可借鉴其“浅层全量打分+缓存状态+过滤后续算”的结构改造自有预排序漏斗，并用命中率与延迟预算扫描确定两轮配额。",
+            "caveat": "线上收益是整条两轮链路与部署改造的合计结果，未对状态复用、GPU竞价等模块做单独消融。"
+          },
+          "title_zh": "OmniPreRank：面向统一排序的渐进式计算复用预排序",
+          "summary": "将广告预排序拆成同一多任务Transformer的浅层轮与深层轮，浅层轮给全部候选打分并缓存中间状态，经竞价和引擎过滤后深层轮从保留候选的缓存状态继续计算。线上A/B中RPM提升2.14%，保留全量深度打分RPM增益的91.1%，同等请求负载下预测机器比原LTR+GMV双模型少36.7%。",
+          "reason": "对精排前漏斗的计算复用与GPU状态缓存有直接工程参考，但收益来自整条两轮链路，未单独验证各模块贡献。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 8,
+            "finding": "线上A/B（7天、每组10%流量）显示完整两轮链路RPM+2.14%、P99为45ms，机器数比LTR+GMV基线少36.7%，但这是整条链路的合计结果，未单独归因于状态复用。"
+          },
+          "tags": [
+            "预排序",
+            "计算复用",
+            "统一排序",
+            "GPU状态缓存",
+            "广告系统"
+          ],
+          "institutions": [
+            "Taobao & Tmall Group of Alibaba"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 11
+        },
+        {
+          "id": "2611.40710",
+          "title": "CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking",
+          "abstract": "Industrial ranking models need expressive feature interactions without increasing serving cost. RankMixer uses parameter-free token mixing and independent per-token feed-forward networks (P-FFNs). We propose CC-RankMixer, a view-centered training parameterization that couples P-FFNs through a shared weight center while preserving view-specific transformations through multiplicative offsets. The learned effective weights fold exactly into ordinary independent P-FFNs before deployment, preserving the deployed P-FFN graph and its theoretical inference computation. We derive cross-view gradient coupling and effective-weight updates to characterize how shared and specialized learning signals interact. Using the original ranking loss with Adagrad, CC-RankMixer improves both AUC and LogLoss over RankMixer on KuaiRand-27K, MovieLens-1M, and industrial music. On industrial music, AUC increases from 0.7119 to 0.7245 and LogLoss decreases from 0.6190 to 0.6103. A five-day online A/B test observes gains of 3.83% in duration per play and 7.41% in duration per user. Measured view CKA and cross-view gradient-cosine statistics show greater representation similarity and alignment, providing empirical support for coordinated learning across views.",
+          "authors": [
+            "Chao Ma",
+            "Shun Jia",
+            "Chuan Qin",
+            "Qiangsheng Bai",
+            "Heng Li",
+            "Yang Zhang",
+            "Yang Zhao",
+            "Jiawei Kang",
+            "Li Zhang",
+            "Qiang Fu"
+          ],
+          "published": "2026-11-30T08:58:06Z",
+          "url": "https://arxiv.org/abs/2611.40710v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.40710v1",
+          "explanation": {
+            "problem": "在推理成本不能涨的前提下，让排序模型里各自独立的逐Token前馈网络在训练时互相协调、学到共享规律。",
+            "method": "先把特征切成多个Token，经无参数重排得到若干混合Token，视为同一用户样本的不同潜在视图。每个视图的前馈网络权重写成共享中心乘以（1加视图专属偏移），偏置写成共享中心加偏移，偏移零初始化使各视图起点一致。训练仍只用原排序损失，不加额外监督；上线前把中心与偏移乘加合成每个视图的普通权重，推理路径与原来完全相同。",
+            "application": "推测可把该共享中心加偏移的参数化用于电商精排中多Token/多视图FFN的训练，上线前折叠以保持时延不变，并配合消融与多种子验证。",
+            "caveat": "线上A/B仅五天、样本少，两项指标p值0.1169和0.1575均未达0.05，且离线为单次运行、Taobao-UB出现回退。"
+          },
+          "title_zh": "CC-RankMixer：面向工业排序的逐Token前馈网络视图中心化训练",
+          "summary": "提出视图中心化的P-FFN训练参数化：共享权重中心加零初始化的视图专属乘性偏移，训练后精确折叠回普通独立P-FFN，推理图与算力不变。在KuaiRand-27K、MovieLens-1M和工业音乐上AUC与LogLoss均优于RankMixer，但Taobao-UB回退；五天线上A/B的时长提升未达p<0.05。",
+          "reason": "给出不改推理成本的训练期参数共享思路，可迁移到精排FFN改造；但线上收益不显著、单次运行无多种子，需谨慎。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 6,
+            "finding": "五天线上A/B按用户分桶，人均播放时长提升3.83%、人均使用时长提升7.41%，但p值分别为0.1169和0.1575，仅满足运营p<0.20标准而未达0.05。"
+          },
+          "tags": [
+            "排序模型",
+            "参数共享",
+            "特征交互",
+            "工业A/B",
+            "推理折叠"
+          ],
+          "institutions": [
+            "China Mobile / Migu Music Co., Ltd.",
+            "Nankai University",
+            "Computer Network Information Center, Chinese Academy of Sciences"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 8
+        },
+        {
+          "id": "2611.39930",
+          "title": "Unified Slate and Top-k User Modeling Under the Mixed Multinomial Logit Model",
+          "abstract": "When users can choose only one of multiple recommended items, items compete with one another. Existing top-k recommendation methods ignore this competition, producing monotone recommendation lists that under-perform at drawing user engagement. Existing slate recommendation methods require complex architectures that are incompatible with top-k recommendation, rendering building and maintaining these systems expensive, especially when top-k tasks need to be served simultaneously. In this paper, we propose employing the mixed multinomial logit model (MXL) as a light-weight alternative that can perform both tasks. Similar to multi-embedding methods, the MXL learns the importance of different user needs and substitutes. Its generalistic and theoretically grounded framework can explain both top-k and slate choice behaviour. We derive an implementation of the MXL that is compatible with common matrix factorization-based recommendation models and evaluate it on synthetic and real-world data. We find that the MXL matches and even succeeds baselines on top-k recommendation tasks while producing more relevant and more diverse slates, making it a promising candidate for unifying relevance and diversity under one elegant framework.",
+          "authors": [
+            "Thorsten Krause",
+            "Harrie Oosterhuis"
+          ],
+          "published": "2026-11-29T18:02:17Z",
+          "url": "https://arxiv.org/abs/2611.39930v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.39930v1",
+          "explanation": {
+            "problem": "用户只能从推荐列表里选一个时，商品之间会互相抢流量，而现有Top-k排序忽略这种竞争，容易推出高度同质的列表。",
+            "method": "把每个用户的偏好从单一向量改成一组可能的向量分布，先按分布采样多个用户向量，各自对候选集算softmax选择概率，再对采样取平均得到最终选择概率；用变分推断和采样近似训练，可替换现有模型的交叉熵损失；推理时按选择概率排序做Top-k，或用贪心逐步挑选使“不选”概率最小的列表。",
+            "application": "推测：可在电商精排把softmax损失换成该混合logit损失，用曝光未点击作为真实负例，再用贪心去重生成多样性列表；需先确认日志含完整曝光集合。",
+            "caveat": "列表相关性与多样性收益仅来自半合成仿真，无线上A/B，且依赖真实曝光负例。"
+          },
+          "title_zh": "混合多项Logit模型下统一的列表与Top-k用户建模",
+          "summary": "用混合多项Logit模型（用户偏好为分布而非单点）统一建模Top-k与列表推荐，以变分推断实现并兼容矩阵分解与SASRec骨干；在真实数据上Top-k指标略优于MNL，列表收益仅在基于ContentWise的半合成仿真中验证。",
+          "reason": "把softmax换成可建模替代效应的轻量损失，可直接嵌入现有精排，但列表收益仅半合成仿真、无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 7,
+            "finding": "真实数据Top-k实验中，SASRec骨干下Diag. MXL在ContentWise的nll为1.649、nDCG为0.716，优于MNL的1.727和0.703，属离线真实数据对比而非线上A/B。"
+          },
+          "tags": [
+            "混合Logit",
+            "列表推荐",
+            "选择模型",
+            "多样性",
+            "Top-k排序"
+          ],
+          "institutions": [
+            "Radboud University",
+            "University of Amsterdam"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 11
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 11,
+          "prompt_tokens": 168837,
+          "completion_tokens": 6177,
+          "total_tokens": 175014,
+          "prompt_cache_hit_tokens": 52224,
+          "prompt_cache_miss_tokens": 116613,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.29"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.29"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 11,
+        "prompt_tokens": 168837,
+        "completion_tokens": 6177,
+        "total_tokens": 175014,
+        "prompt_cache_hit_tokens": 52224,
+        "prompt_cache_miss_tokens": 116613,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.29"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.29"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -2398,13 +2615,17 @@
     "2611.34436",
     "2611.35395",
     "2611.36946",
-    "2611.37093"
+    "2611.37093",
+    "2611.39930",
+    "2611.40289",
+    "2611.40710"
   ],
   "recommended_titles": [
     "betterrankersworseretrieversthehiddencostofrlposttrainingingenerativerecommendation",
     "beyondrelevanceanempiricalstudyofmultimodalllmsfordiversityawarerecommendationreranking",
     "bidirectionalacrossitemssequentialwithinidshierarchypreservingmaskeddiscretediffusionforgenerativerecommendation",
     "bragbayesianretrievalaugmentedgeneration",
+    "ccrankmixerviewcenteredtrainingofpertokenffnsforindustrialranking",
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
     "deepcrossdivisionnetworkforproductandratiofeatureinteractionsinindustrialranking",
     "dnaunlockingdepthscalinginctrmodels",
@@ -2429,10 +2650,12 @@
     "mtstarspatiotemporallyawaregenerativerecommendationformeituanslocallifeservices",
     "multimodalcausaldisentanglementformultidomainsequentialaudiorecommendation",
     "needwisegenerationfreeconversationalrecommendationfromneedleveltypeddecisions",
+    "omniprerankprogressivecomputationreuseforprerankingasasteptowardsunifiedranking",
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
     "prosperllmsassparseretrieversforfirststageproductsearch",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
+    "unifiedslateandtopkusermodelingunderthemixedmultinomiallogitmodel",
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
     "weightcodingevolvingwebscalerecommendersthroughdirectweighteditswithllmagents",
     "welfareenhancingmechanismdesignforagentecosystems",
