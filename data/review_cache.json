@@ -1691,5 +1691,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 20
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.35508v1": {
+    "id": "2611.35508",
+    "title": "From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search",
+    "abstract": "Image-based product search often retrieves visually similar items that differ in identity-critical specifications. Existing methods optimize visual similarity or reason over predefined attributes, but rarely learn item-specific, behavior-informed representations for query interpretation and ranking. We represent decision-relevant attributes as schema-valid keys and catalog-supported values selected using behavioral signals. Query-product agreement on these attributes provides factor-level compatibility evidence for exact-match reranking. We propose a three-stage framework. First, an offline teacher uses product content and privileged evidence from historical search and filtering interactions to train a content-only student, which infers behavior-informed attributes without interaction features at serving time. These attributes are validated against multiple catalog sources for compatibility scoring. Second, a retrieval-augmented multimodal large language model performs schema-grounded visual reasoning to predict visually supported query attributes in the same catalog schema. Third, an offline ranking policy adapts attribute weights and hierarchical fusion priorities to query intent, aligning queries and products through visual fidelity and factor-level compatibility. On a large-scale e-commerce platform, our framework improves human-evaluated Top-1 exact-match relevance by 5.54 percentage points. Online A/B testing increases transactions by 2.16% and GMV by 4.11%, demonstrating the effectiveness of behavior-informed product representations, query-side visual reasoning, and SKU-level ranking.",
+    "authors": [
+      "Qing Liu",
+      "Lianyu Du",
+      "Qiuyu Zhao",
+      "Zenghui Sun",
+      "Xu Chen",
+      "Jinsong Lan",
+      "Xiaoyong Zhu",
+      "Bo Zheng"
+    ],
+    "published": "2026-11-26T04:08:13Z",
+    "url": "https://arxiv.org/abs/2611.35508v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.35508v1",
+    "explanation": {
+      "problem": "图搜常把外观几乎一样但规格不同的商品排到前面，用户还得自己翻页筛选才能找到真正想要的那一款。",
+      "method": "先让一个能看历史搜索和筛选行为的教师模型，判断哪些属性对购买决策重要、哪些属性值有商品事实支撑，再蒸馏成只输入标题和类目的学生模型，线上无需行为特征。查询侧用检索到的相似历史查询属性候选约束多模态大模型，只从候选里选值而非自由生成。最后按查询意图聚类离线生成策略，调整各属性权重和视觉/属性两级的先后顺序，在线查表后确定性排序。",
+      "application": "推测可借鉴其“行为信号只做离线监督、线上纯内容推理”的思路，以及把属性匹配做成可解释的分层融合而非直接加权进分数，用于图搜或类目属性敏感的精排。",
+      "caveat": "收益来自整体重排链路，各模块贡献未单独隔离验证，且依赖平台闭集目录与自有交互日志。"
+    },
+    "title_zh": "从视觉相似到精确匹配：面向电商多模态搜索VLM排序的商品与用户交互联合挖掘",
+    "summary": "用行为信号蒸馏出仅靠内容即可推断的决策相关属性，再用检索增强的多模态大模型在目录约束下预测查询属性，并按意图策略分层融合视觉与属性匹配重排。线上两周A/B显示交易数+2.16%、GMV+4.11%，但增益来自整体重排链路，未单独归因各模块。",
+    "reason": "对电商图搜精排的“属性级精确匹配+意图自适应融合”有直接借鉴价值，但证据限于单一平台闭集目录，且端到端收益未拆分到各模块。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 9,
+      "finding": "表6线上两周A/B（5%流量）显示分层相关性融合相对加权求和基线CTR+1.19%、CVR+1.87%、交易数+2.16%、GMV+4.11%，属线上对照实验，但为整条重排链路相对基线的增益。"
+    },
+    "tags": [
+      "电商图搜",
+      "属性精确匹配",
+      "多模态大模型重排",
+      "行为蒸馏",
+      "意图自适应融合"
+    ],
+    "institutions": [
+      "Taobao & Tmall Group of Alibaba"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
