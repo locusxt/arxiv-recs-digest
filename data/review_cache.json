@@ -1891,5 +1891,58 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 15
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.36031v1": {
+    "id": "2611.36031",
+    "title": "Beyond Post-hoc Rationales: Improving Reasoning SFT for LLM-based Recommendation",
+    "abstract": "Large language models equipped with Semantic IDs have enabled LLM-based generative recommendation by formulating next-item prediction as autoregressive token generation. Recent systems have begun to introduce CoT-style rationales into training, yet at the SFT stage their reasoning mode often lags behind direct prediction. We identify three causes: target-exposed CoT synthesis produces post-hoc rationales that are hard for the student to reproduce at inference; text-level CoT filters poorly reflect recommendation quality; and standard SFT dilutes supervision on the final target SID with long rationale tokens. We propose R$^2$-SFT, a reasoning-enhanced SFT framework for recommendation foundation models. R$^2$-SFT first synthesizes target-blind rationales from user history only, then uses a warm-up recommender as a SID-perplexity scorer to select rationales under a criterion aligned with the recommendation objective, and finally adds a target-aware loss that strengthens supervision on the recommended SID. Extensive experiments on RecIF-Bench demonstrate that R$^2$-SFT consistently enables reasoning-mode recommendation to surpass its non-reasoning counterpart at the SFT stage, and improves Pass@32 by 69\\% on average over the OpenOneRec-SFT reasoning baseline. Code is available at https://github.com/aboluo2003/R-2-SFT.",
+    "authors": [
+      "Yufei Ye",
+      "Jiaxin Deng",
+      "Xingmei Wang",
+      "Yingzhi He",
+      "Jian Liang",
+      "Ruiming Tang",
+      "Cheng Luo",
+      "Hao Wang",
+      "Defu Lian",
+      "Enhong Chen"
+    ],
+    "published": "2026-11-26T12:51:42Z",
+    "url": "https://arxiv.org/abs/2611.36031v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.36031v1",
+    "explanation": {
+      "problem": "给推荐模型加一段“先思考再推荐”的推理文本，训练后效果反而比不思考更差，论文要弄清原因并修好它。",
+      "method": "先用只给用户历史、不给正确答案的教师模型生成推理文本，避免“先看答案再编理由”；再用少量数据把基座模型调成打分器，按“给定这段推理后目标物品语义ID有多好预测”给每条推理打分，保留分数好的；最后训练时在原有逐词损失外，额外对最终物品ID单独加一份损失，防止长推理文本冲淡推荐信号。",
+      "application": "推测可借鉴到电商生成式重排：用目标盲方式让大模型生成用户意图推理，用目标物品打分筛选训练样本，并在SFT中对最终物品token加权；需在自有数据上重做离线对照再谈上线。",
+      "caveat": "全部结论来自RecIF-Bench离线基准，无线上A/B或仿真，且推理质量仅用结果级指标评估。"
+    },
+    "title_zh": "超越事后合理化：改进基于LLM推荐的推理式SFT",
+    "summary": "提出R2-SFT：用不看目标物品的教师合成推理链、以目标语义ID困惑度筛选推理链、并在SFT中加目标损失强化最终物品监督。在RecIF-Bench三个工业域上使思考模式在SFT阶段反超非思考模式，思考模式Pass@32较OpenOneRec-8B-SFT提升67–72%，但全部为离线基准评测，无线上A/B。",
+    "reason": "对做生成式重排与LLM4Rec的工程师，其“目标盲合成+按推荐目标筛选推理链+目标损失”三件套可直接迁移到推理式SFT数据构造；但证据仅限离线基准，无线上验证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 6,
+      "finding": "表2显示R2-SFT思考模式在Ad/Product/Video的Pass@32为0.2730/0.1980/0.2626，均高于其非思考模式及OpenOneRec-8B-SFT思考模式（0.1621/0.1148/0.1573），属离线基准对比，无线上实验。"
+    },
+    "tags": [
+      "推理式SFT",
+      "生成式推荐",
+      "语义ID",
+      "思维链数据筛选",
+      "目标损失"
+    ],
+    "institutions": [
+      "University of Science and Technology of China",
+      "Kuaishou Technology"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
