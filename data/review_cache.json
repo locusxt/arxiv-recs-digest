@@ -1789,5 +1789,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.36946v1": {
+    "id": "2611.36946",
+    "title": "MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services",
+    "abstract": "One practical application of generative recommendation (GR) is in local lifestyle services, where user needs are closely tied to location and time. In this context, semantic identifiers (SIDs) must capture both behavioral and geographic relationships, while the generator must account for preferences and accessibility that vary by location and time. Therefore, we present MT-STAR, a spatio-temporally aware generative recommendation framework with three components. First, we construct a collaborative geospatial SID (CoGeo-SID), whose prefixes reflect both geographic proximity and relationships inferred from user interactions. Second, we design a progressive learning method that aligns new contextual tokens with domain-specific knowledge and enhances the generator's ability to perceive user interests. Third, we introduce beam-guided preference optimization (BGPO), which adjusts the relative ranking of candidates based on behavioral preferences while taking into account request-dependent spatiotemporal accessibility. Offline experiments show a 35.79% relative improvement in Order-Recall@30 over conventional dense retrieval. Incorporating the geographic penalty reduces the proportion of out-of-range candidates in the top 30 from 6.43% to 2.57%. In an online A/B test, MT-STAR achieves a 0.26% relative uplift in UV_CTCVR over the control group. MT-STAR has been fully deployed across Meituan's hotel business and now serves tens of millions of users.",
+    "authors": [
+      "Yingbin Mo",
+      "Wenjia Yi",
+      "Qihang Li",
+      "Peng Zhang",
+      "Xiuqi Zheng",
+      "Jialu Wang",
+      "Tao Feng",
+      "Qingsong Hua",
+      "Wei Lin"
+    ],
+    "published": "2026-11-27T06:00:17Z",
+    "url": "https://arxiv.org/abs/2611.36946v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.36946v1",
+    "explanation": {
+      "problem": "本地生活场景下，生成式召回既要按用户位置和时间找到附近可去的店，又要保证候选排序符合用户偏好。",
+      "method": "先把POI的文本协同向量与多尺度地理向量拼接，量化成前缀既保留行为相似又保留地理邻近的语义ID；再分两步训练生成器，先让新业务词元对齐预训练知识，再联合训练ID生成与属性预测；最后用束搜索候选加漏掉的真实正样本，做整条路径和首个分歧词元的偏好对比，并对超出请求地理范围的候选降权。",
+      "application": "推测可借鉴其把地理可达性作为请求级约束注入生成式重排的做法，以及用束搜索候选加漏召正样本构造偏好对的方式，迁移到本地生活或到店场景的召回精排。",
+      "caveat": "线上仅报告整体A/B指标，未单独验证各模块的线上贡献，且离线数据来自单一业务八天流量。"
+    },
+    "title_zh": "MT-STAR：面向美团本地生活服务的时空感知生成式推荐",
+    "summary": "提出融合协同地理语义ID、渐进式上下文学习和束引导偏好优化的生成式POI召回框架，离线Order-Recall@30较DSSM等稠密检索基线提升35.79%，线上A/B的UV_CTCVR相对提升0.26%。",
+    "reason": "对做生成式召回与地理约束重排的电商推荐工程师有直接参考价值，但线上收益仅0.26%且未拆分各模块贡献。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 7,
+      "finding": "离线对比实验中MT-STAR在点击与下单的Recall@30/100和NDCG@30六项指标均最优，Order Recall@30达88.21%，高于GeoGR的86.67%和DSSM的64.96%，但仅为离线评测。"
+    },
+    "tags": [
+      "生成式推荐",
+      "语义ID",
+      "地理约束",
+      "偏好优化",
+      "本地生活"
+    ],
+    "institutions": [
+      "美团"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
