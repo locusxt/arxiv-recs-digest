@@ -1741,5 +1741,53 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.35395v1": {
+    "id": "2611.35395",
+    "title": "DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation",
+    "abstract": "Large-scale Web platforms model diverse user feedback and business objectives using multi-task recommender systems, which have achieved substantial performance gains by scaling model capacity. However, existing scaling approaches typically follow a sequential paradigm where input features are first encoded into shared representations before task-specific modeling is introduced, with model scaling largely concentrated on expanding the shared encoder's capacity. Early feature interactions therefore remain task-agnostic even as shared capacity grows. Furthermore, these approaches rely on coarse-grained task modeling and task-invariant feature representations, constraining the growth of task-specific modeling capacity as models scale. To address these limitations, we introduce DuoFormer, a dual-channel architecture for scaling multi-task recommendation through a parallel paradigm where fine-grained task modeling proceeds alongside shared feature learning from the earliest stages of interaction. Specifically, DuoFormer learns fine-grained task-specific representations through structured multi-view modeling and lightweight feature adaptation. To balance task specialization and cross-task knowledge transfer, we introduce role-aware communication that shares consolidated task information while preserving fine-grained task-specific representations. These mechanisms support efficient scaling within a unified backbone, where the shared channel reuses feature computation across tasks and the task-specific channel provides lightweight adaptation with limited additional overhead. Moreover, consensus-disagreement-aware gradient routing aligns optimization with the parallel dual-channel design without additional inference overhead. Extensive offline experiments demonstrate strong overall performance and favorable scaling behavior, while online A/B tests demonstrate substantial gains in business metrics.",
+    "authors": [
+      "Xiangming Li",
+      "Shijie Zhu",
+      "Kai Zhang",
+      "Bencheng Yan",
+      "Chuan Yu",
+      "Jian Xu"
+    ],
+    "published": "2026-11-26T01:31:31Z",
+    "url": "https://arxiv.org/abs/2611.35395v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.35395v1",
+    "explanation": {
+      "problem": "现有多任务推荐先做共享编码再做任务建模，早期特征交互与任务无关，任务表征也过于粗糙。",
+      "method": "先把非序列特征、行为序列和任务标识转成统一token，并为每个任务构造一个汇总token和多个视角token；在同一个注意力主干里用角色掩码让视角token直接检索共享特征、任务内汇总与视角互相协调、跨任务只经汇总token交流；再用低秩门控为每个任务微调特征的键和值；训练时按任务梯度一致性调节共享与专精两条路径的更新。",
+      "application": "推测可把hub-facet多视图与低秩任务适配移植到电商精排多目标模型，用角色掩码控制跨任务信息流，并以AUC和线上CVR/GMV做对照验证。",
+      "caveat": "线上A/B仅报告整体收益，未单独验证各模块贡献，且离线仅用AUC单一指标。"
+    },
+    "title_zh": "DuoFormer：面向工业多任务推荐的并行共享与任务专属建模",
+    "summary": "提出双通道并行架构，让任务专属的hub-facet多视图建模与共享特征交互从底层同时进行，并用角色感知掩码、低秩特征适配和梯度路由协调共享与专精；离线AUC在四个转化任务上均最优，7天5%流量线上A/B中CVR提升1.40%、GMV提升1.41%。",
+    "reason": "为精排多任务建模提供可落地的并行共享/专精结构与低秩适配方案，但线上收益未做模块级归因。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 8,
+      "finding": "7天5%流量线上A/B显示CVR提升1.40%、GMV提升1.41%，加购与收藏率分别提升1.87%和2.62%，但未拆分各模块贡献。"
+    },
+    "tags": [
+      "多任务推荐",
+      "模型缩放",
+      "双通道架构",
+      "低秩适配",
+      "梯度路由"
+    ],
+    "institutions": [
+      "Alibaba Group"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
