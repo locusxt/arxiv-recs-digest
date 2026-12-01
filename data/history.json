@@ -2147,6 +2147,219 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-01",
+      "candidates": 261,
+      "papers": [
+        {
+          "id": "2611.35395",
+          "title": "DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation",
+          "abstract": "Large-scale Web platforms model diverse user feedback and business objectives using multi-task recommender systems, which have achieved substantial performance gains by scaling model capacity. However, existing scaling approaches typically follow a sequential paradigm where input features are first encoded into shared representations before task-specific modeling is introduced, with model scaling largely concentrated on expanding the shared encoder's capacity. Early feature interactions therefore remain task-agnostic even as shared capacity grows. Furthermore, these approaches rely on coarse-grained task modeling and task-invariant feature representations, constraining the growth of task-specific modeling capacity as models scale. To address these limitations, we introduce DuoFormer, a dual-channel architecture for scaling multi-task recommendation through a parallel paradigm where fine-grained task modeling proceeds alongside shared feature learning from the earliest stages of interaction. Specifically, DuoFormer learns fine-grained task-specific representations through structured multi-view modeling and lightweight feature adaptation. To balance task specialization and cross-task knowledge transfer, we introduce role-aware communication that shares consolidated task information while preserving fine-grained task-specific representations. These mechanisms support efficient scaling within a unified backbone, where the shared channel reuses feature computation across tasks and the task-specific channel provides lightweight adaptation with limited additional overhead. Moreover, consensus-disagreement-aware gradient routing aligns optimization with the parallel dual-channel design without additional inference overhead. Extensive offline experiments demonstrate strong overall performance and favorable scaling behavior, while online A/B tests demonstrate substantial gains in business metrics.",
+          "authors": [
+            "Xiangming Li",
+            "Shijie Zhu",
+            "Kai Zhang",
+            "Bencheng Yan",
+            "Chuan Yu",
+            "Jian Xu"
+          ],
+          "published": "2026-11-26T01:31:31Z",
+          "url": "https://arxiv.org/abs/2611.35395v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.35395v1",
+          "explanation": {
+            "problem": "现有多任务推荐先做共享编码再做任务建模，早期特征交互与任务无关，任务表征也过于粗糙。",
+            "method": "先把非序列特征、行为序列和任务标识转成统一token，并为每个任务构造一个汇总token和多个视角token；在同一个注意力主干里用角色掩码让视角token直接检索共享特征、任务内汇总与视角互相协调、跨任务只经汇总token交流；再用低秩门控为每个任务微调特征的键和值；训练时按任务梯度一致性调节共享与专精两条路径的更新。",
+            "application": "推测可把hub-facet多视图与低秩任务适配移植到电商精排多目标模型，用角色掩码控制跨任务信息流，并以AUC和线上CVR/GMV做对照验证。",
+            "caveat": "线上A/B仅报告整体收益，未单独验证各模块贡献，且离线仅用AUC单一指标。"
+          },
+          "title_zh": "DuoFormer：面向工业多任务推荐的并行共享与任务专属建模",
+          "summary": "提出双通道并行架构，让任务专属的hub-facet多视图建模与共享特征交互从底层同时进行，并用角色感知掩码、低秩特征适配和梯度路由协调共享与专精；离线AUC在四个转化任务上均最优，7天5%流量线上A/B中CVR提升1.40%、GMV提升1.41%。",
+          "reason": "为精排多任务建模提供可落地的并行共享/专精结构与低秩适配方案，但线上收益未做模块级归因。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 8,
+            "finding": "7天5%流量线上A/B显示CVR提升1.40%、GMV提升1.41%，加购与收藏率分别提升1.87%和2.62%，但未拆分各模块贡献。"
+          },
+          "tags": [
+            "多任务推荐",
+            "模型缩放",
+            "双通道架构",
+            "低秩适配",
+            "梯度路由"
+          ],
+          "institutions": [
+            "Alibaba Group"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 11
+        },
+        {
+          "id": "2611.37093",
+          "title": "Bidirectional Across Items, Sequential Within IDs: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation",
+          "abstract": "Generative recommendation represents items with hierarchical semantic IDs (SIDs) and casts next-item prediction as sequence generation. Autoregressive language models preserve the coarse-to-fine order imposed by residual quantization but apply the same causal factorization across the interaction sequence. Masked discrete diffusion enables bidirectional learning across items; however, independently masking SID components can expose a fine residual code while hiding its required coarse prefix. We introduce Hierarchy-Preserving Diffusion (HPD), a masked discrete diffusion language modeling formulation that separates two dependency levels: (1) Across SIDs, full self-attention captures relations across the interaction sequence. (2) Within each SID, prefix-independent masking restricts each corrupted sequence to an observed prefix followed by a masked suffix. HPD combines this corruption with a training pipeline that first optimizes new SID-token embeddings and output weights with a fixed backbone and then jointly optimizes all parameters. Catalog-constrained beam search decodes the target SID from coarse to fine. HPD requires no task-specific architectural changes. Across three domains, Industrial and Scientific, Office Products, and Baby Products, we compare Qwen3-8B/LLaDA-8B-Base and Qwen2.5-7B/Dream-7B-Base autoregressive/diffusion large language model (AR-LLM/dLLM) pairs. At the final checkpoint, HPD achieves higher Hit Rate and NDCG than its matched AR-LLM at every evaluated cutoff. In the 8B LLaDA comparison, HPD obtains the best or tied-best score across all 18 metric--domain combinations. Comparisons with standard MDLM and DiffGRM evaluate HPD against alternative masked discrete diffusion objectives. An ablation shows that the proposed HPD pipeline outperforms the SID-token-only variant on every metric for Dream-7B-Base on Industrial and Scientific and LLaDA-8B-Base on Baby Products.",
+          "authors": [
+            "Katherine Tieu",
+            "Dongqi Fu",
+            "Si Zhang",
+            "Hanqing Zeng",
+            "Chenglin Wei",
+            "Yinglong Xia",
+            "Hong Li",
+            "Jingrui He"
+          ],
+          "published": "2026-11-27T08:50:14Z",
+          "url": "https://arxiv.org/abs/2611.37093v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.37093v1",
+          "explanation": {
+            "problem": "自回归生成推荐在物品之间也强制从左到右，无法利用整段交互的双向关系；而普通掩码扩散又会先暴露细粒度编码、遮住其依赖的粗粒度前缀。",
+            "method": "先把物品用残差量化成由粗到细的三段语义ID。训练时对每个物品的ID独立采样掩码，再在ID内部做累积取最大，使被掩部分只能是后缀、可见部分只能是前缀；物品之间仍用全注意力双向建模。训练分两段：先只训新增ID词嵌入与输出权重，再解冻全部参数联合训练。推理时按目录约束逐层由粗到细束搜索，保证输出是真实物品。",
+            "application": "推测可把该前缀约束掩码与目录约束解码迁移到电商生成式重排的语义ID生成器，替换自回归解码以利用会话双向上下文；需自行验证在线收益。",
+            "caveat": "仅三个Amazon域离线HR/NDCG，无线上A/B，且Dream骨干上部分指标不及标准MDLM。"
+          },
+          "title_zh": "跨物品双向、ID内顺序：面向生成式推荐的保层级掩码离散扩散",
+          "summary": "提出保层级扩散HPD：跨物品用全注意力双向建模，物品内部语义ID只允许前缀可见、后缀被掩，并配合先训SID词嵌入再全参微调与目录约束的由粗到细束搜索。在三个Amazon域上，最终检查点的HR/NDCG在全部截断上高于配对自回归基线，8B LLaDA对比中18个指标-域组合全部最优或并列最优。",
+          "reason": "为生成式重排/生成式推荐提供一种不改骨干、保留残差语义ID层级的扩散训练与解码方案，但仅离线HR/NDCG、无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 9,
+            "finding": "8B LLaDA对比中HPD在18个指标-域组合全部最优或并列最优，如Industrial的HR@10为0.0374，高于AR-LLM的0.0261和标准MDLM的0.0289；但这是离线最终检查点结果，无线上A/B。"
+          },
+          "tags": [
+            "生成式推荐",
+            "离散扩散",
+            "语义ID",
+            "掩码策略",
+            "束搜索"
+          ],
+          "institutions": [
+            "Meta",
+            "University of Illinois Urbana-Champaign"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 15
+        },
+        {
+          "id": "2611.36946",
+          "title": "MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services",
+          "abstract": "One practical application of generative recommendation (GR) is in local lifestyle services, where user needs are closely tied to location and time. In this context, semantic identifiers (SIDs) must capture both behavioral and geographic relationships, while the generator must account for preferences and accessibility that vary by location and time. Therefore, we present MT-STAR, a spatio-temporally aware generative recommendation framework with three components. First, we construct a collaborative geospatial SID (CoGeo-SID), whose prefixes reflect both geographic proximity and relationships inferred from user interactions. Second, we design a progressive learning method that aligns new contextual tokens with domain-specific knowledge and enhances the generator's ability to perceive user interests. Third, we introduce beam-guided preference optimization (BGPO), which adjusts the relative ranking of candidates based on behavioral preferences while taking into account request-dependent spatiotemporal accessibility. Offline experiments show a 35.79% relative improvement in Order-Recall@30 over conventional dense retrieval. Incorporating the geographic penalty reduces the proportion of out-of-range candidates in the top 30 from 6.43% to 2.57%. In an online A/B test, MT-STAR achieves a 0.26% relative uplift in UV_CTCVR over the control group. MT-STAR has been fully deployed across Meituan's hotel business and now serves tens of millions of users.",
+          "authors": [
+            "Yingbin Mo",
+            "Wenjia Yi",
+            "Qihang Li",
+            "Peng Zhang",
+            "Xiuqi Zheng",
+            "Jialu Wang",
+            "Tao Feng",
+            "Qingsong Hua",
+            "Wei Lin"
+          ],
+          "published": "2026-11-27T06:00:17Z",
+          "url": "https://arxiv.org/abs/2611.36946v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.36946v1",
+          "explanation": {
+            "problem": "本地生活场景下，生成式召回既要按用户位置和时间找到附近可去的店，又要保证候选排序符合用户偏好。",
+            "method": "先把POI的文本协同向量与多尺度地理向量拼接，量化成前缀既保留行为相似又保留地理邻近的语义ID；再分两步训练生成器，先让新业务词元对齐预训练知识，再联合训练ID生成与属性预测；最后用束搜索候选加漏掉的真实正样本，做整条路径和首个分歧词元的偏好对比，并对超出请求地理范围的候选降权。",
+            "application": "推测可借鉴其把地理可达性作为请求级约束注入生成式重排的做法，以及用束搜索候选加漏召正样本构造偏好对的方式，迁移到本地生活或到店场景的召回精排。",
+            "caveat": "线上仅报告整体A/B指标，未单独验证各模块的线上贡献，且离线数据来自单一业务八天流量。"
+          },
+          "title_zh": "MT-STAR：面向美团本地生活服务的时空感知生成式推荐",
+          "summary": "提出融合协同地理语义ID、渐进式上下文学习和束引导偏好优化的生成式POI召回框架，离线Order-Recall@30较DSSM等稠密检索基线提升35.79%，线上A/B的UV_CTCVR相对提升0.26%。",
+          "reason": "对做生成式召回与地理约束重排的电商推荐工程师有直接参考价值，但线上收益仅0.26%且未拆分各模块贡献。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 7,
+            "finding": "离线对比实验中MT-STAR在点击与下单的Recall@30/100和NDCG@30六项指标均最优，Order Recall@30达88.21%，高于GeoGR的86.67%和DSSM的64.96%，但仅为离线评测。"
+          },
+          "tags": [
+            "生成式推荐",
+            "语义ID",
+            "地理约束",
+            "偏好优化",
+            "本地生活"
+          ],
+          "institutions": [
+            "美团"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 12,
+          "prompt_tokens": 174236,
+          "completion_tokens": 6791,
+          "total_tokens": 181027,
+          "prompt_cache_hit_tokens": 52352,
+          "prompt_cache_miss_tokens": 121884,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.59"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.59"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 12,
+        "prompt_tokens": 174236,
+        "completion_tokens": 6791,
+        "total_tokens": 181027,
+        "prompt_cache_hit_tokens": 52352,
+        "prompt_cache_miss_tokens": 121884,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.59"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.59"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -2182,15 +2395,20 @@
     "2611.33627",
     "2611.33628",
     "2611.33653",
-    "2611.34436"
+    "2611.34436",
+    "2611.35395",
+    "2611.36946",
+    "2611.37093"
   ],
   "recommended_titles": [
     "betterrankersworseretrieversthehiddencostofrlposttrainingingenerativerecommendation",
     "beyondrelevanceanempiricalstudyofmultimodalllmsfordiversityawarerecommendationreranking",
+    "bidirectionalacrossitemssequentialwithinidshierarchypreservingmaskeddiscretediffusionforgenerativerecommendation",
     "bragbayesianretrievalaugmentedgeneration",
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
     "deepcrossdivisionnetworkforproductandratiofeatureinteractionsinindustrialranking",
     "dnaunlockingdepthscalinginctrmodels",
+    "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
@@ -2208,6 +2426,7 @@
     "mleagentsautonomousmlengineeringinlargescalerecommendationsystems",
     "mmintentflowanintentdrivenrealtimemultimodalsearchsystemwithimagetextqueriesatxiaohongshu",
     "mor4recmixtureofrecursionforsequentialrecommendation",
+    "mtstarspatiotemporallyawaregenerativerecommendationformeituanslocallifeservices",
     "multimodalcausaldisentanglementformultidomainsequentialaudiorecommendation",
     "needwisegenerationfreeconversationalrecommendationfromneedleveltypeddecisions",
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
