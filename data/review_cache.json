@@ -1840,5 +1840,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2611.37093v1": {
+    "id": "2611.37093",
+    "title": "Bidirectional Across Items, Sequential Within IDs: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation",
+    "abstract": "Generative recommendation represents items with hierarchical semantic IDs (SIDs) and casts next-item prediction as sequence generation. Autoregressive language models preserve the coarse-to-fine order imposed by residual quantization but apply the same causal factorization across the interaction sequence. Masked discrete diffusion enables bidirectional learning across items; however, independently masking SID components can expose a fine residual code while hiding its required coarse prefix. We introduce Hierarchy-Preserving Diffusion (HPD), a masked discrete diffusion language modeling formulation that separates two dependency levels: (1) Across SIDs, full self-attention captures relations across the interaction sequence. (2) Within each SID, prefix-independent masking restricts each corrupted sequence to an observed prefix followed by a masked suffix. HPD combines this corruption with a training pipeline that first optimizes new SID-token embeddings and output weights with a fixed backbone and then jointly optimizes all parameters. Catalog-constrained beam search decodes the target SID from coarse to fine. HPD requires no task-specific architectural changes. Across three domains, Industrial and Scientific, Office Products, and Baby Products, we compare Qwen3-8B/LLaDA-8B-Base and Qwen2.5-7B/Dream-7B-Base autoregressive/diffusion large language model (AR-LLM/dLLM) pairs. At the final checkpoint, HPD achieves higher Hit Rate and NDCG than its matched AR-LLM at every evaluated cutoff. In the 8B LLaDA comparison, HPD obtains the best or tied-best score across all 18 metric--domain combinations. Comparisons with standard MDLM and DiffGRM evaluate HPD against alternative masked discrete diffusion objectives. An ablation shows that the proposed HPD pipeline outperforms the SID-token-only variant on every metric for Dream-7B-Base on Industrial and Scientific and LLaDA-8B-Base on Baby Products.",
+    "authors": [
+      "Katherine Tieu",
+      "Dongqi Fu",
+      "Si Zhang",
+      "Hanqing Zeng",
+      "Chenglin Wei",
+      "Yinglong Xia",
+      "Hong Li",
+      "Jingrui He"
+    ],
+    "published": "2026-11-27T08:50:14Z",
+    "url": "https://arxiv.org/abs/2611.37093v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.37093v1",
+    "explanation": {
+      "problem": "自回归生成推荐在物品之间也强制从左到右，无法利用整段交互的双向关系；而普通掩码扩散又会先暴露细粒度编码、遮住其依赖的粗粒度前缀。",
+      "method": "先把物品用残差量化成由粗到细的三段语义ID。训练时对每个物品的ID独立采样掩码，再在ID内部做累积取最大，使被掩部分只能是后缀、可见部分只能是前缀；物品之间仍用全注意力双向建模。训练分两段：先只训新增ID词嵌入与输出权重，再解冻全部参数联合训练。推理时按目录约束逐层由粗到细束搜索，保证输出是真实物品。",
+      "application": "推测可把该前缀约束掩码与目录约束解码迁移到电商生成式重排的语义ID生成器，替换自回归解码以利用会话双向上下文；需自行验证在线收益。",
+      "caveat": "仅三个Amazon域离线HR/NDCG，无线上A/B，且Dream骨干上部分指标不及标准MDLM。"
+    },
+    "title_zh": "跨物品双向、ID内顺序：面向生成式推荐的保层级掩码离散扩散",
+    "summary": "提出保层级扩散HPD：跨物品用全注意力双向建模，物品内部语义ID只允许前缀可见、后缀被掩，并配合先训SID词嵌入再全参微调与目录约束的由粗到细束搜索。在三个Amazon域上，最终检查点的HR/NDCG在全部截断上高于配对自回归基线，8B LLaDA对比中18个指标-域组合全部最优或并列最优。",
+    "reason": "为生成式重排/生成式推荐提供一种不改骨干、保留残差语义ID层级的扩散训练与解码方案，但仅离线HR/NDCG、无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 9,
+      "finding": "8B LLaDA对比中HPD在18个指标-域组合全部最优或并列最优，如Industrial的HR@10为0.0374，高于AR-LLM的0.0261和标准MDLM的0.0289；但这是离线最终检查点结果，无线上A/B。"
+    },
+    "tags": [
+      "生成式推荐",
+      "离散扩散",
+      "语义ID",
+      "掩码策略",
+      "束搜索"
+    ],
+    "institutions": [
+      "Meta",
+      "University of Illinois Urbana-Champaign"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 15
   }
 }
