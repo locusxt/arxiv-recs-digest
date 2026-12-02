@@ -2250,5 +2250,59 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 7
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.01572v1": {
+    "id": "2612.01572",
+    "title": "Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation",
+    "abstract": "Generative recommender models represent items as discrete semantic IDs and generate recommendation lists as token sequences. This design makes item identifiers more than bookkeeping devices: they become the model-facing interface between a dynamic catalog and an autoregressive recommender. In continual environments, refreshing semantic IDs can improve adaptation to newly observed interactions, but it can also migrate the token targets of old and frequent items. Such migration perturbs historical sequences, weakens previously learned token-embedding alignment, and can waste substantial computation without proportional ranking gains. This paper studies \\emph{stability-constrained semantic ID evolution}, a continual recommendation problem that jointly optimizes ranking utility and interface migration cost. We first show that unconstrained semantic-ID evolution can create high support-weighted and head-item code churn, revealing a mismatch between code adaptivity and serving stability. We then propose SCOPE, a deployment-layer method that treats updated codes as candidates and selects only the migrations expected to improve recommendation while satisfying explicit stability constraints. SCOPE supports lightweight drift-based utilities and teacher-rank-aligned utilities, and admits budgeted selection with interpretable migration controls. On continual Amazon recommendation benchmarks, SCOPE improves H@10 and N@10 over full migration across the evaluated dataset-period comparisons, while reducing support-weighted churn by up to 82.7\\%, test-sequence position perturbation by 57.2\\%, and consistently suppressing migrations among high-support head items. These results suggest that continual generative recommendation should evaluate not only how well semantic IDs adapt, but also how reliably their token interface evolves.",
+    "authors": [
+      "Jinfeng Xu",
+      "Zheyu Chen",
+      "Ziyue Peng",
+      "Shuo Yang",
+      "Jinze Li",
+      "Jian Chen",
+      "Wenhao Yuan",
+      "Shujie Li",
+      "Victor Leung"
+    ],
+    "published": "2026-12-01T11:25:47Z",
+    "url": "https://arxiv.org/abs/2612.01572v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.01572v1",
+    "explanation": {
+      "problem": "持续更新物品语义ID时，如何避免频繁改写热门物品的旧码而破坏已学到的生成式推荐接口。",
+      "method": "先由持续分词器为旧物品产生候选新码，新物品直接准入；再用冻结的当前推荐模型在验证上下文上比较旧码与新码的排序名次，得到每个迁移的排序效用，并结合码漂移和物品频次打分；最后按效用与支持度比值贪心选择，在迁移数量、支持度加权变动和头部物品变动预算内输出新旧混合码本。",
+      "application": "推测：电商生成式召回/重排可把语义ID刷新改为候选迁移选择，用离线验证集估计名次收益并设热门品保护预算，再小流量验证。",
+      "caveat": "证据仅来自离线Amazon数据集与TIGER类骨干，无线上A/B或真实服务指标。"
+    },
+    "title_zh": "语义ID即接口：面向持续生成式推荐的在稳定性约束下的演化",
+    "summary": "论文把生成式推荐中的语义ID视为模型面向的接口，提出SCOPE：在持续分词器给出候选码后，按排序效用与支持度、头部项、序列扰动约束选择旧物品迁移。在三个Amazon数据集四个时间段的TIGER骨干上，H@10/N@10在全部12个数据集-时间段比较中优于全量迁移，同时支持度加权码变动最多降低82.7%。",
+    "reason": "为生成式重排的语义ID持续更新提供了可审计的迁移选择框架和稳定性指标，但仅在离线Amazon小数据上验证，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 7,
+      "finding": "表3显示在Beauty、Tools、Toys的P1–P4共12个数据集-时间段比较中，SCOPE-rank的H@10与N@10均高于全量迁移DACT，属离线排序对比而非线上A/B。"
+    },
+    "tags": [
+      "语义ID",
+      "生成式推荐",
+      "持续学习",
+      "接口稳定性",
+      "迁移选择"
+    ],
+    "institutions": [
+      "The University of British Columbia",
+      "The Hong Kong Polytechnic University",
+      "The Hong Kong University of Science and Technology",
+      "The University of Hong Kong"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
