@@ -2577,6 +2577,226 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-03",
+      "candidates": 304,
+      "papers": [
+        {
+          "id": "2612.00834",
+          "title": "Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic",
+          "abstract": "Scaling up dense parameters has become an effective way to improve industrial ranking models. In advertising, however, a single ranking model often serves highly heterogeneous traffic: in Tencent's advertising system, over ten thousand ad slots span diverse platforms, scenarios, and media, and the top 20% of requests account for over 80% of revenue. Under such traffic, uniform scaling is both costly, because inference cost grows across all requests while incremental revenue concentrates in a few slots, and less effective, because weakly represented scenario signals are diluted as the model grows. We propose Moira, a framework that co-designs model expressiveness and inference-resource allocation. Its Multi-Scenario Mixer (MoMixer) injects scenario information at tokenization and into every block through scenario-aware gating and token prefixes, and sparsifies token mixing to keep sparse scenario features from being dominated. Moira jointly trains a full and a lite branch over a shared embedding table and routes each request by the commercial value of its ad slot, reserving the full branch's capacity for high-value requests while serving low-value traffic at low cost. Offline, MoMixer outperforms RankMixer and RankUp at comparable parameters and floating-point operations (FLOPs) and yields token representations of higher effective rank. Online, Moira scales the ranking model to 16.7 times the parameters of the production baseline while increasing total serving resources by only 11.7%, and a 12-day A/B test shows a 1.96% gain in overall gross merchandise value (GMV). Moira is now fully deployed in production.",
+          "authors": [
+            "Cuiwen Che",
+            "Wangbin Sun",
+            "Xiaolong Zhai",
+            "Xin Shi",
+            "Hao Chen",
+            "Zijin Yang",
+            "Shijie Quan",
+            "Shudong Huang",
+            "Haijie Gu"
+          ],
+          "published": "2026-12-01T03:20:42Z",
+          "url": "https://arxiv.org/abs/2612.00834v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.00834v1",
+          "explanation": {
+            "problem": "单一排序模型要服务上万广告位，统一扩容成本高、场景信号又被稀释，如何把算力花在值钱的流量上。",
+            "method": "先按广告位近30天单请求收入排序，把覆盖前20%请求的广告位标为高价值并每日同步线上。离线用共享特征嵌入联合训练一个大分支和一个小分支，两者都用场景感知的token混合网络：先用场景特征门控调制输入嵌入，再随机采样元素重组token，并在每个token前拼接场景前缀。线上把两个分支分别部署，按请求所属广告位的价值标签路由。",
+            "application": "推测可借鉴其按广告位价值分层路由与场景前缀设计，在电商多场景精排中做差异化扩容，并用增量价值替代静态分层。",
+            "caveat": "线上收益来自整链路A/B，未单独验证路由与MoMixer各自的线上贡献。"
+          },
+          "title_zh": "面向异构流量广告排序的场景与价值感知模型扩展",
+          "summary": "提出Moira框架：MoMixer在分词与每个块中注入场景门控、场景前缀并稀疏化token混合；同时联合训练全量与轻量双分支，按广告位历史价值将请求路由到不同分支。离线AUC略优于RankMixer/RankUp，12天线上A/B整体GMV+1.96%，全分支参数16.7倍而总服务资源仅增11.7%。",
+          "reason": "价值分层路由与场景感知token混合可直接迁移到多场景精排扩容，但收益为整链路A/B，模块贡献仅离线消融。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 6,
+            "finding": "12天线上A/B显示整体GMV提升1.96%，高价值流量提升2.64%，但整体收益包含未分层的保量合约广告，且未单独验证各模块线上贡献。"
+          },
+          "tags": [
+            "模型扩容",
+            "多场景建模",
+            "价值分层路由",
+            "广告排序",
+            "token混合"
+          ],
+          "institutions": [
+            "Tencent Inc."
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 7
+        },
+        {
+          "id": "2612.01572",
+          "title": "Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation",
+          "abstract": "Generative recommender models represent items as discrete semantic IDs and generate recommendation lists as token sequences. This design makes item identifiers more than bookkeeping devices: they become the model-facing interface between a dynamic catalog and an autoregressive recommender. In continual environments, refreshing semantic IDs can improve adaptation to newly observed interactions, but it can also migrate the token targets of old and frequent items. Such migration perturbs historical sequences, weakens previously learned token-embedding alignment, and can waste substantial computation without proportional ranking gains. This paper studies \\emph{stability-constrained semantic ID evolution}, a continual recommendation problem that jointly optimizes ranking utility and interface migration cost. We first show that unconstrained semantic-ID evolution can create high support-weighted and head-item code churn, revealing a mismatch between code adaptivity and serving stability. We then propose SCOPE, a deployment-layer method that treats updated codes as candidates and selects only the migrations expected to improve recommendation while satisfying explicit stability constraints. SCOPE supports lightweight drift-based utilities and teacher-rank-aligned utilities, and admits budgeted selection with interpretable migration controls. On continual Amazon recommendation benchmarks, SCOPE improves H@10 and N@10 over full migration across the evaluated dataset-period comparisons, while reducing support-weighted churn by up to 82.7\\%, test-sequence position perturbation by 57.2\\%, and consistently suppressing migrations among high-support head items. These results suggest that continual generative recommendation should evaluate not only how well semantic IDs adapt, but also how reliably their token interface evolves.",
+          "authors": [
+            "Jinfeng Xu",
+            "Zheyu Chen",
+            "Ziyue Peng",
+            "Shuo Yang",
+            "Jinze Li",
+            "Jian Chen",
+            "Wenhao Yuan",
+            "Shujie Li",
+            "Victor Leung"
+          ],
+          "published": "2026-12-01T11:25:47Z",
+          "url": "https://arxiv.org/abs/2612.01572v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.01572v1",
+          "explanation": {
+            "problem": "持续更新物品语义ID时，如何避免频繁改写热门物品的旧码而破坏已学到的生成式推荐接口。",
+            "method": "先由持续分词器为旧物品产生候选新码，新物品直接准入；再用冻结的当前推荐模型在验证上下文上比较旧码与新码的排序名次，得到每个迁移的排序效用，并结合码漂移和物品频次打分；最后按效用与支持度比值贪心选择，在迁移数量、支持度加权变动和头部物品变动预算内输出新旧混合码本。",
+            "application": "推测：电商生成式召回/重排可把语义ID刷新改为候选迁移选择，用离线验证集估计名次收益并设热门品保护预算，再小流量验证。",
+            "caveat": "证据仅来自离线Amazon数据集与TIGER类骨干，无线上A/B或真实服务指标。"
+          },
+          "title_zh": "语义ID即接口：面向持续生成式推荐的在稳定性约束下的演化",
+          "summary": "论文把生成式推荐中的语义ID视为模型面向的接口，提出SCOPE：在持续分词器给出候选码后，按排序效用与支持度、头部项、序列扰动约束选择旧物品迁移。在三个Amazon数据集四个时间段的TIGER骨干上，H@10/N@10在全部12个数据集-时间段比较中优于全量迁移，同时支持度加权码变动最多降低82.7%。",
+          "reason": "为生成式重排的语义ID持续更新提供了可审计的迁移选择框架和稳定性指标，但仅在离线Amazon小数据上验证，无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 7,
+            "finding": "表3显示在Beauty、Tools、Toys的P1–P4共12个数据集-时间段比较中，SCOPE-rank的H@10与N@10均高于全量迁移DACT，属离线排序对比而非线上A/B。"
+          },
+          "tags": [
+            "语义ID",
+            "生成式推荐",
+            "持续学习",
+            "接口稳定性",
+            "迁移选择"
+          ],
+          "institutions": [
+            "The University of British Columbia",
+            "The Hong Kong Polytechnic University",
+            "The Hong Kong University of Science and Technology",
+            "The University of Hong Kong"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        },
+        {
+          "id": "2611.41409",
+          "title": "LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation",
+          "abstract": "Generative recommenders retrieve next items by predicting discrete semantic IDs (SIDs), yet existing decoders face an acute tension among index resolution, decoding efficiency, and multi-intent expressiveness. Autoregressive decoders serialize long codes across multiple backbone passes and risk pruning valid targets via beam search. Parallel decoders score flat codes in one pass, but predicting a single set of position-wise marginals breaks intra-item codeword coupling and can tie unsupported \"ghost\" tuples with plausible purchases. We introduce LAMP (Language-Aligned Multi-Intent Parallel Decoding), a single-pass generative recommender that preserves codeword coupling by scoring each candidate's complete ID under multiple learned intent slots before pooling via LogSumExp. During training, a soft winner-take-all mixture loss concentrates gradients on slots that better explain the observed target, while two training-only bidirectional language objectives -- next-title prediction and item-text-to-SID alignment through the shared code head -- anchor slot specialization in discrete code space at zero inference cost. Across three Amazon domains and three seeds, LAMP improves NDCG@10 by 25.0-29.9% over RPG; on the same Qwen3-0.6B backbone, it outperforms MiniOneRec-SFT-AR by 89.2-127.9% while cutting single-request p95 latency by 4.7x-11.9x and raising batched throughput by 13.4x-78.3x. Controlled ablations confirm that bidirectional grounding significantly widens the four-slot advantage over single-readout baselines across all three domains, while item-text alignment yields its largest lifts on low-frequency targets (+37.5-71.8%). LAMP further transfers to training-free SimHash IDs, improves on Toys from 0.6B to 4B parameters, and ranks a resampled one-million-item catalog in 24.0 ms at p95.",
+          "authors": [
+            "Yixuan Xu",
+            "Yuheng Chen",
+            "Fan Zhang",
+            "Hailin Liu",
+            "Zhixi Xiong",
+            "Chao Yang",
+            "Yang Xiang",
+            "Chenji Pan",
+            "Can Yang"
+          ],
+          "published": "2026-11-30T15:32:56Z",
+          "url": "https://arxiv.org/abs/2611.41409v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.41409v1",
+          "explanation": {
+            "problem": "生成式推荐用离散语义ID检索商品时，自回归逐位解码慢且束搜索可能剪掉正确目标，而并行解码把各码位当独立预测，会把不同商品的码字拼成不存在的“幽灵”组合并给出高分。",
+            "method": "输入用户按序购买的商品标题序列，在序列末尾接上若干可学习的意图槽向量，一次前向就让每个槽通过共享分类头预测完整语义ID每一位的概率，并按整条ID累加得分。训练时用软赢者通吃混合损失，把梯度更多分给更能解释真实目标的槽，并加批次级正则保持各槽使用均衡。同时只在训练期加两个辅助任务：由历史预测下一商品标题，以及由商品标题和类目反推其语义ID，二者共享同一码本输出头，推理时丢弃。推理时对全目录每个商品在每个槽下取完整码字得分，用LogSumExp汇聚后排序取Top-10。",
+            "application": "推测：电商推荐可把多意图槽并行打分用于生成式召回后的精确重排，用商品标题/类目到语义ID的对齐缓解长尾商品监督稀疏，并以单次前向替代束搜索降低在线延迟；需在自有目录上验证码本碰撞与冷启动效果。",
+            "caveat": "全部证据来自三个Amazon离线数据集的全目录排序与单机延迟测试，无线上A/B或真实流量验证。"
+          },
+          "title_zh": "LAMP：面向生成式推荐的语言对齐多意图语义ID并行解码",
+          "summary": "提出单次前向的生成式推荐解码器：用多个可学习意图槽分别给候选完整语义ID打分，再经LogSumExp汇聚，并以软赢者通吃混合损失和仅训练期的双向语言对齐（下一标题预测、商品文本到SID对齐）锚定槽特化。在三个Amazon域全目录排序下NDCG@10较RPG提升25.0–29.9%，同骨干下较MiniOneRec-SFT-AR提升89.2–127.9%且p95延迟降低4.7–11.9倍。",
+          "reason": "对做生成式重排与语义ID检索的工程师有直接参考价值：单次前向精确全目录打分、多意图槽缓解码字耦合，但证据仅限三个Amazon离线数据集，无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 5,
+            "finding": "表1显示在统一全目录协议、三个种子下，LAMP的NDCG@10较RPG提升约25.0–29.9%，较同Qwen3-0.6B骨干的MiniOneRec-SFT-AR提升89.2–127.9%，单请求p95从107.76/104.93/244.34毫秒降至22.97/21.47/20.52毫秒；属离线全目录评测，非线上A/B。"
+          },
+          "tags": [
+            "生成式推荐",
+            "语义ID",
+            "并行解码",
+            "多意图建模",
+            "语言对齐"
+          ],
+          "institutions": [
+            "香港科技大学数学系",
+            "Trip.com Group"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 11
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 11,
+          "prompt_tokens": 185404,
+          "completion_tokens": 5815,
+          "total_tokens": 191219,
+          "prompt_cache_hit_tokens": 98816,
+          "prompt_cache_miss_tokens": 86588,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.15"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.15"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 11,
+        "prompt_tokens": 185404,
+        "completion_tokens": 5815,
+        "total_tokens": 191219,
+        "prompt_cache_hit_tokens": 98816,
+        "prompt_cache_miss_tokens": 86588,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.15"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.15"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -2618,7 +2838,10 @@
     "2611.37093",
     "2611.39930",
     "2611.40289",
-    "2611.40710"
+    "2611.40710",
+    "2611.41409",
+    "2612.00834",
+    "2612.01572"
   ],
   "recommended_titles": [
     "betterrankersworseretrieversthehiddencostofrlposttrainingingenerativerecommendation",
@@ -2636,6 +2859,7 @@
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
     "intelligentembeddingpruningforlargescalerecommendationmodels",
     "intentgrenhancingintentforendtoendpersonalizedgenerativeretrievalinsearch",
+    "lamplanguagealignedmultiintentparalleldecodingofsemanticidsforgenerativerecommendation",
     "lazunirecunifyingretrievalandrankinginmultiscenarioindustrialrecommendation",
     "learninggenerativerankingpoliciesforwholepageoptimization",
     "learningtheplatformnotthelearnersequencingshortcutsintheofflineevaluationofeducationalrecommendersystemsandllmrankers",
@@ -2654,6 +2878,8 @@
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
     "prosperllmsassparseretrieversforfirststageproductsearch",
+    "scenarioandvalueawaremodelscalingforadrankingonheterogeneoustraffic",
+    "semanticidsareinterfacesstabilityconstrainedevolutionforcontinualgenerativerecommendation",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
     "unifiedslateandtopkusermodelingunderthemixedmultinomiallogitmodel",
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
