@@ -2199,5 +2199,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 8
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.00834v1": {
+    "id": "2612.00834",
+    "title": "Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic",
+    "abstract": "Scaling up dense parameters has become an effective way to improve industrial ranking models. In advertising, however, a single ranking model often serves highly heterogeneous traffic: in Tencent's advertising system, over ten thousand ad slots span diverse platforms, scenarios, and media, and the top 20% of requests account for over 80% of revenue. Under such traffic, uniform scaling is both costly, because inference cost grows across all requests while incremental revenue concentrates in a few slots, and less effective, because weakly represented scenario signals are diluted as the model grows. We propose Moira, a framework that co-designs model expressiveness and inference-resource allocation. Its Multi-Scenario Mixer (MoMixer) injects scenario information at tokenization and into every block through scenario-aware gating and token prefixes, and sparsifies token mixing to keep sparse scenario features from being dominated. Moira jointly trains a full and a lite branch over a shared embedding table and routes each request by the commercial value of its ad slot, reserving the full branch's capacity for high-value requests while serving low-value traffic at low cost. Offline, MoMixer outperforms RankMixer and RankUp at comparable parameters and floating-point operations (FLOPs) and yields token representations of higher effective rank. Online, Moira scales the ranking model to 16.7 times the parameters of the production baseline while increasing total serving resources by only 11.7%, and a 12-day A/B test shows a 1.96% gain in overall gross merchandise value (GMV). Moira is now fully deployed in production.",
+    "authors": [
+      "Cuiwen Che",
+      "Wangbin Sun",
+      "Xiaolong Zhai",
+      "Xin Shi",
+      "Hao Chen",
+      "Zijin Yang",
+      "Shijie Quan",
+      "Shudong Huang",
+      "Haijie Gu"
+    ],
+    "published": "2026-12-01T03:20:42Z",
+    "url": "https://arxiv.org/abs/2612.00834v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.00834v1",
+    "explanation": {
+      "problem": "单一排序模型要服务上万广告位，统一扩容成本高、场景信号又被稀释，如何把算力花在值钱的流量上。",
+      "method": "先按广告位近30天单请求收入排序，把覆盖前20%请求的广告位标为高价值并每日同步线上。离线用共享特征嵌入联合训练一个大分支和一个小分支，两者都用场景感知的token混合网络：先用场景特征门控调制输入嵌入，再随机采样元素重组token，并在每个token前拼接场景前缀。线上把两个分支分别部署，按请求所属广告位的价值标签路由。",
+      "application": "推测可借鉴其按广告位价值分层路由与场景前缀设计，在电商多场景精排中做差异化扩容，并用增量价值替代静态分层。",
+      "caveat": "线上收益来自整链路A/B，未单独验证路由与MoMixer各自的线上贡献。"
+    },
+    "title_zh": "面向异构流量广告排序的场景与价值感知模型扩展",
+    "summary": "提出Moira框架：MoMixer在分词与每个块中注入场景门控、场景前缀并稀疏化token混合；同时联合训练全量与轻量双分支，按广告位历史价值将请求路由到不同分支。离线AUC略优于RankMixer/RankUp，12天线上A/B整体GMV+1.96%，全分支参数16.7倍而总服务资源仅增11.7%。",
+    "reason": "价值分层路由与场景感知token混合可直接迁移到多场景精排扩容，但收益为整链路A/B，模块贡献仅离线消融。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "12天线上A/B显示整体GMV提升1.96%，高价值流量提升2.64%，但整体收益包含未分层的保量合约广告，且未单独验证各模块线上贡献。"
+    },
+    "tags": [
+      "模型扩容",
+      "多场景建模",
+      "价值分层路由",
+      "广告排序",
+      "token混合"
+    ],
+    "institutions": [
+      "Tencent Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 7
   }
 }
