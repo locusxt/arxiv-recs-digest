@@ -2797,6 +2797,236 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-04",
+      "candidates": 295,
+      "papers": [
+        {
+          "id": "2612.03359",
+          "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
+          "abstract": "Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively.",
+          "authors": [
+            "Ziwei Guan",
+            "Shivani Modi",
+            "Buyun Zhang",
+            "Liang Luo",
+            "Zhengyu Zhang",
+            "Jingjing Zhang",
+            "Tongyi Tang",
+            "Maksym Omelchenko",
+            "Abhinandan Kelgere Ramesh",
+            "Hongnan Wang",
+            "Wenqian Ye",
+            "Junlan Lu",
+            "Yang Cao",
+            "Pan Chen",
+            "Xinyue Zhu",
+            "Xiao Liu",
+            "Li Li",
+            "Liquan Huang",
+            "Aidong Zhang",
+            "Wenlin Chen",
+            "Qin Huang",
+            "Ellie Dingqiao Wen"
+          ],
+          "published": "2026-12-02T08:05:31Z",
+          "url": "https://arxiv.org/abs/2612.03359v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.03359v1",
+          "explanation": {
+            "problem": "LLM生成的商品/应用描述只按语言质量训练，不管它能否把真正相关的候选检索出来。",
+            "method": "先把用户后续的归因转化和合规互动聚合成每个种子应用的加权目标应用集合；生成器为种子应用写三条要点画像，冻结编码器把它映射进生产向量空间，在线上同一候选索引里排序；用目标排名越靠前得分越高的折扣累积增益作奖励，配合格式与长度惩罚，用分组相对策略优化只更新生成器。",
+            "application": "推测可把电商商品标题/卖点生成器接到冻结召回索引上，用点击加购等目标构造排序奖励做后训练；需先确认目标聚合粒度与线上读取一致。",
+            "caveat": "线上两阶段增益中第二阶段同时改了候选排序，无法单独归因于RLEF生成器。"
+          },
+          "title_zh": "RLEF：基于生态反馈的强化学习，用于LLM驱动的工业检索",
+          "summary": "用归因转化与合规站外互动构造加权目标集，在冻结的生产编码器和候选索引上以DR-DCG排序奖励对LLM语义画像生成器做GRPO后训练。五次离线运行recall@200相对提升10.6%，两阶段线上A/B分别提升App Ads顶线指标2.1%和再增2.79%。",
+          "reason": "展示了把冻结检索器当可验证RL环境、用排序型生态反馈替代LLM裁判奖励的完整工业闭环，但线上增益与候选排序更新捆绑，模块归因受限。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 9,
+            "finding": "离线主实验：同一SFT检查点五次独立运行，recall@200均值0.221±0.003，相对提升10.6%，且每个随机种子均提升。"
+          },
+          "tags": [
+            "强化学习后训练",
+            "语义画像生成",
+            "检索排序奖励",
+            "工业广告检索",
+            "线上A/B"
+          ],
+          "institutions": [
+            "Meta Platforms, Inc.",
+            "University of Virginia"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 30
+        },
+        {
+          "id": "2612.02056",
+          "title": "Beyond Pointwise: Learning Global Ranking Preferences for Efficient LLM Reranking",
+          "abstract": "Large language model rerankers predominantly follow pointwise or listwise paradigms. Pointwise rerankers score query-passage pairs independently and therefore support parallel inference, but conventional pointwise training does not directly constrain within-query candidate ordering. Listwise rerankers expose candidates jointly and learn such global ranking preferences, but their candidate windows and sequential ranking generation incur substantially higher latency. Does learning global ranking preferences necessarily require costly listwise inference? We answer this question with GloP, which decouples comparison-aware training from listwise deployment. During training, GloP groups candidates by query, derives all strict ranking preferences implied by each observed candidate ordering, and applies RankNet to token-derived scores alongside token cross-entropy. At inference, query grouping and the ranking loss are removed, and the model scores candidates independently as in pointwise reranking. Across three backbones on BEIR, BRIGHT, and TREC-DL, GloP consistently outperforms its pointwise and listwise counterparts while maintaining pointwise-level inference efficiency. Against strong baselines, it achieves the highest average NDCG@10 on each benchmark, outperforming representative pointwise and listwise rerankers as well as rerankers enhanced with chain-of-thought reasoning. Applied as a plug-in objective, GloP also improves 11 of 12 aggregate results for existing fine-tuned rerankers. These findings show that global ranking preferences can strengthen ranking effectiveness without importing listwise computation into deployment.",
+          "authors": [
+            "Lei Huang",
+            "Jingrong Xie",
+            "Peiying Wang",
+            "Jiawei Li",
+            "Xianglong Zhai"
+          ],
+          "published": "2026-12-01T15:36:56Z",
+          "url": "https://arxiv.org/abs/2612.02056v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.02056v1",
+          "explanation": {
+            "problem": "想让重排模型学会同一查询下候选之间的相对顺序，又不想在线上付出列表式推理的高延迟。",
+            "method": "训练时把同一查询的候选分成一组，模型仍逐对打分，用相关性词元的对数几率差作为分数；除常规逐点交叉熵外，对组内所有真实顺序构成的候选对加一个成对排序损失，迫使高分候选得分更高；推理时去掉分组和排序损失，逐点打分后排序。",
+            "application": "推测可把该损失加到电商精排的逐点打分模型上，用曝光或点击构造的组内顺序作监督，线上仍保持并行打分。",
+            "caveat": "仅在公开检索基准离线评测，无线上A/B，训练标签由GPT-5.4重新标注。"
+          },
+          "title_zh": "超越逐点：学习全局排序偏好以实现高效LLM重排",
+          "summary": "提出GloP：训练时按查询分组候选、用RankNet对全部严格排序偏好加约束，并与逐点交叉熵联合优化；推理时去掉分组和排序损失，仍逐点独立打分。在BEIR、BRIGHT、TREC-DL三个基准、三个骨干上NDCG@10均优于对应的逐点和列表式版本，且延迟与逐点持平。",
+          "reason": "把列表式排序信号以损失项注入逐点重排，几乎零推理成本，可直接迁移到电商精排；但仅在公开检索基准验证，无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 4,
+            "finding": "表1显示在三个骨干和三个基准上GloP的NDCG@10均高于对应逐点与列表式版本，且TREC-DL延迟与逐点相同（Qwen3-4B为0.68秒对列表式7.45秒），属离线受控对比。"
+          },
+          "tags": [
+            "LLM重排",
+            "逐点重排",
+            "排序损失",
+            "推理效率",
+            "学习排序"
+          ],
+          "institutions": [
+            "Meituan"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 9
+        },
+        {
+          "id": "2612.01571",
+          "title": "RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce",
+          "abstract": "Traffic steering in large-scale e-commerce can be formulated as an online matching problem that minimizes platform-wide transaction-value loss while satisfying periodic platform objectives, such as new-product incubation and support for high-potential supply. Existing approaches, however, often suffer from myopic request-level problem formulations, high computational overhead, and limited foresight into future fulfillment needs. These limitations become particularly pronounced under traffic shifts caused by frequent promotions, seasonality, and changing user trends. We propose RADA (Residual-Aware Dual Adaptation), a lightweight first-order dual-based framework that decouples request-time decisions from periodic dual updates. The learned dual variables are interpreted as the marginal costs of global constraints. RADA extends stochastic dual descent with adaptive preconditioning and a residual-aware correction mechanism, enabling efficient multi-constraint adaptation while preserving lightweight serving in production. We provide theoretical guarantees on regret and constraint satisfaction under a stochastic input model. Extensive offline replay evaluations across heterogeneous traffic regimes, together with a large-scale online A/B test on Taobao, demonstrate significant improvements. Compared with the production benchmark, RADA achieves a 12.7% relative increase in the target-supply paid-order share and a statistically significant 0.13% increase in overall search GMV. The system has remained deployed in production for nine months and has supported traffic-steering campaigns across multiple business cycles, further demonstrating its robustness and practical value at scale.",
+          "authors": [
+            "Kaiyuan Liu",
+            "Ying Song",
+            "Haiyang Dou",
+            "Yijing Wang",
+            "Jiatao Wu",
+            "Yunxin Mao",
+            "Lu Chen",
+            "Ziyue Yang",
+            "Minghong Xia",
+            "Yifan Wang",
+            "Fei Xiao"
+          ],
+          "published": "2026-12-01T11:24:52Z",
+          "url": "https://arxiv.org/abs/2612.01571v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.01571v1",
+          "explanation": {
+            "problem": "如何在满足新品孵化等周期级业务目标的同时，尽量少损失平台整体成交价值。",
+            "method": "把每个请求的候选打分与全局约束系数一起建模，用拉格朗日对偶把全局约束转成每个候选的分数加减项，请求时按调整后分数取前K个。对偶价格按批次更新：用类似自适应优化器的动量与二阶矩缩放不同约束的梯度，再把累计未达标的欠账按剩余批次折算成额外修正量，只作用于主目标约束。输出是下一批次使用的对偶价格快照，在线只做加法打分。",
+            "application": "推测可借鉴其“欠账+剩余时间”修正思路，用于大促期间新品或潜力供给的流量保量调控，并复用其按批次异步更新、请求时只调分的轻量架构。",
+            "caveat": "业务收益仅来自单一平台一次14天A/B，离线回放为模型驱动、不能识别用户因果反应，且未单独拆解各模块对GMV的贡献。"
+          },
+          "title_zh": "RADA：面向电商在线流量分配的残差感知双重自适应方法",
+          "summary": "该方法把周期级流量分配建模为带约束的在线匹配问题，用AMSGrad式自适应预条件加履约欠账与剩余周期校正来更新对偶价格，请求时只做分数调整。离线回放中目标达成率稳定在99.97%–100.02%，14天淘宝随机A/B测试中目标供给付费订单占比相对提升12.7%、整体搜索GMV提升0.13%。",
+          "reason": "对做约束化重排与流量调控的推荐工程师有直接参考价值，但收益主要来自离线回放与单一场景A/B，模块归因有限。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 8,
+            "finding": "14天淘宝随机A/B测试显示目标供给付费订单占比相对提升12.7%、整体搜索GMV提升0.13%且统计显著，但原文说明未单独区分需求扩张、商品替代与交叉蚕食。"
+          },
+          "tags": [
+            "流量分配",
+            "对偶价格",
+            "约束优化",
+            "在线学习",
+            "电商搜索"
+          ],
+          "institutions": [
+            "Taobao & Tmall Group of Alibaba",
+            "Tsinghua University",
+            "National University of Defense Technology"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 14,
+          "prompt_tokens": 251239,
+          "completion_tokens": 7931,
+          "total_tokens": 259170,
+          "prompt_cache_hit_tokens": 115198,
+          "prompt_cache_miss_tokens": 136041,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.03"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "355.03"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 14,
+        "prompt_tokens": 251239,
+        "completion_tokens": 7931,
+        "total_tokens": 259170,
+        "prompt_cache_hit_tokens": 115198,
+        "prompt_cache_miss_tokens": 136041,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.03"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "355.03"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -2841,10 +3071,14 @@
     "2611.40710",
     "2611.41409",
     "2612.00834",
-    "2612.01572"
+    "2612.01571",
+    "2612.01572",
+    "2612.02056",
+    "2612.03359"
   ],
   "recommended_titles": [
     "betterrankersworseretrieversthehiddencostofrlposttrainingingenerativerecommendation",
+    "beyondpointwiselearningglobalrankingpreferencesforefficientllmreranking",
     "beyondrelevanceanempiricalstudyofmultimodalllmsfordiversityawarerecommendationreranking",
     "bidirectionalacrossitemssequentialwithinidshierarchypreservingmaskeddiscretediffusionforgenerativerecommendation",
     "bragbayesianretrievalaugmentedgeneration",
@@ -2878,6 +3112,8 @@
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
     "prosperllmsassparseretrieversforfirststageproductsearch",
+    "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
+    "rlefreinforcementlearningfromecosystemfeedbackforllmpoweredindustrialretrieval",
     "scenarioandvalueawaremodelscalingforadrankingonheterogeneoustraffic",
     "semanticidsareinterfacesstabilityconstrainedevolutionforcontinualgenerativerecommendation",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
