@@ -2304,5 +2304,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.02056v1": {
+    "id": "2612.02056",
+    "title": "Beyond Pointwise: Learning Global Ranking Preferences for Efficient LLM Reranking",
+    "abstract": "Large language model rerankers predominantly follow pointwise or listwise paradigms. Pointwise rerankers score query-passage pairs independently and therefore support parallel inference, but conventional pointwise training does not directly constrain within-query candidate ordering. Listwise rerankers expose candidates jointly and learn such global ranking preferences, but their candidate windows and sequential ranking generation incur substantially higher latency. Does learning global ranking preferences necessarily require costly listwise inference? We answer this question with GloP, which decouples comparison-aware training from listwise deployment. During training, GloP groups candidates by query, derives all strict ranking preferences implied by each observed candidate ordering, and applies RankNet to token-derived scores alongside token cross-entropy. At inference, query grouping and the ranking loss are removed, and the model scores candidates independently as in pointwise reranking. Across three backbones on BEIR, BRIGHT, and TREC-DL, GloP consistently outperforms its pointwise and listwise counterparts while maintaining pointwise-level inference efficiency. Against strong baselines, it achieves the highest average NDCG@10 on each benchmark, outperforming representative pointwise and listwise rerankers as well as rerankers enhanced with chain-of-thought reasoning. Applied as a plug-in objective, GloP also improves 11 of 12 aggregate results for existing fine-tuned rerankers. These findings show that global ranking preferences can strengthen ranking effectiveness without importing listwise computation into deployment.",
+    "authors": [
+      "Lei Huang",
+      "Jingrong Xie",
+      "Peiying Wang",
+      "Jiawei Li",
+      "Xianglong Zhai"
+    ],
+    "published": "2026-12-01T15:36:56Z",
+    "url": "https://arxiv.org/abs/2612.02056v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.02056v1",
+    "explanation": {
+      "problem": "想让重排模型学会同一查询下候选之间的相对顺序，又不想在线上付出列表式推理的高延迟。",
+      "method": "训练时把同一查询的候选分成一组，模型仍逐对打分，用相关性词元的对数几率差作为分数；除常规逐点交叉熵外，对组内所有真实顺序构成的候选对加一个成对排序损失，迫使高分候选得分更高；推理时去掉分组和排序损失，逐点打分后排序。",
+      "application": "推测可把该损失加到电商精排的逐点打分模型上，用曝光或点击构造的组内顺序作监督，线上仍保持并行打分。",
+      "caveat": "仅在公开检索基准离线评测，无线上A/B，训练标签由GPT-5.4重新标注。"
+    },
+    "title_zh": "超越逐点：学习全局排序偏好以实现高效LLM重排",
+    "summary": "提出GloP：训练时按查询分组候选、用RankNet对全部严格排序偏好加约束，并与逐点交叉熵联合优化；推理时去掉分组和排序损失，仍逐点独立打分。在BEIR、BRIGHT、TREC-DL三个基准、三个骨干上NDCG@10均优于对应的逐点和列表式版本，且延迟与逐点持平。",
+    "reason": "把列表式排序信号以损失项注入逐点重排，几乎零推理成本，可直接迁移到电商精排；但仅在公开检索基准验证，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 4,
+      "finding": "表1显示在三个骨干和三个基准上GloP的NDCG@10均高于对应逐点与列表式版本，且TREC-DL延迟与逐点相同（Qwen3-4B为0.68秒对列表式7.45秒），属离线受控对比。"
+    },
+    "tags": [
+      "LLM重排",
+      "逐点重排",
+      "排序损失",
+      "推理效率",
+      "学习排序"
+    ],
+    "institutions": [
+      "Meituan"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 9
   }
 }
