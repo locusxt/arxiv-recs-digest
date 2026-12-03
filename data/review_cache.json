@@ -2520,5 +2520,58 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 14
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.03251v1": {
+    "id": "2612.03251",
+    "title": "Hierarchical Conditional Transition Memory for Generative Recommendation",
+    "abstract": "Generative recommendation (GR) with Semantic-ID (SID) represents each item as a short sequence of semantic tokens. These tokens introduce dual-role dependencies: fine-grained token transitions capture reusable structures shared across instances, whereas next-item selection demands dynamic contextual inference over user history. Standard dense Transformers entangle both roles within uniform computations, lacking an explicit retrieval pathway for recurrent structural patterns. Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity. To address this, we propose Hierarchical Conditional Transition Memory (HCTM), which decouples generation into retrieval-augmented transition lookup and context-dependent preference inference. HCTM integrates an encoder-side Item-Internal Token Memory with a decoder-side Prefix-Conditioned Transition Memory, fusing retrieved memories into hidden states via context-conditioned residual gating. Extensive experiments across three benchmark datasets demonstrate that HCTM consistently outperforms competitive baselines. In-depth analyses further confirm that the performance gains stem directly from selective transition retrieval, while the memory substantially accelerates training convergence.",
+    "authors": [
+      "Mingjia Yin",
+      "Hao Wang",
+      "Xinrui Miao",
+      "Luankang Zhang",
+      "Yawen Li",
+      "Feijiang Li",
+      "Peiwen Li",
+      "Xin Li",
+      "Enhong Chen"
+    ],
+    "published": "2026-12-02T06:27:58Z",
+    "url": "https://arxiv.org/abs/2612.03251v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.03251v1",
+    "explanation": {
+      "problem": "生成式推荐把物品拆成语义token后，模型每次都要从头重新学反复出现的token组合和物品间跳转规律，浪费容量。",
+      "method": "先统计训练集中反复出现的物品内部token对和物品间前缀转移，分别建成两张可查表；编码时按相邻token对查表取出结构表示，解码时用上一个物品的前两位前缀查出若干候选后继前缀并加权融合；两路信号都经当前隐状态算出的门控缩放后，以残差加到Transformer首尾层，最终仍由骨干完成上下文消歧。",
+      "application": "推测可把该记忆模块接到现有SID生成式召回/重排骨干上，用训练集转移统计做前缀候选先验，并以门控残差注入；需先验证自身数据转移集中度与线上延迟预算。",
+      "caveat": "仅三个Amazon数据集离线指标，无线上A/B，增益主要来自前缀转移记忆且未单独验证物品内部记忆的独立贡献。"
+    },
+    "title_zh": "面向生成式推荐的分层条件转移记忆",
+    "summary": "提出分层条件转移记忆HCTM，在编码器侧用物品内部token记忆、解码器侧用前缀条件转移记忆，通过上下文门控残差注入TIGER骨干。在三个Amazon数据集上NDCG@10等指标优于TIGER等基线，且增益随转移频次单调增大、训练收敛约加速2.1倍。",
+    "reason": "为SID生成式推荐提供可插拔的显式转移检索思路，但仅在三个Amazon小规模数据集离线验证，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 7,
+      "finding": "表1显示HCTM在Beauty/Sports/Toys的NDCG@10分别为0.0406/0.0220/0.0404，均高于TIGER的0.0355/0.0197/0.0327，属离线测试集对比，非线上A/B。"
+    },
+    "tags": [
+      "生成式推荐",
+      "语义ID",
+      "条件记忆",
+      "转移检索",
+      "门控残差"
+    ],
+    "institutions": [
+      "University of Science and Technology of China",
+      "Beijing University of Posts and Telecommunications",
+      "Shanxi University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 22
   }
 }
