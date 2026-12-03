@@ -2351,5 +2351,70 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 9
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.03359v1": {
+    "id": "2612.03359",
+    "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
+    "abstract": "Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively.",
+    "authors": [
+      "Ziwei Guan",
+      "Shivani Modi",
+      "Buyun Zhang",
+      "Liang Luo",
+      "Zhengyu Zhang",
+      "Jingjing Zhang",
+      "Tongyi Tang",
+      "Maksym Omelchenko",
+      "Abhinandan Kelgere Ramesh",
+      "Hongnan Wang",
+      "Wenqian Ye",
+      "Junlan Lu",
+      "Yang Cao",
+      "Pan Chen",
+      "Xinyue Zhu",
+      "Xiao Liu",
+      "Li Li",
+      "Liquan Huang",
+      "Aidong Zhang",
+      "Wenlin Chen",
+      "Qin Huang",
+      "Ellie Dingqiao Wen"
+    ],
+    "published": "2026-12-02T08:05:31Z",
+    "url": "https://arxiv.org/abs/2612.03359v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.03359v1",
+    "explanation": {
+      "problem": "LLM生成的商品/应用描述只按语言质量训练，不管它能否把真正相关的候选检索出来。",
+      "method": "先把用户后续的归因转化和合规互动聚合成每个种子应用的加权目标应用集合；生成器为种子应用写三条要点画像，冻结编码器把它映射进生产向量空间，在线上同一候选索引里排序；用目标排名越靠前得分越高的折扣累积增益作奖励，配合格式与长度惩罚，用分组相对策略优化只更新生成器。",
+      "application": "推测可把电商商品标题/卖点生成器接到冻结召回索引上，用点击加购等目标构造排序奖励做后训练；需先确认目标聚合粒度与线上读取一致。",
+      "caveat": "线上两阶段增益中第二阶段同时改了候选排序，无法单独归因于RLEF生成器。"
+    },
+    "title_zh": "RLEF：基于生态反馈的强化学习，用于LLM驱动的工业检索",
+    "summary": "用归因转化与合规站外互动构造加权目标集，在冻结的生产编码器和候选索引上以DR-DCG排序奖励对LLM语义画像生成器做GRPO后训练。五次离线运行recall@200相对提升10.6%，两阶段线上A/B分别提升App Ads顶线指标2.1%和再增2.79%。",
+    "reason": "展示了把冻结检索器当可验证RL环境、用排序型生态反馈替代LLM裁判奖励的完整工业闭环，但线上增益与候选排序更新捆绑，模块归因受限。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 9,
+      "finding": "离线主实验：同一SFT检查点五次独立运行，recall@200均值0.221±0.003，相对提升10.6%，且每个随机种子均提升。"
+    },
+    "tags": [
+      "强化学习后训练",
+      "语义画像生成",
+      "检索排序奖励",
+      "工业广告检索",
+      "线上A/B"
+    ],
+    "institutions": [
+      "Meta Platforms, Inc.",
+      "University of Virginia"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 30
   }
 }
