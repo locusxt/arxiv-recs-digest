@@ -2573,5 +2573,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 22
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.04106v1": {
+    "id": "2612.04106",
+    "title": "Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning",
+    "abstract": "Job-person matching is a core component of recruitment platforms. Large language models (LLMs) judge semantics better, yet deploying them here is difficult: online pipelines bound latency and concurrency, API and self-hosted inference costs scale with volume, and long chain-of-thought (CoT) tightens both. We study two scenarios and a low-cost path: resume screening must return a verdict in one minute, replacing a per-call external API with a self-hosted model; ad-invitation ranking must consume all JD-resume pairs in about ten minutes, so any slowdown misses the window. They leave one feasible region: a single small model with no-CoT inference. We build on Qwen3-4B and organize JD dimension extraction, dimension-level matching, and overall matching into a capability ladder, with independent samples and one distillation pipeline for two-stage training: an SFT cold start followed by GSPO-based reinforcement learning (RL). On stratified evaluation sets (4,388/3,587/4,093), SFT (E9) raises the exact-match rate of both structured tasks from 23.0/14.2 to 72.4/59.8, and RL4 further to 88.4/64.1; overall matching stays near 0.64. Dimension extraction exceeds Qwen3.7-Max and DeepSeek-V4-Pro, dimension-level matching trails them by 3.6-7.8 pp yet beats Qwen3.7-Plus and DeepSeek-V4-Flash, and overall matching trades wins and losses with all four. RL gains shrink with reward verifiability: largest on extraction; on noisy semantic judgment, SFT must come first, with RL as conditional refinement. Online experiments yield two re-ranking rules: the LLM re-ranking increment concentrates in a pCVR band, where in-band weighting helps, with limited cross-band gain; after rollout by job family, HR positive feedback rises in soft-semantic families and falls in hard-skill families, canceling out globally. LLM intervention in re-ranking should thus be opened by band and job family, not at full volume.",
+    "authors": [
+      "Fuyuan Zhang",
+      "Xiaodong Zhong",
+      "Huabi Liang",
+      "Ping Lu",
+      "Guirong Xu",
+      "Hengyuan Cao",
+      "Hui Zhang",
+      "Haidong Wang",
+      "Xiaohua Luo"
+    ],
+    "published": "2026-12-02T16:24:56Z",
+    "url": "https://arxiv.org/abs/2612.04106v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.04106v1",
+    "explanation": {
+      "problem": "在严格延迟和算力预算下，能否用一个小模型替代外部大模型API，完成招聘场景的简历筛选和广告邀约重排。",
+      "method": "先用多个大模型对同一批JD和简历做带推理链的标注，投票融合并人工复核，得到三个任务的训练数据；再用一个4B基座加LoRA做冷启动微调，比较有无推理链数据和标签类别数；最后用序列级策略优化做强化学习，比较四种课程采样策略，推理时一律关闭推理链。",
+      "application": "推测可借鉴其按任务分配推理模式、用可逐项核验的奖励做RL、以及线上按分数带和品类分层评估LLM重排增量的做法；但需注意其线上结论来自事后子集分析。",
+      "caveat": "线上A/B全局效应为零，正负职位族结论为事后子集分析且无多重比较校正，数据与职位族明细未公开。"
+    },
+    "title_zh": "面向工业职位-人才匹配的小语言模型多任务后训练：从SFT冷启动到强化学习",
+    "summary": "用Qwen3-4B单模型加一个LoRA适配器，把JD维度抽取、维度级匹配、整体匹配组织成能力阶梯，经多教师蒸馏SFT冷启动后再做GSPO强化学习，全程无CoT推理。离线显示SFT贡献主要增益、RL只在奖励可逐项验证的抽取任务上再涨16.06pp，线上A/B全局效应为零，增量只集中在特定pCVR带和软语义职位族。",
+    "reason": "对做LLM4Rec精排与生成式重排的工程师有直接参考价值：给出小模型后训练配方、奖励可验证性与RL增益的关系，以及线上按分数带和职位族分层投放的诊断方法；但线上结论为事后子集分析、无多重比较校正，且数据不可复现。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 21,
+      "finding": "两个月线上A/B的全局HR正向处理率差异不显著（8月+0.19pp，p=0.28；9月-0.23pp，p=0.39），作者归因于软语义职位族增益与硬技能职位族损失相互抵消，且该职位族结论为事后子集分析。"
+    },
+    "tags": [
+      "小模型后训练",
+      "强化学习",
+      "多任务学习",
+      "重排分层投放",
+      "职位匹配"
+    ],
+    "institutions": [
+      "51job, Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 37
   }
 }
