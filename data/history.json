@@ -3027,6 +3027,219 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-05",
+      "candidates": 301,
+      "papers": [
+        {
+          "id": "2611.41307",
+          "title": "Trust Matters: Unbiased Interleaving for Ranker Selection Under User Trust Bias",
+          "abstract": "Interleaving experiments are widely used in place of A/B tests to accelerate comparisons between ranking systems. Yet, despite their theoretical guarantees, existing \"unbiased\" interleaving methods can produce misleading conclusions because their analyses rely on simplified user behavior assumptions that do not hold in real-world settings. As a result, an important limitation of existing methods has remained largely unrecognized: their guarantees can fail under realistic forms of user behavior such as trust bias, where users develop trust in ranking systems and preferentially engage with higher-ranked results. To resolve this fundamental limitation, we introduce Trust-Aware Balanced Interleaving, the first interleaving framework that provides provably unbiased ranker comparisons and fidelity under arbitrary levels of trust bias through a novel credit-attribution mechanism. We then show that existing propensity-scored interleaving methods implicitly rely on positivity assumptions that, if violated under trust bias, lead to unrecognized and uncontrolled false positives. We further show that standard propensity-scored interleaving emerges as a special case of our framework under the restrictive assumption of no trust bias, connecting prior work to a more general theoretical formulation. We then study whether our unbiased interleaving can be extended to multileaving settings and show that naive generalizations fail to preserve fidelity. This lead us to develop an efficient pairwise comparisons framework that enables unbiased candidate selection without requiring quadratic comparisons, enabling the identification of the set of top-k rankers for subsequent A/B/n testing. Experimental evaluations demonstrate that our approaches provide unbiased ranker comparisons under trust bias and enable reliable ranker selection while retaining the sample efficiency of interleaving.",
+          "authors": [
+            "Dario Simionato",
+            "Andrea Tonon",
+            "Mingxue Wang",
+            "Xiaoyue Li",
+            "Tong Gui",
+            "Xijian Ju"
+          ],
+          "published": "2026-11-30T14:43:48Z",
+          "url": "https://arxiv.org/abs/2611.41307v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.41307v1",
+          "explanation": {
+            "problem": "用交错实验快速比较两个排序系统时，用户偏爱靠前结果会让结论偏向某一方，需要一种在真实点击习惯下仍不误判的评估方法。",
+            "method": "先按平衡交错把两个排序列表合并成一份展示列表，只把用户点击记给唯一推荐该条目的排序器；再按每个位置的信任偏差给曝光机会加权，抵消靠前位置更容易被点击的影响；信任偏差从实验日志中结合预估相关性离线估计；多个候选排序器则用多轮两两对比、逐轮淘汰的方式选出前若干名。",
+            "application": "推测可迁移到电商搜索/推荐的排序模型快速筛选：先用日志估计位置信任曲线，再对候选模型做加权交错对比，把胜出者送入正式A/B。",
+            "caveat": "全部结论来自半合成仿真，无真实线上交错或A/B对照验证。"
+          },
+          "title_zh": "信任很重要：用户信任偏差下用于排序器选择的无偏交错实验",
+          "summary": "提出信任感知平衡交错，用按位置信任偏差加权的信用归因，在任意信任偏差下实现可证明无偏的排序器比较，并给出亚二次复杂度的迭代候选选择。半合成仿真显示现有Amazon式交错在信任偏差下假阳性随样本增长，而本方法将一类错误控制在5%附近并保持较高功效。",
+          "reason": "对做线上排序器快速对比的推荐工程师有直接价值：交错实验在真实信任偏差下会误判，本文给出可缓存的修正方案；但证据全部来自MSLR等半合成仿真，无真实线上A/B验证。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 7,
+            "finding": "仿真中Bi et al.方法在存在信任偏差时假阳性率随样本量上升，而本方法将一类错误控制在名义5%附近并保持较高统计功效。"
+          },
+          "tags": [
+            "交错实验",
+            "信任偏差",
+            "排序器选择",
+            "无偏评估",
+            "线上实验"
+          ],
+          "institutions": [
+            "Huawei Ireland Research Centre",
+            "Huawei Nanjing R&D Center"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 13
+        },
+        {
+          "id": "2612.03251",
+          "title": "Hierarchical Conditional Transition Memory for Generative Recommendation",
+          "abstract": "Generative recommendation (GR) with Semantic-ID (SID) represents each item as a short sequence of semantic tokens. These tokens introduce dual-role dependencies: fine-grained token transitions capture reusable structures shared across instances, whereas next-item selection demands dynamic contextual inference over user history. Standard dense Transformers entangle both roles within uniform computations, lacking an explicit retrieval pathway for recurrent structural patterns. Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity. To address this, we propose Hierarchical Conditional Transition Memory (HCTM), which decouples generation into retrieval-augmented transition lookup and context-dependent preference inference. HCTM integrates an encoder-side Item-Internal Token Memory with a decoder-side Prefix-Conditioned Transition Memory, fusing retrieved memories into hidden states via context-conditioned residual gating. Extensive experiments across three benchmark datasets demonstrate that HCTM consistently outperforms competitive baselines. In-depth analyses further confirm that the performance gains stem directly from selective transition retrieval, while the memory substantially accelerates training convergence.",
+          "authors": [
+            "Mingjia Yin",
+            "Hao Wang",
+            "Xinrui Miao",
+            "Luankang Zhang",
+            "Yawen Li",
+            "Feijiang Li",
+            "Peiwen Li",
+            "Xin Li",
+            "Enhong Chen"
+          ],
+          "published": "2026-12-02T06:27:58Z",
+          "url": "https://arxiv.org/abs/2612.03251v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.03251v1",
+          "explanation": {
+            "problem": "生成式推荐把物品拆成语义token后，模型每次都要从头重新学反复出现的token组合和物品间跳转规律，浪费容量。",
+            "method": "先统计训练集中反复出现的物品内部token对和物品间前缀转移，分别建成两张可查表；编码时按相邻token对查表取出结构表示，解码时用上一个物品的前两位前缀查出若干候选后继前缀并加权融合；两路信号都经当前隐状态算出的门控缩放后，以残差加到Transformer首尾层，最终仍由骨干完成上下文消歧。",
+            "application": "推测可把该记忆模块接到现有SID生成式召回/重排骨干上，用训练集转移统计做前缀候选先验，并以门控残差注入；需先验证自身数据转移集中度与线上延迟预算。",
+            "caveat": "仅三个Amazon数据集离线指标，无线上A/B，增益主要来自前缀转移记忆且未单独验证物品内部记忆的独立贡献。"
+          },
+          "title_zh": "面向生成式推荐的分层条件转移记忆",
+          "summary": "提出分层条件转移记忆HCTM，在编码器侧用物品内部token记忆、解码器侧用前缀条件转移记忆，通过上下文门控残差注入TIGER骨干。在三个Amazon数据集上NDCG@10等指标优于TIGER等基线，且增益随转移频次单调增大、训练收敛约加速2.1倍。",
+          "reason": "为SID生成式推荐提供可插拔的显式转移检索思路，但仅在三个Amazon小规模数据集离线验证，无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 7,
+            "finding": "表1显示HCTM在Beauty/Sports/Toys的NDCG@10分别为0.0406/0.0220/0.0404，均高于TIGER的0.0355/0.0197/0.0327，属离线测试集对比，非线上A/B。"
+          },
+          "tags": [
+            "生成式推荐",
+            "语义ID",
+            "条件记忆",
+            "转移检索",
+            "门控残差"
+          ],
+          "institutions": [
+            "University of Science and Technology of China",
+            "Beijing University of Posts and Telecommunications",
+            "Shanxi University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 22
+        },
+        {
+          "id": "2612.01219",
+          "title": "Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation",
+          "abstract": "Residual Quantization (RQ) has been widely adopted for constructing item semantic IDs in generative recommendation. While previous efforts have focused on incorporating collaborative information through elaborate training objectives, the residual quantization strategy itself has rarely been examined. In particular, RQ still suffers from two fundamental limitations. (I) Hierarchy: residual quantization greedily encodes as much information as possible at each stage, yet provides no principled guarantee of the desired coarse-to-fine hierarchy. (II) Stability: RQ-based quantizers are known to be sensitive to codebook initialization and checkpoint cherry-picking, resulting in unstable performance and poor reproducibility. In this paper, we propose Structure Diffusion Quantization (SDQ), which interprets residual quantization stages as discretized graph diffusion at different time steps. SDQ offers three key advantages. First, based on Dirichlet energy, SDQ formally characterizes the common information encoded at each quantization stage, enabling an energy-guided hierarchical organization of semantic IDs. Second, it directly incorporates structural priors into quantization, facilitating collaborative information injection without elaborate loss designs. Third, it improves data utilization by providing broader supervision to code vectors on average, leading to more stable optimization and faster convergence. By enforcing forward--backward consistency in graph diffusion, SDQ-KMeans and SDQ-VAE substantially outperform their RQ-based counterparts in hierarchical structure, training stability, and downstream recommendation performance.",
+          "authors": [
+            "Cong Xu",
+            "Zihan Liao",
+            "Lingxiao Wei",
+            "Jun Wang",
+            "Wei Zhang"
+          ],
+          "published": "2026-12-01T07:58:12Z",
+          "url": "https://arxiv.org/abs/2612.01219v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.01219v1",
+          "explanation": {
+            "problem": "生成式推荐把物品压成离散语义ID时，残差量化既不能保证先粗后细的层级，又对码本初始化和训练随机性很敏感。",
+            "method": "先用用户序列构造物品共现图，把每个量化阶段看成在该图上做不同时长的前向扩散，使早期阶段编码更平滑的共性信息；在扩散后的空间里找最近码字，再用反向扩散把码字映射回原空间并从残差中减去；据此实现无需训练的KMeans版和可端到端训练的VAE版，输出由粗到细的语义ID序列。",
+            "application": "推测：电商生成式召回可把物品共现图接入现有RQ分词器，用能量层级控制前缀码的粗细，并以多随机种子方差作为上线前稳定性指标。",
+            "caveat": "证据仅来自三个Amazon公开数据集的离线实验，无线上A/B，也未验证工业级物品规模下的图扩散开销。"
+          },
+          "title_zh": "结构扩散量化：为生成式推荐学习稳定的由粗到细语义ID",
+          "summary": "将残差量化各阶段解释为物品共现图上的前向扩散与反向恢复，用Dirichlet能量约束由粗到细的语义ID层级，并提出SDQ-KMeans与SDQ-VAE。在Amazon Beauty/Toys/Sports三个公开数据集上，五次随机种子平均的HR/NDCG优于RQ类基线且方差更小，但未做线上A/B。",
+          "reason": "为生成式推荐的物品分词提供可插拔的图结构注入与稳定性改进，离线指标提升明确；但仅限公开数据集离线评测，扩散时间表为人工设定。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 6,
+            "finding": "表1显示SDQ-KMeans与SDQ-VAE在三个数据集全部12个指标上超过最强RQ/PQ对应基线，且SDQ-VAE五次运行无超过相对标准差阈值的波动，属离线多seed对比而非线上实验。"
+          },
+          "tags": [
+            "语义ID",
+            "残差量化",
+            "图扩散",
+            "生成式推荐",
+            "码本稳定性"
+          ],
+          "institutions": [
+            "East China Normal University",
+            "Ant Group"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 13,
+          "prompt_tokens": 234591,
+          "completion_tokens": 7480,
+          "total_tokens": 242071,
+          "prompt_cache_hit_tokens": 156158,
+          "prompt_cache_miss_tokens": 78433,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "354.86"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "354.86"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 13,
+        "prompt_tokens": 234591,
+        "completion_tokens": 7480,
+        "total_tokens": 242071,
+        "prompt_cache_hit_tokens": 156158,
+        "prompt_cache_miss_tokens": 78433,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "354.86"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "354.86"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -3069,11 +3282,14 @@
     "2611.39930",
     "2611.40289",
     "2611.40710",
+    "2611.41307",
     "2611.41409",
     "2612.00834",
+    "2612.01219",
     "2612.01571",
     "2612.01572",
     "2612.02056",
+    "2612.03251",
     "2612.03359"
   ],
   "recommended_titles": [
@@ -3091,6 +3307,7 @@
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
+    "hierarchicalconditionaltransitionmemoryforgenerativerecommendation",
     "intelligentembeddingpruningforlargescalerecommendationmodels",
     "intentgrenhancingintentforendtoendpersonalizedgenerativeretrievalinsearch",
     "lamplanguagealignedmultiintentparalleldecodingofsemanticidsforgenerativerecommendation",
@@ -3117,6 +3334,8 @@
     "scenarioandvalueawaremodelscalingforadrankingonheterogeneoustraffic",
     "semanticidsareinterfacesstabilityconstrainedevolutionforcontinualgenerativerecommendation",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
+    "structurediffusionquantizationlearningstablecoarsetofinesemanticidsforgenerativerecommendation",
+    "trustmattersunbiasedinterleavingforrankerselectionunderusertrustbias",
     "unifiedslateandtopkusermodelingunderthemixedmultinomiallogitmodel",
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
     "weightcodingevolvingwebscalerecommendersthroughdirectweighteditswithllmagents",
