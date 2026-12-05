@@ -2721,5 +2721,58 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 13
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.04785v1": {
+    "id": "2612.04785",
+    "title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+    "abstract": "Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and strict cross-service data-sharing constraints often result in little to no ground-truth supervision for cross-domain learning. To bridge this gap, we propose an LLM-based framework for cross-domain recommendation in the non-overlapping user scenario. First, we propose an agentic pipeline that constructs cross-domain pseudo supervision, which is unavailable in the non-overlapping user scenario, by leveraging a user's source-domain history to generate a target-domain item recommendation. Using this dataset, we further propose Coupled User-GRouped REinforcement Learning (CURE), which induces coupling between in- and cross-domain gradient updates via user-level joint normalization, thereby calibrating synthetic cross-domain updates against reliable in-domain signals. We provide a theoretical analysis showing that user-level coupling stabilizes policy updates under imperfect pseudo supervision and improves cross-domain generalization. Experiments on Amazon Reviews and MovieLens show consistent gains over baselines in cross-domain recommendation, while also improving in-domain performance. An online A/B test demonstrates a statistically significant 56% lift in click-through rate over existing ML methods. We released our data and code to support reproducibility: https://github.com/cpark88/CURE.",
+    "authors": [
+      "Hyeongjun Yun",
+      "Taesan Kim",
+      "Dongjoon Hong",
+      "Junui Hong",
+      "Jihoon Oh",
+      "Kijung Park",
+      "MinCheol Cho",
+      "Kihyuk Song",
+      "Jaegul Choo",
+      "Chung Park"
+    ],
+    "published": "2026-12-03T01:08:22Z",
+    "url": "https://arxiv.org/abs/2612.04785v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.04785v1",
+    "explanation": {
+      "problem": "当用户在目标域几乎没有行为记录时，如何仅凭其在另一业务域的历史为其推荐目标域商品。",
+      "method": "先用多个大模型组成离线流水线：生成模型基于源域历史检索目标域候选并给出推荐项与理由，评分模型和裁判模型过滤低质样本，得到跨域伪标签。训练时把同一用户的域内真实样本与跨域伪样本放进同一组，先对齐两类奖励的均值方差，再组内归一化算优势，用GRPO更新较小的推荐模型。",
+      "application": "推测可借鉴其用户级分组归一化，把跨域伪标签当作弱监督锚定到域内真实信号，用于新品类冷启动精排；但需自建伪标签质量校验与线上分桶实验。",
+      "caveat": "线上A/B仅与整体基线比较，未单独验证ASP与耦合机制各自贡献，且离线跨域评测依赖稀疏的真实跨域标签。"
+    },
+    "title_zh": "CURE：面向非重叠用户跨域推荐的耦合用户分组强化学习",
+    "summary": "用多智能体LLM流水线为无重叠用户构造跨域伪监督，再以用户级分组归一化耦合域内与跨域奖励做GRPO训练。离线在Amazon与MovieLens上多数设置优于基线，线上A/B相对生产ML基线CTR提升55.7%，但该对比未单独隔离各模块贡献。",
+    "reason": "用户级奖励耦合与伪标签构造思路可迁移到跨域冷启动精排，但线上增益未做模块级归因，且依赖昂贵离线LLM造数。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "recommendation",
+    "evidence": {
+      "page": 9,
+      "finding": "线上A/B按用户哈希分桶，CURE相对GRPO基线CTR为14.07%对12.88%，单侧检验Z=3.20、p<0.001，但未拆分ASP与耦合模块的独立贡献。"
+    },
+    "tags": [
+      "跨域推荐",
+      "强化学习",
+      "伪标签",
+      "用户分组归一化",
+      "LLM推荐"
+    ],
+    "institutions": [
+      "SK Telecom",
+      "KAIST"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 27
   }
 }
