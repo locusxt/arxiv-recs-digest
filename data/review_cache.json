@@ -2823,5 +2823,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 14
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.04884v1": {
+    "id": "2612.04884",
+    "title": "Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation",
+    "abstract": "Several multimodal generative recommenders are trained with cross-conditioned objectives for textual and visual semantic identifier (SID) prediction, yet standard inference generates modality-specific candidates and fuses completed lists without critiquing individual decisions. On SynGR, nearly half of native Top-10 misses lie outside the union of four width-20 direct and reciprocal beams, beyond fixed-set reranking. We introduce RECAP (Reciprocal Evidence Critique with Actionable Prefix Repair), a 6.1M-parameter supervised correction plug-in for frozen backbones with compatible reciprocal interfaces. It localizes the first likely divergence, abstains without a credible legal alternative, and otherwise revokes and repairs the dependent suffix under refreshed evidence. Repaired proposals are rescored by the native model and compete for inclusion in the original fixed-width beam before unchanged fusion. Across MQL4GRec, MACRec, and SynGR on three Amazon categories, reciprocal critique improves localization over self critique in all nine settings. RECAP yields 4.4%-5.7% relative NDCG@10 gains while retaining over 98.9% of native Top-10 hits. On SynGR, measured-cost comparisons favor it over wider native search within its latency budget, process-guided search, and a more expensive train-matched reranker.",
+    "authors": [
+      "Ji Dai",
+      "Zhuang Zhuang",
+      "Rongfeng Guo",
+      "Jie Chen",
+      "Quan Fang",
+      "Fei Pan"
+    ],
+    "published": "2026-12-03T03:06:18Z",
+    "url": "https://arxiv.org/abs/2612.04884v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.04884v1",
+    "explanation": {
+      "problem": "多模态生成式推荐在推理时只做晚期融合，早期SID分支一旦选错，后续解码全在错误子树里，固定候选集重排无法救回。",
+      "method": "先用冻结骨干分别按文本、视觉历史生成直接与互评两条SID轨迹；在合法子集上归一化两路概率，用轻量定位器判断首个可能偏离目标的层级，再由门控检查是否存在可信合法替代，不满足就放弃干预；满足则保留前缀、撤销其后缀，用小型修复器在合法子树内重生成，交回原生打分并入原束，融合规则不变。",
+      "application": "推测可迁移到电商生成式召回的SID解码：用跨模态或跨视图互评做候选集修订，并以触发率、救回率、伤害率与延迟预算做灰度评估。",
+      "caveat": "证据仅来自离线Amazon全目录评测与单卡延迟测量，无线上A/B，额外修复轮次收益统计上不显著。"
+    },
+    "title_zh": "超越晚期融合：面向多模态生成式推荐的互评与可撤销解码",
+    "summary": "提出Recap：在冻结的多模态生成式推荐骨干上，用另一模态的互评证据定位首个可能出错的SID层级，仅在存在可信合法替代时撤销并重生成后缀，再经原生打分与融合入束。在三个Amazon类目、三个骨干上相对NDCG@10提升4.4%–5.7%，保留98.9%以上原生Top-10命中，但仅为离线全目录评测。",
+    "reason": "对做生成式召回/重排的工程师有直接借鉴：把互评信号用于候选集修订而非仅重排，并给出选择性干预的触发/保留/伤害核算；限制是仅离线Amazon数据、无线上A/B，且额外轮次收益不显著。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 6,
+      "finding": "该页表2给出九个骨干-数据集配对的Native与+Recap对比，NDCG@10相对提升4.4%–5.7%，属离线全目录评测而非线上A/B。"
+    },
+    "tags": [
+      "生成式推荐",
+      "多模态SID",
+      "选择性纠错解码",
+      "互评证据",
+      "候选集修订"
+    ],
+    "institutions": [
+      "Beijing University of Posts and Telecommunications",
+      "Kuaishou Technology"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
