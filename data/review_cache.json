@@ -2774,5 +2774,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 27
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.04447v1": {
+    "id": "2612.04447",
+    "title": "Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation",
+    "abstract": "Generative re-ranking conditions each decision on previously selected items, enabling context-aware list modeling. Industrial deployment faces two barriers: business controls require explicit candidate-level scores, and scoring hundreds of candidates at every round makes projection and attention a latency bottleneck. We propose a business-controllable, mask-driven discriminative auto-regressive (AR) re-ranking framework. It preserves explicit scores and represents business coefficients and online controls as model inputs. Dynamic attention and feasibility masks encode AR dependencies and business-compatible candidate selection. Multi-round prediction, rule execution, and selection run in a unified static serving graph, enabling graph-level optimization. Cross-round caching reuses round-invariant projections. For deeper layers, the Off-Diagonal Transformer (ODT) mitigates Self-Loop Dominance by removing candidate-side key-value projections and attention self-loops. It focuses attention on candidate-context interactions while preserving point-wise information through residual pathways, reducing per-round KV-projection and attention complexities from $O(ND^2)$ and $O(N(N+L)D)$ to $O(D^2)$ and $O(NLD)$, where $N$, $L$, and $D$ are candidate count, list length, and hidden size. On Shopee's Product Detail Page, the framework improves CTR/CVR GAUC by 0.53/0.79 percentage points, with TensorFlow graph execution latency below 7.5 ms on an NVIDIA L40S GPU. Online A/B tests across six regions show Order gains of 2.58%-4.66% and GMV gains of 2.38%-5.80%. It is fully deployed across all PDP regions and in Daily Discover in Indonesia, Shopee's largest market, with rollout to other regions planned.",
+    "authors": [
+      "Lele Chang",
+      "Chongwu Ruan",
+      "Kailun Zheng",
+      "Weiwei Zhang",
+      "Mingchen Cai",
+      "Jian Dong",
+      "Guanxing Zhang"
+    ],
+    "published": "2026-12-02T13:11:32Z",
+    "url": "https://arxiv.org/abs/2612.04447v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.04447v1",
+    "explanation": {
+      "problem": "生成式重排直接输出排序列表、缺少可调分数，且每轮要给几百个候选打分，导致业务难实时调控、线上延迟高。",
+      "method": "把重排写成逐轮打分选品的过程：每轮对所有剩余候选输出神经分与业务分，业务系数和在线控制信号作为稠密特征输入，用注意力掩码表达已选上下文、用可行性掩码表达业务约束，选品、融合与规则都在一张静态图内完成。首层候选投影跨轮缓存复用，深层用去掉候选自环与候选侧键值投影的注意力，只让候选关注已选上下文，逐点信息经残差与前馈保留。",
+      "application": "推测可借鉴其显式分数加掩码约束的方式接入现有重排公式与规则，并用去掉候选自环的注意力降低候选并行打分成本；需先在自己的候选规模与延迟预算下复现离线与在线对照。",
+      "caveat": "在线A/B验证的是整体框架，ODT单独在线证据仅PH一个地区一周3%流量。"
+    },
+    "title_zh": "面向工业推荐的高效业务可控自回归重排",
+    "summary": "提出业务可控的掩码驱动判别式自回归重排框架，保留候选级显式打分并把业务系数与在线控制信号作为模型输入，配合首层跨轮缓存与去除候选自环的Off-Diagonal Transformer降低候选侧计算。Shopee PDP离线CTR/CVR GAUC分别提升0.53pp和0.79pp，六个地区在线A/B订单提升2.58%–4.66%、GMV提升2.38%–5.80%，图执行延迟低于7.5ms。",
+    "reason": "对做生成式重排与精排落地的工程师有直接参考价值：显式分数接口加掩码约束业务规则、ODT削减候选侧KV与注意力开销；但收益主要来自整体框架，ODT单独在线验证仅在一个地区。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 10,
+      "finding": "在线A/B为多地区各一周、实验组3%流量的对照实验，订单与GMV提升显著；ODT单独切换实验仅PH一个地区，离线CTR/CVR GAUC提升0.0004/0.0030，在线订单、GMV、收入提升0.87%/2.98%/3.48%。"
+    },
+    "tags": [
+      "生成式重排",
+      "自回归推荐",
+      "业务可控",
+      "服务效率",
+      "注意力结构"
+    ],
+    "institutions": [
+      "Shopee Pte. Ltd."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 14
   }
 }
