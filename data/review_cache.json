@@ -2975,5 +2975,58 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 27
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.04678v1": {
+    "id": "2612.04678",
+    "title": "Directed Upstream Learning: Steering Auxiliary Models for Frozen Recommenders",
+    "abstract": "Mature recommendation systems rely on serving-critical rankers that are costly or risky to retrain. We study the reverse of the usual adaptation problem: the downstream ranker stays frozen, while an independently developed upstream is adapted to complement it through a lightweight additive interface. Fine-tuning the upstream on the recommendation objective is the natural solution, but we find that it over-specializes the upstream into a ranker-specific correction, erasing decodable semantics, distorting representation geometry, and yielding unstable gains. Directed Upstream Learning (DUL) instead uses recommendation supervision as the direction of adaptation, while a semantic anchor keeps the upstream's own task solvable and a geometric anchor limits drift from the pretrained geometry. Across four frozen downstream architectures and thirteen datasets spanning 2K to 2M users, DUL improves the downstream-only baseline in all 52 settings and outperforms direct fine-tuning in 45, while better preserving decodability and pretrained structure. It generalizes across image encoders and a behavior-graph upstream, and transfers to unseen content targets, other frozen downstreams, and additive composition.",
+    "authors": [
+      "Weiqing He",
+      "Yassine Abbahaddou",
+      "Siyuan Gao",
+      "Kun Han",
+      "Jiaxiang Li",
+      "Xiangjun Fan",
+      "Fuchun Peng",
+      "Bojian Hou",
+      "Yi Yang"
+    ],
+    "published": "2026-12-02T21:59:56Z",
+    "url": "https://arxiv.org/abs/2612.04678v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.04678v1",
+    "explanation": {
+      "problem": "已上线的排序模型不敢重训，如何让旁边独立训练好的辅助模型（如图像、行为图）的表征更能补它的短板。",
+      "method": "把辅助模型和冻结排序器的打分通过一个可学习的加法接口融合，用推荐损失只更新辅助模型和融合头；同时保留辅助模型原本的图文对齐任务作为语义锚，并惩罚新表征相对预训练表征的方向偏移作为几何锚；训练分三阶段：先预训练上游，再冻结上游只校准融合头，最后联合约束训练。",
+      "application": "推测可把电商现成的图像/文本/行为图上游按此方式定向适配到冻结精排，用语义与几何约束防止表征坍缩，并保留上游供其他场景复用。",
+      "caveat": "全部为离线全库排序实验，无线上A/B或仿真，且接口仅为简单余弦加法。"
+    },
+    "title_zh": "定向上游学习：为冻结推荐器引导辅助模型",
+    "summary": "提出定向上游学习（DUL）：下游排序器冻结，用推荐监督引导上游表征，同时用语义锚（保持上游自身任务可解）和几何锚（限制相对预训练表征的方向漂移）约束适配。在4种冻结下游架构、13个数据集共52个设置上均优于仅下游基线，45/52优于直接微调，并保持较高的标题可解码性。",
+    "reason": "为“冻结精排、只改上游辅助表征”提供可迁移的约束微调范式，但证据限于离线全库排序，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "表1显示在4种冻结下游、13个数据集共52个设置中DUL全部优于仅下游基线，45/52优于直接微调，且直接微调的可解码性探针常降至0.05以下而DUL保持0.57–1.00；但均为离线全库排序，无线上A/B。"
+    },
+    "tags": [
+      "冻结精排",
+      "上游表征适配",
+      "约束微调",
+      "表征漂移",
+      "辅助信号融合"
+    ],
+    "institutions": [
+      "University of Pennsylvania",
+      "Meta",
+      "Virginia Polytechnic Institute and State University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 21
   }
 }
