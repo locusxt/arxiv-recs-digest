@@ -2919,5 +2919,61 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 7
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.04890v1": {
+    "id": "2612.04890",
+    "title": "RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation",
+    "abstract": "Modern industrial recommender systems rely on scaling model capacity to improve performance, yet their effectiveness is fundamentally limited by embedding rank collapse, where embedding matrices lose representational capacity as models grow. Existing solutions focus mainly on width-wise scaling via multi-embedding, which parallelizes multiple embedding tables and has shown success in alleviating collapse. However, these methods configure only the initial embedding layer and fail to address depth-wise embedding collapse, which intensifies with increasing model depth and restricts benefits of deeper architectures. We propose RoBlock, a stackable building block that delivers dimensionally-robust embeddings by mitigating collapse across width and depth. RoBlock integrates three key components: (1) spectrum rebalancing through rank-1 update normalization to restore the spectrum distribution of embeddings, (2) an embedding decoupler guided by the Hilbert-Schmidt Independence Criterion (HSIC) to extract independent components while preserving spectrum robustness, and (3) embedding regeneration via a field-wise multi-head router to regenerate non-collapsed embedding sets, achieving benefits of multi-embedding within each block. Theoretical analysis establishes sufficient conditions under which RoBlock mitigates both width- and depth-wise collapse, and extensive experiments confirm that RoBlock consistently alleviates embedding collapse across layers and delivers significant gains with notable efficiency, and that the gains amplify as model width and depth scale.",
+    "authors": [
+      "Guoming Li",
+      "Jian Yang",
+      "Junwei Pan",
+      "Shangyu Zhang",
+      "Yi Yang",
+      "Chao Zhou",
+      "Shudong Huang",
+      "Haijie Gu",
+      "Yifei Zhang",
+      "Menglin Yang"
+    ],
+    "published": "2026-12-03T03:12:25Z",
+    "url": "https://arxiv.org/abs/2612.04890v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.04890v1",
+    "explanation": {
+      "problem": "推荐模型加深加宽后，嵌入矩阵会退化成低秩，导致增加容量换不来效果提升。",
+      "method": "输入多字段特征先经多张嵌入表拼成高维嵌入；每个模块先用秩一更新压低过大的奇异值、抬升过小的奇异值以平衡谱分布，再用多个并行小网络把嵌入拆成互相独立的成分并用独立性损失约束，最后按字段用路由网络把各成分加权重组，送入特征交互后残差接回下一层。",
+      "application": "推测可把该模块插入现有精排深度交互网络，替换或增强多嵌入层，并用信息丰度指标监控逐层坍缩。",
+      "caveat": "证据仅来自Criteo和Avazu离线AUC，无线上A/B、无真实业务指标，也未单独验证各模块对端到端收益的贡献。"
+    },
+    "title_zh": "RoBlock：通过缓解嵌入坍缩实现推荐系统的宽深扩展",
+    "summary": "提出可堆叠模块RoBlock，用秩一更新归一化、HSIC解耦和逐字段多头路由在宽度与深度上缓解嵌入坍缩。在Criteo/Avazu上AUC优于DHEN、Wukong、RankMixer等基线，且随宽度深度扩展增益增大，但仅为离线基准实验。",
+    "reason": "为精排嵌入层抗坍缩与宽深扩展提供可插拔模块和离线AUC证据，但缺少线上A/B与真实业务验证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "表2显示5层RoBlock在Criteo 10×嵌入下AUC为0.81480，高于DHEN 5层的0.81434、Wukong的0.81385和RankMixer的0.81436，属离线基准对比。"
+    },
+    "tags": [
+      "嵌入坍缩",
+      "宽深扩展",
+      "多嵌入",
+      "特征交互",
+      "精排"
+    ],
+    "institutions": [
+      "The Hong Kong University of Science and Technology (Guangzhou)",
+      "Tencent Inc.",
+      "Renmin University of China",
+      "Northwestern Polytechnical University",
+      "The Hong Kong Polytechnic University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 27
   }
 }
