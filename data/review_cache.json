@@ -3139,5 +3139,48 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.08491v1": {
+    "id": "2612.08491",
+    "title": "Breaking the Tie: Personalized Reranking for Relevance-Saturated Educational User-Generated Content Search",
+    "abstract": "In large-scale educational user-generated content search, strong semantic retrieval leaves a persistent gap: head queries yield relevance-saturated candidate pools where scores cluster tightly and ranking shifts from topical matching to fine-grained differentiation among near-tied candidates. We present a production case study from Quizlet, a leading educational technology platform, deploying a personalized LambdaMART reranker atop semantic retrieval. In a large-scale randomized online experiment (approximately 5.8 million sessions), retrieving and reranking a candidate pool twice the size of the displayed result set yields a statistically significant 2.70 percent lift in Search-to-Study, with the downstream engagement lift sustained across the seven-day measurement window (study time 0.91 percent, engaged learner rate 0.56 percent). An offline ablation shows that user features are load-bearing, while feature importance shows that user subject-affinity signals dominate and the semantic score ranks 32nd; together, these results indicate that the reranker learns complementary signal beyond what retrieval already captures.",
+    "authors": [
+      "Anbang Wu"
+    ],
+    "published": "2026-12-05T02:19:13Z",
+    "url": "https://arxiv.org/abs/2612.08491v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.08491v1",
+    "explanation": {
+      "problem": "头部查询下候选几乎都相关且分数挤在一起，检索分无法区分哪个结果最适合当前用户。",
+      "method": "先用语义检索召回约两倍展示量的候选，再从特征库为每个候选拼接检索分、查询、集合和用户行为特征，用梯度提升树排序模型按用户打分重排，最后只展示前6个；训练以用户实际学习行为（停留≥30秒）为正样本，按时间切分防泄漏。",
+      "application": "推测：电商搜索中同质商品（如同款不同商家）可用类似思路，把用户品类偏好等表格特征接入轻量重排器，并试验把重排深度从展示位扩到2倍。",
+      "caveat": "仅单平台、单模型、一次在线实验，未与其他架构对比，4倍成本为内部估算而非实测。"
+    },
+    "title_zh": "打破平局：面向相关性饱和的教育类用户生成内容搜索的个性化重排",
+    "summary": "在Quizlet语义检索之上部署个性化LambdaMART重排器，用约580万会话的随机在线实验验证：重排2K候选池使Search-to-Study提升2.70%，7天学习时长与活跃学习者率同步提升；离线消融显示用户特征是关键，语义分重要性仅排第32。",
+    "reason": "对精排价值建模有直接参考：饱和场景下用户行为特征与重排深度是主要增益来源，但仅单平台、单一模型验证。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 3,
+      "finding": "在线随机实验（约580万会话，访客级随机）显示Rerank@2K使Search-to-Study相对提升2.70%（p<0.001），而Rerank@K不显著；7天学习时长+0.91%、活跃学习者率+0.56%。"
+    },
+    "tags": [
+      "个性化重排",
+      "相关性饱和",
+      "学习排序",
+      "在线实验",
+      "用户行为特征"
+    ],
+    "institutions": [
+      "Quizlet"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 5
   }
 }
