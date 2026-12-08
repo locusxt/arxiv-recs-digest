@@ -3182,5 +3182,60 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 5
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.03849v1": {
+    "id": "2612.03849",
+    "title": "Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs",
+    "abstract": "Serendipity recommendation aims to introduce unexpected yet interesting items to broaden user interests, mitigating filter bubbles and improving long-term system profits. While recent studies have explored Large Language Models (LLMs) for serendipitous recommendation, existing methods still fail to: (1) achieve low-latency exploration over a large scale of items due to the high cost of LLMs; and (2) effectively integrate serendipitous exploration with the exploitation of collaborative signals. To address the above limitations, we propose RESELL, a novel framework to improve sequential recommendation via reinforced serendipitous guidance from LLMs. Specifically, RESELL first utilizes a teacher LLM to perform serendipitous intent reasoning from historical interactions. Then, a student LLM is trained upon the reasoning trajectories and reinforcement learning (RL) based on the recall of serendipitous items. The student LLM then serves as the model to infer serendipitous user intents. Finally, a lightweight sequential recommender (e.g., SASRec) is fine-tuned through RL to align with the serendipitous intent guidance from the student LLM, successfully integrating serendipitous exploration with sequential collaborative signals. For serving, only the fine-tuned lightweight sequential recommender is utilized to generate recommendation,without any heavy LLM computation. Experiments on four real-world datasets show that RESELL effectively improves the sequential recommender, significantly boosting recommendation serendipity while maintaining superior overall accuracy. Codes are publicly accessible via https://github.com/hongxicui111-eng/RESELL.",
+    "authors": [
+      "Hongxi Cui",
+      "Yijia Sun",
+      "Xuri Ge",
+      "Jiyuan Yang",
+      "Shiguang Wu",
+      "Zhumin Chen",
+      "Qiang Luo",
+      "Yiyu Wang",
+      "Ruiming Tang",
+      "Han Li",
+      "Xin Xin"
+    ],
+    "published": "2026-12-02T13:48:21Z",
+    "url": "https://arxiv.org/abs/2612.03849v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.03849v1",
+    "explanation": {
+      "problem": "序列推荐只拟合高频历史行为，用户被困在信息茧房里，缺少既意外又相关的推荐。",
+      "method": "先用强教师大模型结合用户历史与目标惊喜物品，分步写出目标分析、历史偏好、兴趣延伸和意图归纳；再训练小模型只凭历史复现这套推理与意图；随后用意图检索物品的排序效果做奖励强化小模型；最后把冻结小模型给出的意图向量作为奖励信号，与对比学习损失一起微调轻量序列推荐器，线上只用该推荐器。",
+      "application": "推测可把大模型产出的探索意图作为离线奖励信号，注入电商精排或重排的强化训练，线上仍走轻量模型以控延迟。",
+      "caveat": "证据全部来自四个公开数据集的离线指标，无线上A/B、无留存或长期收益验证。"
+    },
+    "title_zh": "通过大语言模型强化惊喜引导改进序列推荐",
+    "summary": "用教师大模型对历史序列做惊喜意图推理，蒸馏到学生大模型并用检索奖励强化，再以意图引导奖励微调轻量序列推荐器；四个数据集上惊喜指标提升且整体准确率基本不降，但全部为离线实验。",
+    "reason": "把大模型重计算限制在训练期、线上只跑轻量序列模型，对精排/重排引入探索信号有借鉴价值，但缺少线上A/B与真实留存验证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "recommendation",
+    "evidence": {
+      "page": 7,
+      "finding": "表2在四个数据集和四个骨干模型上对比PURS、SerenEnhance与各骨干基线，属离线指标对比，显示惊喜指标提升且整体准确率基本不降。"
+    },
+    "tags": [
+      "惊喜推荐",
+      "序列推荐",
+      "大模型蒸馏",
+      "强化学习",
+      "意图引导"
+    ],
+    "institutions": [
+      "Shandong University",
+      "Kuaishou Technology",
+      "University of Amsterdam"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
