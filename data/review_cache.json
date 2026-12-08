@@ -3028,5 +3028,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 21
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.11153v1": {
+    "id": "2612.11153",
+    "title": "LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction",
+    "abstract": "Customer lifetime value (LTV) is the total value a user generates throughout their relationship with a business. Most existing LTV methods directly regress cumulative value at predefined horizons, compressing the underlying daily value trajectory into endpoint targets. In contrast, the generative paradigm explicitly models the future value trajectory, enabling a single model to derive cumulative LTV at any horizon within the prediction window. However, this formulation introduces three challenges. First, token-based autoregressive generation requires discretizing continuous daily value, but the standard categorical loss ignores numerical distances between value bins. Second, teacher forcing creates exposure bias through a train-inference mismatch, while the zero-inflated and long-tailed value distribution amplifies the resulting error propagation. Third, pointwise daily objectives penalize small shifts in purchase timing even when the predicted and ground-truth trajectories have the same cumulative value. To address these challenges, we propose LTV-GPT. Order-preserving tokenization replaces categorical loss with ordinal boundary losses, so errors spanning more bins are penalized across more thresholds, while an in-bin offset recovers continuous-value precision. Distribution-aware reinforcement learning reduces exposure bias by optimizing model-generated trajectories with a reward that decouples zero occurrence from positive amount. Aggregated value generation supervises consecutive-day block totals, making the generator's supervised target invariant to purchase-timing shifts within each block. Experiments on a public benchmark and two industrial datasets show that LTV-GPT accurately matches aggregate LTV while achieving the best overall balance of user-level prediction accuracy and ranking performance among the evaluated methods.",
+    "authors": [
+      "Hongji Li",
+      "Haoran Bai",
+      "Putian Zhao",
+      "Chang-You Tai",
+      "Huoyu Liu",
+      "Yue Hu",
+      "Junxiong Zhu"
+    ],
+    "published": "2026-12-07T14:06:25Z",
+    "url": "https://arxiv.org/abs/2612.11153v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.11153v1",
+    "explanation": {
+      "problem": "现有LTV模型只回归固定天数（如7天、30天）的累计值，每换一个跨度就要重训一个模型，且不同跨度的预测彼此不一致。",
+      "method": "把用户预测前的行为特征和未来每日消费金额拼成一条因果序列，用解码器逐token生成未来价值轨迹。连续金额先按训练分位数切成有序区间，用边界超越概率建模顺序，再用桶内偏移头恢复小数精度。训练时先用监督学习，再用强化学习在模型自己生成的轨迹上优化，奖励把“是否为零”和“正金额大小”分开打分。生成时按连续多天合并成块以减少步数，块内查询用轻量分配头拆分，前缀求和即得任意跨度累计值。",
+      "application": "推测：电商推荐可把用户未来多日价值轨迹生成用于权益发放、广告出价与用户分层，用单模型替代多跨度多头；保序分桶加偏移的思路也可迁移到观看时长、成交额等连续目标的生成式建模。",
+      "caveat": "全部为离线实验，无线上A/B，且各模块收益仅通过消融间接归因。"
+    },
+    "title_zh": "LTV-GPT：面向任意时间跨度客户终身价值预测的生成式框架",
+    "summary": "将未来每日价值轨迹用保序分桶加桶内偏移的token自回归生成，配合分布感知强化学习与按块聚合生成，单条轨迹可查询窗口内任意跨度累计LTV。在Kaggle与两个淘宝工业数据集上，D7/D14/D30的校准、逐用户误差与排序指标整体优于各基线，但收益来自多模块组合，未单独验证各模块的线上增量。",
+    "reason": "对做LTV/价值建模与生成式回归的推荐工程师有直接参考价值，可借鉴保序分桶、分块聚合与轨迹级强化学习；但仅离线实验，无线上A/B，模块收益未解耦。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "value",
+    "evidence": {
+      "page": 7,
+      "finding": "表2显示LTV-GPT在Kaggle与两个工业数据集D7/D14/D30上多数指标显著优于基线，但属离线评测，非线上A/B。"
+    },
+    "tags": [
+      "客户终身价值",
+      "生成式回归",
+      "保序分桶",
+      "强化学习",
+      "多跨度预测"
+    ],
+    "institutions": [
+      "MBZUAI",
+      "Taobao & Tmall Group of Alibaba"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
