@@ -3078,5 +3078,66 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.10396v1": {
+    "id": "2612.10396",
+    "title": "Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation",
+    "abstract": "Item-to-item (I2I) recommendation retrieves and recommends items related to those a user has previously engaged with. Its effectiveness depends on item embeddings. Beyond capturing the semantic content of an item, a high-quality embedding should also encode the collaborative signals reflected in user behavior. Specifically, it should place two items close when they are likely to attract similar engagement, even if their content is not similar. To this end, we propose an I2I embedding model built on a multimodal large language model (MLLM) and trained under a multi-task learning framework with two complementary objectives. The primary task is an in-batch contrastive learning module that learns item representations from carefully curated positive item pairs. The auxiliary task asks the model to reason over a pair of items, jointly considering their semantic relationship and other signals, and to predict whether the pair is likely to exhibit strong co-engagement. This reasoning task encourages the base MLLM to internalize both item semantics and user engagement structure, yielding more generalizable item embeddings. We further study two implementations of the auxiliary task. The first distills behavioral reasoning from a larger teacher MLLM, while the second uses reinforcement learning to align the base MLLM with real co-engagement patterns. Extensive offline and online experiments on our short video platform show that our model substantially outperforms strong multimodal baselines, especially on cold-start content. The live A/B test increases watch time by 31.5% on the I2I retrieval traffic and 3.6% overall.",
+    "authors": [
+      "Jingbing Wang",
+      "Zihan Liu",
+      "Yan Yan",
+      "Hongwei Wang",
+      "Guangtao Wang",
+      "Xia Zhang",
+      "Rui Luo",
+      "Yang Gao",
+      "Jiayi He",
+      "Jianyu Wang",
+      "Qi Guo",
+      "Xiangjun Fan",
+      "Yuanfeng Li",
+      "Luning Pan",
+      "Zhenheng Yang",
+      "Xuan Zou",
+      "Mingze Gao",
+      "Hongyu Xiong",
+      "Zhengyu Su"
+    ],
+    "published": "2026-12-07T05:58:26Z",
+    "url": "https://arxiv.org/abs/2612.10396v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.10396v1",
+    "explanation": {
+      "problem": "如何让物品嵌入既懂内容语义、又能把内容不同但会被同一批用户消费的物品拉近，并泛化到新内容。",
+      "method": "输入视频抽帧加标题、OCR、语音转写等文本，由多模态大模型编码取末位词向量作嵌入。主任务用历史共同互动构造正样本对做批内对比学习，并同时优化多个嵌套维度。辅助任务要求模型先描述两条视频、再解释为何被同一批用户消费、最后判断是否共同互动，该推理只在训练时用教师蒸馏或强化学习提供监督，把行为知识压进共享主干；推理时只跑嵌入分支做近邻检索。",
+      "application": "推测：电商可把“同用户共同点击/加购”对作为正样本，用大模型推理“为何同人群购买”作训练期辅助任务，提升跨类目与新品冷启动召回嵌入；需自建高精度正样本与负样本构造。",
+      "caveat": "线上收益来自整体替换I2I嵌入模型，未单独验证推理模块对线上指标的贡献，且场景为短视频而非电商。"
+    },
+    "title_zh": "学习语义与共同互动感知的嵌入用于物品到物品推荐",
+    "summary": "用共享多模态大模型主干，主任务做批内对比学习学物品嵌入，辅以只在训练期使用的共同互动推理任务（教师蒸馏或GRPO强化学习），推理时仅单次前向出嵌入。离线三套评测均优于U2I物品塔等基线，线上A/B在I2I检索流量上观看时长+31.5%、整体+3.6%。",
+    "reason": "把行为推理作为训练期辅助任务注入嵌入、零线上开销，对精排/召回嵌入与冷启动有直接借鉴价值，但证据限于短视频场景且RL推理存在编造锚点问题。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 7,
+      "finding": "离线三套评测中SCENE-RL全面最优，在线模拟集R@P70从U2I物品塔的0.010升至0.075，属离线仿真而非线上结果。"
+    },
+    "tags": [
+      "物品到物品召回",
+      "多模态嵌入",
+      "对比学习",
+      "推理增强",
+      "强化学习"
+    ],
+    "institutions": [
+      "Meta Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
