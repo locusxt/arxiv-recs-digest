@@ -3237,5 +3237,68 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.12810v1": {
+    "id": "2612.12810",
+    "title": "OPERA Technical Report",
+    "abstract": "Industrial recommendation feeds serving tens of millions of daily active users interleave heterogeneous content (product videos, short dramas, live streams, and ads) on one page. Conventional cascades decouple fine ranking from cross-source blending, redundantly re-scoring retained candidates across isolated pipelines while limiting re-ranking to a few dozen items per request. We present OPERA (One-Pass Estimation for Ranking and Allocation of Heterogeneous Content), a production redesign that unifies pointwise prediction vertically across stages and horizontally across content types while decoupling shared estimation from business-specific allocation. OPERA (1) unifies event tracking, labels, and multi-task scoring in a shared model (Overture) with sample-type-aware feature masking; (2) validates cross-stage agreement via production replay before merging fine ranking and blending into one-pass serving, while relocating position-dependent policies to the served order; and (3) reinvests the reclaimed latency into business-specific delivery channels and type-based slot reservation for heuristic and generative sequence generation, scaling re-ranking roughly eightfold to hundreds of candidates with minimal net latency overhead. Deployed across our video feed in 2025-2026, a joint A/B test lifted effective consumption PV by 13.36% and item-page views (IPV) by 12.01%, alongside higher order and add-to-cart counts; on an evaluated traffic subset, page-level diversity satisfaction rose by 26.12 percentage points over the legacy baseline. Pool-size studies show that candidate-pool scaling depends on aligned allocation rules and fusion weights, while exposure guardrails govern the production operating point. Extending this design to a purchase-oriented feed via service colocation scaled re-ranking to roughly a thousand candidates, lifting attributed orders and transaction value.",
+    "authors": [
+      "Ge Fan",
+      "Chenyi Wang",
+      "Sitong Lu",
+      "Xinran Fan",
+      "Kai Meng",
+      "Cong Luo",
+      "Xinao Wang",
+      "Huabin Chen",
+      "Shuyan Liu",
+      "Huiping Chu",
+      "Jialin Liu",
+      "Minxuan Wu",
+      "Xuwen Wang",
+      "Weimin Li",
+      "Yuanxi Ma",
+      "Fangmei Zhu",
+      "Jinguo Gao",
+      "Nan Zhao",
+      "Yang Fu",
+      "Han Zhu",
+      "Bo Zheng"
+    ],
+    "published": "2026-12-08T09:32:33Z",
+    "url": "https://arxiv.org/abs/2612.12810v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.12810v1",
+    "explanation": {
+      "problem": "同一页混排多种内容时，精排和混排各算一遍、各维护一套数据，既浪费算力又难以统一分配流量。",
+      "method": "先统一曝光事件、标签和特征口径，把精排与混排两个逐点模型融合成一个共享多任务模型，并用样本类型掩码只开启对应内容的特征；再在生产候选上回放比对两条打分路径的分数与排序一致性，确认后合并为一次推理；最后把省下的延迟用于可配置的业务保量通道、按内容类型占位，并让重排从几十个候选扩到数百个。",
+      "application": "可推测借鉴：先对齐数据口径再合并相邻打分阶段，用回放一致性作为合并前置门槛，并把延迟收益投入更大重排池与类型级占位。",
+      "caveat": "主要收益来自分流规则与候选扩容的联合A/B，未单独验证各模块贡献，且多样性指标仅在部分流量子集上测量。"
+    },
+    "title_zh": "OPERA技术报告",
+    "summary": "将精排与混排的样本、标签和打分模型统一为共享模型Overture，经生产回放验证一致性后合并为一次推理，并把节省的延迟用于业务分流通道、按类型占位和把重排候选扩到约8倍。视频feeds联合A/B中有效消费PV+13.36%、IPV+12.01%，但该收益来自分流规则与更多候选的联合处理，未单独归因。",
+    "reason": "对做精排与重排一体化的电商推荐工程师有直接参考价值，但线上收益是联合实验，模块贡献未拆分。",
+    "score": 93,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 5
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 34,
+      "finding": "联合A/B（新分流规则+更多重排候选）相对统一管线基线：有效消费PV+13.36%、IPV+12.01%、消费PV+5.70%，属联合处理而非单模块归因。"
+    },
+    "tags": [
+      "精排混排统一",
+      "一次推理",
+      "重排扩容",
+      "流量分配",
+      "工业部署"
+    ],
+    "institutions": [
+      "Taobao"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 50
   }
 }
