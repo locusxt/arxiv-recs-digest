@@ -4053,6 +4053,227 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-10",
+      "candidates": 290,
+      "papers": [
+        {
+          "id": "2612.12810",
+          "title": "OPERA Technical Report",
+          "abstract": "Industrial recommendation feeds serving tens of millions of daily active users interleave heterogeneous content (product videos, short dramas, live streams, and ads) on one page. Conventional cascades decouple fine ranking from cross-source blending, redundantly re-scoring retained candidates across isolated pipelines while limiting re-ranking to a few dozen items per request. We present OPERA (One-Pass Estimation for Ranking and Allocation of Heterogeneous Content), a production redesign that unifies pointwise prediction vertically across stages and horizontally across content types while decoupling shared estimation from business-specific allocation. OPERA (1) unifies event tracking, labels, and multi-task scoring in a shared model (Overture) with sample-type-aware feature masking; (2) validates cross-stage agreement via production replay before merging fine ranking and blending into one-pass serving, while relocating position-dependent policies to the served order; and (3) reinvests the reclaimed latency into business-specific delivery channels and type-based slot reservation for heuristic and generative sequence generation, scaling re-ranking roughly eightfold to hundreds of candidates with minimal net latency overhead. Deployed across our video feed in 2025-2026, a joint A/B test lifted effective consumption PV by 13.36% and item-page views (IPV) by 12.01%, alongside higher order and add-to-cart counts; on an evaluated traffic subset, page-level diversity satisfaction rose by 26.12 percentage points over the legacy baseline. Pool-size studies show that candidate-pool scaling depends on aligned allocation rules and fusion weights, while exposure guardrails govern the production operating point. Extending this design to a purchase-oriented feed via service colocation scaled re-ranking to roughly a thousand candidates, lifting attributed orders and transaction value.",
+          "authors": [
+            "Ge Fan",
+            "Chenyi Wang",
+            "Sitong Lu",
+            "Xinran Fan",
+            "Kai Meng",
+            "Cong Luo",
+            "Xinao Wang",
+            "Huabin Chen",
+            "Shuyan Liu",
+            "Huiping Chu",
+            "Jialin Liu",
+            "Minxuan Wu",
+            "Xuwen Wang",
+            "Weimin Li",
+            "Yuanxi Ma",
+            "Fangmei Zhu",
+            "Jinguo Gao",
+            "Nan Zhao",
+            "Yang Fu",
+            "Han Zhu",
+            "Bo Zheng"
+          ],
+          "published": "2026-12-08T09:32:33Z",
+          "url": "https://arxiv.org/abs/2612.12810v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.12810v1",
+          "explanation": {
+            "problem": "同一页混排多种内容时，精排和混排各算一遍、各维护一套数据，既浪费算力又难以统一分配流量。",
+            "method": "先统一曝光事件、标签和特征口径，把精排与混排两个逐点模型融合成一个共享多任务模型，并用样本类型掩码只开启对应内容的特征；再在生产候选上回放比对两条打分路径的分数与排序一致性，确认后合并为一次推理；最后把省下的延迟用于可配置的业务保量通道、按内容类型占位，并让重排从几十个候选扩到数百个。",
+            "application": "可推测借鉴：先对齐数据口径再合并相邻打分阶段，用回放一致性作为合并前置门槛，并把延迟收益投入更大重排池与类型级占位。",
+            "caveat": "主要收益来自分流规则与候选扩容的联合A/B，未单独验证各模块贡献，且多样性指标仅在部分流量子集上测量。"
+          },
+          "title_zh": "OPERA技术报告",
+          "summary": "将精排与混排的样本、标签和打分模型统一为共享模型Overture，经生产回放验证一致性后合并为一次推理，并把节省的延迟用于业务分流通道、按类型占位和把重排候选扩到约8倍。视频feeds联合A/B中有效消费PV+13.36%、IPV+12.01%，但该收益来自分流规则与更多候选的联合处理，未单独归因。",
+          "reason": "对做精排与重排一体化的电商推荐工程师有直接参考价值，但线上收益是联合实验，模块贡献未拆分。",
+          "score": 93,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 5
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 34,
+            "finding": "联合A/B（新分流规则+更多重排候选）相对统一管线基线：有效消费PV+13.36%、IPV+12.01%、消费PV+5.70%，属联合处理而非单模块归因。"
+          },
+          "tags": [
+            "精排混排统一",
+            "一次推理",
+            "重排扩容",
+            "流量分配",
+            "工业部署"
+          ],
+          "institutions": [
+            "Taobao"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 50
+        },
+        {
+          "id": "2612.12974",
+          "title": "GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search",
+          "abstract": "E-commerce search commonly uses multi-stage cascades that optimize query understanding, retrieval, relevance, and ranking with stage-specific objectives, creating objective mismatches and information loss across stages. Generative retrieval offers a more unified alternative through discrete Semantic IDs, but quantizing continuous item embeddings into finite codes can discard fine-grained semantics. Retrieving candidate sets also incurs multi-step autoregressive decoding and beam expansion, while a limited set of decoding paths must cover diverse query facets. These limitations make semantic fidelity, candidate coverage, and efficient retrieval-ranking integration difficult to achieve together. To address these challenges, we propose GRAM-RR, a unified reasoning-aligned retrieval and ranking framework for search advertising. GRAM-RR replaces discrete ID decoding with continuous latent intent generation and jointly optimizes rationale learning, retrieval, and ranking within a unified student objective. Specifically, reward-aligned Chain-of-Thought (CoT) supervision distills behavior-grounded reasoning signals into continuous intent states during training. Fast-Thinking Inference bypasses explicit CoT and ID generation, directly generating multiple intent embeddings for parallel retrieval and downstream ranking. Extensive offline experiments and an online A/B test on live traffic demonstrate improvements in retrieval/ranking quality and statistically significant business gains.",
+          "authors": [
+            "Chunyuan Yuan",
+            "Chong Zhang",
+            "Wei Pan",
+            "Xiaoyu He",
+            "Ming Pang",
+            "Changping Peng",
+            "Law Ching"
+          ],
+          "published": "2026-12-08T11:29:55Z",
+          "url": "https://arxiv.org/abs/2612.12974v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.12974v1",
+          "explanation": {
+            "problem": "电商搜索里检索、相关性、排序各用各的目标，上游丢掉的需求下游补不回来，而用离散语义ID做生成式检索又会压掉细粒度语义、解码还慢。",
+            "method": "先用冻结的大模型根据用户历史点击、曝光未点等行为写出偏好与当前意图的理由，再让小模型只看线上可得的输入去模仿这些理由。训练时随机把理由整段遮掉，让同一个骨干网络同时学会生成类别锚点词、把锚点状态投影成连续意图向量去对齐点击商品、并把这些向量连同全局上下文和商品特征送入多目标排序。线上直接走空理由路径，一次前向并行产出多个意图向量做向量检索和排序。",
+            "application": "推测可借鉴其“离线理由蒸馏+在线掩码快速推理”的做法，把LLM行为洞察低成本注入召回与精排共享表征；也可借鉴按候选携带其召回分支状态作为排序特征。",
+            "caveat": "线上A/B只验证整模块替换的系统级收益，消融均为离线，未单独验证各模块的线上贡献。"
+          },
+          "title_zh": "GRAM-RR：面向电商搜索多意图检索与排序的生成式理由对齐",
+          "summary": "提出用类别锚定的连续多意图向量替代离散语义ID解码，把离线教师-学生蒸馏出的行为理由通过掩码训练迁移到在线快速推理，实现检索与排序共享意图状态。离线在自有电商日志上R@50/GAUC优于语义ID基线与生产级联回放，线上5%流量按请求随机A/B九天内CTR+0.30%、广告收入+1.15%（p<0.05）。",
+          "reason": "对做生成式重排与检索排序一体化的工程师有直接参考价值，但线上收益是整模块替换的系统级结果，未单独归因于理由监督或MoE。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 9,
+            "finding": "线上A/B按请求随机、5%流量、九天配对t检验，完整模型CTR+0.30%、广告收入+1.15%，去掉意图条件MoE的变体收入仅+0.61%，说明线上收益是整模块替换的系统级结果。"
+          },
+          "tags": [
+            "生成式检索",
+            "多意图表征",
+            "理由蒸馏",
+            "检索排序一体化",
+            "电商搜索"
+          ],
+          "institutions": [
+            "JD.COM"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 10
+        },
+        {
+          "id": "2612.13427",
+          "title": "When the Best Items Disappear First: Availability Bias in Recommender Systems",
+          "abstract": "Many digital platforms, such as crowdfunding, job, and housing marketplaces, are demand-depleted, in that the most attractive items draw the most demand and close first. Recommender systems learn by contrasting each chosen item with items sampled from the catalog (i.e., negative sampling), which treats the closed items as if they were rejected by later users. We argue that, when demand decides which items close, this practice penalizes the best items and misguides model training and selection. We term this phenomenon availability bias. We prove that, even with unlimited data, the naive estimator does not recover the true utility of each item. Its limit is offset by an item-specific shift determined by how often the item was open and by its competition. This shift varies across items and can distort the learned ranking. To remove this bias, we propose the active-set estimator, which contrasts each chosen item only with other items open at the interaction time, and we prove that it recovers the true utilities. To provide empirical evidence, we train and evaluate recommenders with and without the active set on the full log of an education-crowdfunding platform. Evaluation over the whole catalog would lead the platform to drop features such as funding progress from its most accurate model, so that the deployed model is 14% less accurate and captures 9% fewer donation dollars. On two further platforms, the direction and size of the bias largely follow how demand affects availability, consistent with our theory. A platform should first check whether demand decides when its items close and, if so, train, evaluate, and select its recommenders over the active set. State features raise accuracy substantially, and models with them depend most on the active set. Which items a recommender contrasts is therefore a design decision that can change the deployed model.",
+          "authors": [
+            "Wenjun Zhou",
+            "Pan Li",
+            "D. J. Wu"
+          ],
+          "published": "2026-12-08T16:05:13Z",
+          "url": "https://arxiv.org/abs/2612.13427v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13427v1",
+          "explanation": {
+            "problem": "在物品会被需求抢光的平台上，推荐系统把已经关闭的物品当成用户看过却没选的负样本，导致训练和离线评估都学偏、选错模型。",
+            "method": "先用物品的上架和关闭记录重建每次交互时刻仍开放的物品集合；训练时只从这个集合采负样本，评估时也只在这个集合里排序候选，并用同一套评估结果做模型选择；理论上证明这样估计的效用会收敛到真实效用，而全目录做法会多出一个随物品可得性变化的偏移。",
+            "application": "推测：电商中限时秒杀、限量库存、二手和本地生活券等会因售罄下架的物品，可先按请求时刻重建可售集合，再统一用于训练负采样和离线评估；若已有曝光日志，检索和评估阶段仍需检查候选是否越出曝光范围。",
+            "caveat": "证据来自三个平台的离线日志与仿真，没有线上A/B或部署后的因果增益验证。"
+          },
+          "title_zh": "当最好的物品先消失：推荐系统中的可得性偏差",
+          "summary": "论文指出在需求消耗型平台上，物品因被需求耗尽而关闭，全目录负采样会把已关闭物品当作被拒绝，产生可得性偏差；提出只用交互时刻仍开放物品作候选的active-set估计量，并证明其一致性。在DonorsChoose全量日志上，全目录评估会使平台放弃状态特征、部署模型准确率低14%、捐赠金额捕获少9%；Mercari和Swoopo验证了偏差方向随需求-可得性耦合变化。",
+          "reason": "对做精排负采样与离线评估的电商推荐工程师有直接价值：它提醒候选集必须按交互时刻的可得性构造，否则模型选择会被系统性误导；但证据主要来自众筹、二手和拍卖三个非电商主站数据集，且为离线观测数据，无线上A/B。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 16,
+            "finding": "在DonorsChoose上，全目录评估使Popularity下降59%、学习模型下降1%至6%，方向与理论预测一致，但这是离线评估而非线上A/B。"
+          },
+          "tags": [
+            "可得性偏差",
+            "负采样",
+            "离线评估",
+            "模型选择",
+            "需求消耗型市场"
+          ],
+          "institutions": [
+            "University of Tennessee, Knoxville",
+            "Georgia Institute of Technology"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 46
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 15,
+          "prompt_tokens": 336591,
+          "completion_tokens": 8302,
+          "total_tokens": 344893,
+          "prompt_cache_hit_tokens": 153600,
+          "prompt_cache_miss_tokens": 182991,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "354.26"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "354.26"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 15,
+        "prompt_tokens": 336591,
+        "completion_tokens": 8302,
+        "total_tokens": 344893,
+        "prompt_cache_hit_tokens": 153600,
+        "prompt_cache_miss_tokens": 182991,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "354.26"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "354.26"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -4114,7 +4335,10 @@
     "2612.04890",
     "2612.08491",
     "2612.10396",
-    "2612.11153"
+    "2612.11153",
+    "2612.12810",
+    "2612.12974",
+    "2612.13427"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -4136,6 +4360,7 @@
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
+    "gramrrgenerativerationalealignmentformultiintentretrievalandrankinginecommercesearch",
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
     "hierarchicalconditionaltransitionmemoryforgenerativerecommendation",
     "intelligentembeddingpruningforlargescalerecommendationmodels",
@@ -4161,6 +4386,7 @@
     "needwisegenerationfreeconversationalrecommendationfromneedleveltypeddecisions",
     "omniprerankprogressivecomputationreuseforprerankingasasteptowardsunifiedranking",
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
+    "operatechnicalreport",
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
     "prosperllmsassparseretrieversforfirststageproductsearch",
     "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
@@ -4175,6 +4401,7 @@
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
     "weightcodingevolvingwebscalerecommendersthroughdirectweighteditswithllmagents",
     "welfareenhancingmechanismdesignforagentecosystems",
+    "whenthebestitemsdisappearfirstavailabilitybiasinrecommendersystems",
     "xsplitarguslearningreusablehistorytokensforefficientctrprediction"
   ]
 }
