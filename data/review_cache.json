@@ -3349,5 +3349,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.13427v1": {
+    "id": "2612.13427",
+    "title": "When the Best Items Disappear First: Availability Bias in Recommender Systems",
+    "abstract": "Many digital platforms, such as crowdfunding, job, and housing marketplaces, are demand-depleted, in that the most attractive items draw the most demand and close first. Recommender systems learn by contrasting each chosen item with items sampled from the catalog (i.e., negative sampling), which treats the closed items as if they were rejected by later users. We argue that, when demand decides which items close, this practice penalizes the best items and misguides model training and selection. We term this phenomenon availability bias. We prove that, even with unlimited data, the naive estimator does not recover the true utility of each item. Its limit is offset by an item-specific shift determined by how often the item was open and by its competition. This shift varies across items and can distort the learned ranking. To remove this bias, we propose the active-set estimator, which contrasts each chosen item only with other items open at the interaction time, and we prove that it recovers the true utilities. To provide empirical evidence, we train and evaluate recommenders with and without the active set on the full log of an education-crowdfunding platform. Evaluation over the whole catalog would lead the platform to drop features such as funding progress from its most accurate model, so that the deployed model is 14% less accurate and captures 9% fewer donation dollars. On two further platforms, the direction and size of the bias largely follow how demand affects availability, consistent with our theory. A platform should first check whether demand decides when its items close and, if so, train, evaluate, and select its recommenders over the active set. State features raise accuracy substantially, and models with them depend most on the active set. Which items a recommender contrasts is therefore a design decision that can change the deployed model.",
+    "authors": [
+      "Wenjun Zhou",
+      "Pan Li",
+      "D. J. Wu"
+    ],
+    "published": "2026-12-08T16:05:13Z",
+    "url": "https://arxiv.org/abs/2612.13427v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.13427v1",
+    "explanation": {
+      "problem": "在物品会被需求抢光的平台上，推荐系统把已经关闭的物品当成用户看过却没选的负样本，导致训练和离线评估都学偏、选错模型。",
+      "method": "先用物品的上架和关闭记录重建每次交互时刻仍开放的物品集合；训练时只从这个集合采负样本，评估时也只在这个集合里排序候选，并用同一套评估结果做模型选择；理论上证明这样估计的效用会收敛到真实效用，而全目录做法会多出一个随物品可得性变化的偏移。",
+      "application": "推测：电商中限时秒杀、限量库存、二手和本地生活券等会因售罄下架的物品，可先按请求时刻重建可售集合，再统一用于训练负采样和离线评估；若已有曝光日志，检索和评估阶段仍需检查候选是否越出曝光范围。",
+      "caveat": "证据来自三个平台的离线日志与仿真，没有线上A/B或部署后的因果增益验证。"
+    },
+    "title_zh": "当最好的物品先消失：推荐系统中的可得性偏差",
+    "summary": "论文指出在需求消耗型平台上，物品因被需求耗尽而关闭，全目录负采样会把已关闭物品当作被拒绝，产生可得性偏差；提出只用交互时刻仍开放物品作候选的active-set估计量，并证明其一致性。在DonorsChoose全量日志上，全目录评估会使平台放弃状态特征、部署模型准确率低14%、捐赠金额捕获少9%；Mercari和Swoopo验证了偏差方向随需求-可得性耦合变化。",
+    "reason": "对做精排负采样与离线评估的电商推荐工程师有直接价值：它提醒候选集必须按交互时刻的可得性构造，否则模型选择会被系统性误导；但证据主要来自众筹、二手和拍卖三个非电商主站数据集，且为离线观测数据，无线上A/B。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 16,
+      "finding": "在DonorsChoose上，全目录评估使Popularity下降59%、学习模型下降1%至6%，方向与理论预测一致，但这是离线评估而非线上A/B。"
+    },
+    "tags": [
+      "可得性偏差",
+      "负采样",
+      "离线评估",
+      "模型选择",
+      "需求消耗型市场"
+    ],
+    "institutions": [
+      "University of Tennessee, Knoxville",
+      "Georgia Institute of Technology"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 46
   }
 }
