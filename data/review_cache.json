@@ -3300,5 +3300,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 50
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.12974v1": {
+    "id": "2612.12974",
+    "title": "GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search",
+    "abstract": "E-commerce search commonly uses multi-stage cascades that optimize query understanding, retrieval, relevance, and ranking with stage-specific objectives, creating objective mismatches and information loss across stages. Generative retrieval offers a more unified alternative through discrete Semantic IDs, but quantizing continuous item embeddings into finite codes can discard fine-grained semantics. Retrieving candidate sets also incurs multi-step autoregressive decoding and beam expansion, while a limited set of decoding paths must cover diverse query facets. These limitations make semantic fidelity, candidate coverage, and efficient retrieval-ranking integration difficult to achieve together. To address these challenges, we propose GRAM-RR, a unified reasoning-aligned retrieval and ranking framework for search advertising. GRAM-RR replaces discrete ID decoding with continuous latent intent generation and jointly optimizes rationale learning, retrieval, and ranking within a unified student objective. Specifically, reward-aligned Chain-of-Thought (CoT) supervision distills behavior-grounded reasoning signals into continuous intent states during training. Fast-Thinking Inference bypasses explicit CoT and ID generation, directly generating multiple intent embeddings for parallel retrieval and downstream ranking. Extensive offline experiments and an online A/B test on live traffic demonstrate improvements in retrieval/ranking quality and statistically significant business gains.",
+    "authors": [
+      "Chunyuan Yuan",
+      "Chong Zhang",
+      "Wei Pan",
+      "Xiaoyu He",
+      "Ming Pang",
+      "Changping Peng",
+      "Law Ching"
+    ],
+    "published": "2026-12-08T11:29:55Z",
+    "url": "https://arxiv.org/abs/2612.12974v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.12974v1",
+    "explanation": {
+      "problem": "电商搜索里检索、相关性、排序各用各的目标，上游丢掉的需求下游补不回来，而用离散语义ID做生成式检索又会压掉细粒度语义、解码还慢。",
+      "method": "先用冻结的大模型根据用户历史点击、曝光未点等行为写出偏好与当前意图的理由，再让小模型只看线上可得的输入去模仿这些理由。训练时随机把理由整段遮掉，让同一个骨干网络同时学会生成类别锚点词、把锚点状态投影成连续意图向量去对齐点击商品、并把这些向量连同全局上下文和商品特征送入多目标排序。线上直接走空理由路径，一次前向并行产出多个意图向量做向量检索和排序。",
+      "application": "推测可借鉴其“离线理由蒸馏+在线掩码快速推理”的做法，把LLM行为洞察低成本注入召回与精排共享表征；也可借鉴按候选携带其召回分支状态作为排序特征。",
+      "caveat": "线上A/B只验证整模块替换的系统级收益，消融均为离线，未单独验证各模块的线上贡献。"
+    },
+    "title_zh": "GRAM-RR：面向电商搜索多意图检索与排序的生成式理由对齐",
+    "summary": "提出用类别锚定的连续多意图向量替代离散语义ID解码，把离线教师-学生蒸馏出的行为理由通过掩码训练迁移到在线快速推理，实现检索与排序共享意图状态。离线在自有电商日志上R@50/GAUC优于语义ID基线与生产级联回放，线上5%流量按请求随机A/B九天内CTR+0.30%、广告收入+1.15%（p<0.05）。",
+    "reason": "对做生成式重排与检索排序一体化的工程师有直接参考价值，但线上收益是整模块替换的系统级结果，未单独归因于理由监督或MoE。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 9,
+      "finding": "线上A/B按请求随机、5%流量、九天配对t检验，完整模型CTR+0.30%、广告收入+1.15%，去掉意图条件MoE的变体收入仅+0.61%，说明线上收益是整模块替换的系统级结果。"
+    },
+    "tags": [
+      "生成式检索",
+      "多意图表征",
+      "理由蒸馏",
+      "检索排序一体化",
+      "电商搜索"
+    ],
+    "institutions": [
+      "JD.COM"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 10
   }
 }
