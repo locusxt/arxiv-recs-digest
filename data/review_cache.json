@@ -3395,5 +3395,48 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 46
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.13650v1": {
+    "id": "2612.13650",
+    "title": "When Early Offline Evaluation Rejects Better Conversion Models",
+    "abstract": "Conversion-rate models are often compared offline on recent clicks whose conversions are still arriving. Such comparisons favor the model with lower average logits on the pending conversions. On Criteo data with 30-day labels, a network trained with a delayed-feedback loss had the lower mature log loss in all 8 development and holdout windows, yet a comparison one day after each window rejected it every time. Inverse probability of censoring weighting and label imputation remove most of this bias, but each fails under conditions found in real data, and their residual error matters more as traffic grows. Using only information available at each decision, a rule that declares a winner only when both corrections agree beyond a bias margin chose wrongly in 2.5% of Criteo comparisons with 7-day labels, and only between nearly tied models, against 25.0% for direct comparison. In a 21-week e-commerce replay with 30-day labels, it never chose wrongly and decided 1.4 days sooner on average than an equally safe test on imputed labels after three days. Opposite shifts in conversion rate and delays can still mislead both corrections. Delayed feedback thus changes how such models should be evaluated, not just trained.",
+    "authors": [
+      "Zhe Dong"
+    ],
+    "published": "2026-12-08T18:35:04Z",
+    "url": "https://arxiv.org/abs/2612.13650v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.13650v1",
+    "explanation": {
+      "problem": "新CVR模型上线前常用近期点击做离线筛选，但转化要等几十天才回传，早比会选错模型。",
+      "method": "把两个已训练模型在同一批点击上的比较看成一个可随时间反复检查的决策：每个预设观察日，用历史完整标签分别做两种标签校正，一种按转化到达概率给已到转化加权，另一种给未转化点击估计其最终转化概率；只有当两种校正同向且插补结果超过一个偏差余量时才宣布胜者，否则继续等标签成熟，并同时报告实际到达转化数与历史预期数之比作为漂移诊断。",
+      "application": "推测可把该规则用于电商CVR新模型上线前的离线守门，并复用到达比诊断监控大促期间转化率与延迟漂移。",
+      "caveat": "证据仅来自Criteo与REES46两个公开数据集、有限窗口和少量模型族，且转化率与延迟反向漂移时规则仍会失效。"
+    },
+    "title_zh": "当早期离线评估拒绝更好的转化模型时",
+    "summary": "该文指出，在转化标签尚未成熟时直接比较两个CVR模型的可见标签对数损失，会系统性偏向在待转化点击上平均logit更低的模型；作者提出在预设观察点、要求IPCW与带偏差余量的插补两种校正同向越过边界才宣布胜者。在Criteo 7天标签严格设定下，直接比较40次中错10次，该规则仅错1次（近似平局），平均多等约1天；在REES46 30天标签21周回放168次比较中该规则0次错误，直接比较错16次，但作者也说明当转化率与延迟反向漂移时两种校正会同时失效。",
+    "reason": "为精排CVR模型上线前的离线筛选提供了可落地的防偏决策流程与诊断指标，但证据仅来自两个公开数据集和有限窗口。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "value",
+    "evidence": {
+      "page": 15,
+      "finding": "严格时序下Criteo 7天标签40次比较中直接比较错10次、推荐规则仅错1次，但平均多等约1天且40%比较等到成熟。"
+    },
+    "tags": [
+      "延迟反馈",
+      "离线评估",
+      "CVR模型选择",
+      "标签校正",
+      "序贯检验"
+    ],
+    "institutions": [
+      "University of Maine at Presque Isle, Maine, USA"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 36
   }
 }
