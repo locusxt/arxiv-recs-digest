@@ -3791,5 +3791,63 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 9
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.08653v1": {
+    "id": "2612.08653",
+    "title": "Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation",
+    "abstract": "LLM-derived item embeddings have become an important tool for sequential recommendation by injecting semantic knowledge that interaction logs alone cannot provide. A remaining bottleneck is not only whether language models produce useful item representations, but also how such semantic evidence should be allowed to affect the final top-$K$ decision. We show that direct auxiliary ranking losses and unrestricted semantic residuals often improve one frequency region while damaging another, because they alter a base ranker that is already well calibrated for many users. This paper proposes Base-Preserving Boundary Calibration (BPBC), a backbone-agnostic layer that calibrates only uncertain candidate orders while preserving the original LLM-enhanced recommender. BPBC learns a detached candidate utility under a bounded score budget, activates it through validation-selected frequency and margin gates, and leaves large-margin base orders unchanged by construction. The framework turns semantic adaptation into a controlled decision-boundary problem rather than another representation-learning objective. Across recurrent, bidirectional, and self-attentive sequential backbones, BPBC improves strong LLM-enhanced recommenders under a unified evaluation protocol. Diagnostics show that the gains come from boundary-local calibration and automatic risk control, not from increasing the weight of auxiliary semantic losses. Appendix can be found in code repository.",
+    "authors": [
+      "Jinfeng Xu",
+      "Zheyu Chen",
+      "Ziyue Peng",
+      "Zheng Lin",
+      "Jing Yang",
+      "Zhengru Fang",
+      "Shuo Yang",
+      "Jinze Li",
+      "Wenhao Yuan",
+      "Jian Chen",
+      "Victor Leung"
+    ],
+    "published": "2026-12-05T07:30:59Z",
+    "url": "https://arxiv.org/abs/2612.08653v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.08653v1",
+    "explanation": {
+      "problem": "LLM语义信号加进排序后，常在一个商品频次区间涨、另一个区间跌，需要决定语义证据到底能在多大范围内改动最终top-K顺序。",
+      "method": "先用LLM语义嵌入训练一个基座序列推荐器并得到基础分；再以停止梯度的方式取基础分、分差、商品频次和语义一致度作为特征，训练一个只更新自身的小打分头，输出被裁剪在固定预算内的分数修正；修正只在基础排名靠近截断位、且落在验证集选出的频次区间时才生效，大分差的原顺序按构造保持不变。",
+      "application": "推测可借鉴到电商精排重排：把LLM语义或多模态残差限制在top-K边界带内、按频次分桶用验证集选门控与预算，并保留原精排顺序作为保护基线。",
+      "caveat": "证据仅来自三个离线数据集的全库排序指标，无线上A/B、无曝光公平性验证，收益也未与语义表征模块单独拆开归因。"
+    },
+    "title_zh": "保基边界校准：面向LLM增强序列推荐",
+    "summary": "提出BPBC：在LLM增强序列推荐器之上加一个与基座分离、带分数预算裁剪、由验证集选择频率与边界门控的校准层，只改动top-K边界附近的不确定候选顺序。在Yelp、Beauty、Fashion三个数据集与GRU4Rec、BERT4Rec、SASRec三个骨干上，NDCG@10与HR@10均优于GenAIR等语义基线，但全部为离线全库排序评测，无线上A/B。",
+    "reason": "对做精排价值建模与重排的工程师有直接参考价值：给出“语义残差只允许在边界预算内改动排序”的可落地约束与验证集门控选法；限制是仅离线指标、无线上验证与曝光公平性保证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "表2显示BPBC在三个数据集×三个骨干的每个区块均为最高，例如Yelp-SASRec的NDCG@10为0.4275±0.0020，对比最强语义基线GenAIR的0.4137±0.0027，并标注配对种子t检验p<0.05；但这是离线全库排序评测，不含线上A/B。"
+    },
+    "tags": [
+      "边界校准",
+      "LLM增强序列推荐",
+      "重排",
+      "长尾频次门控",
+      "离线评测"
+    ],
+    "institutions": [
+      "The University of British Columbia",
+      "Hong Kong Polytechnic University",
+      "Hong Kong University of Science and Technology",
+      "University of Luxembourg",
+      "Universiti Malaya",
+      "The University of Hong Kong"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
