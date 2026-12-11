@@ -4478,6 +4478,218 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-12",
+      "candidates": 293,
+      "papers": [
+        {
+          "id": "2612.16518",
+          "title": "One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music",
+          "abstract": "NetEase Cloud Music serves short keyword queries via a BERT-based Main Search pipeline with limited rewriting, and natural-language requests via MusicMind using high-latency external LLMs weak on long-tail music entities. Unifying both faces three challenges: (1) asymmetric signals, as Main Search lacks expansion labels while MusicMind has sparse query-level consumption logs; (2) cross-source disparities in volume, difficulty, and annotation noise; and (3) misalignment between semantic plausibility and retrieval utility, where end-to-end RL risks degrading core parsing. We introduce OneModel, a self-hosted 4B generative model unifying core query parsing (intent, structured constraints, core keywords) and multi-path semantic expansion in one schema. It bridges both interfaces via verified broad-query expansion synthesis and gated consumption-prior retrieval, and injects catalog knowledge through music-domain continual pretraining (CPT) with a probe-guided curriculum that prioritizes hard examples while downweighting suspected noise. Finally, field-isolated Group Relative Policy Optimization (GRPO) restricts policy updates to expansion tokens while penalizing core-parsing drift, optimizing expansions with live retrieval and post-search consumption feedback. Offline, CPT and curriculum fine-tuning lift Main Search intent accuracy from 87.63% to 93.20% and MusicMind entity F1 by 2.30% relative; field-isolated GRPO raises expansion consumption coverage from 13.68% to 19.65% while keeping Main Search core parsing stable. Online, OneModel boosts Main Search CTR by 0.32% overall (+3.30% on broad queries) within a ~ 200ms latency budget, and raises MusicMind Effective Consumption Rate by 19.18% relative (28.37% to 33.81%) while cutting latency from 1--2s to ~ 500ms.",
+          "authors": [
+            "Huiyun Liu",
+            "Zhongtian Hua",
+            "Cuirong Sun",
+            "Hanrui Wang",
+            "Zhongqian Xie"
+          ],
+          "published": "2026-12-10T10:43:07Z",
+          "url": "https://arxiv.org/abs/2612.16518v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.16518v1",
+          "explanation": {
+            "problem": "同一产品里短关键词搜索和自然语言搜索各用一套模型，能力互补却互相拖累，想合成一个模型又不让彼此变差。",
+            "method": "把两种查询统一成同一份结构化输出：意图、约束、核心词和扩展路径。先用音乐目录语料继续预训练补长尾知识，再按探针识别出的难例和疑似噪声做课程式微调。最后只对扩展字段做强化学习，用真实检索结果和搜索后消费作奖励，并惩罚核心解析漂移。",
+            "application": "推测：电商搜索可借鉴其统一schema、门控行为先验注入和仅对改写/扩展字段做强化学习并加护栏的做法，用于查询改写与多路召回扩展。",
+            "caveat": "线上A/B只给整体增益，未单独验证各训练模块的因果贡献，且仅限音乐搜索场景。"
+          },
+          "title_zh": "一个模型，两个查询世界：在网易云音乐统一关键词与自然语言查询理解",
+          "summary": "用自托管4B生成模型统一关键词搜索与自然语言搜索的查询解析和多路语义扩展，结合音乐领域继续预训练、探针引导课程学习与仅作用于扩展字段的GRPO。离线意图准确率87.63%→93.20%、扩展消费覆盖率13.68%→19.65%，线上主搜CTR+0.32%（宽泛查询+3.30%）、MusicMind有效消费率+19.18%相对。",
+          "reason": "对做生成式查询理解与重排的电商推荐工程师有直接参考价值，尤其是字段隔离强化学习与消费反馈奖励设计；但证据限于音乐搜索单一场景，线上增益未拆分各模块贡献。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "search",
+          "evidence": {
+            "page": 8,
+            "finding": "14天线上A/B显示主搜整体CTR+0.32%、宽泛查询+3.30%，MusicMind有效消费率28.37%→33.81%，但未拆分各模块贡献。"
+          },
+          "tags": [
+            "查询理解",
+            "生成式查询扩展",
+            "强化学习",
+            "课程学习",
+            "统一建模"
+          ],
+          "institutions": [
+            "NetEase Cloud Music",
+            "Zhengzhou University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 9
+        },
+        {
+          "id": "2612.13864",
+          "title": "Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec",
+          "abstract": "Teams often tune the weight $λ$ of a diversity or calibration re-ranker on offline logs within a small accuracy budget. We check whether such choices keep the budget on KuaiRec's nearly fully observed matrix (1,411 users $\\times$ 3,327 videos). For 14 recommenders combined with MMR or calibrated re-ranking, a predefined rule picks the $λ$ that maximizes diversity among liked items within a 2% loss of NDCG@10, and each choice is checked on held-out users (100 random splits). Weights chosen on other users' logs exceed the budget in 38% of checks and twice it in 23%, against 20% and 5% when chosen on fully observed feedback. Twofold excesses concentrate on calibrated re-ranking of the seven models trained on positive plays (56% against none). There the logs understate the accuracy cost, especially when re-ranking shifts lists toward longer videos; a duration-adjusted label lowers it only to 37% (against 4%). Uniform 1% subsamples show no median understatement but much noise: they rank base models well (Kendall's $τ$ = 0.79 for NDCG; logs 0.36), yet misjudge the sign of a re-ranker's NDCG effect in 28% of comparisons. Ranking models rests on large differences; tuning $λ$ rests on far smaller ones.",
+          "authors": [
+            "Zhe Dong"
+          ],
+          "published": "2026-12-08T19:03:49Z",
+          "url": "https://arxiv.org/abs/2612.13864v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13864v1",
+          "explanation": {
+            "problem": "团队在稀疏日志上调重排权重并设定准确率损失上限，这个上限在真实用户上是否还守得住。",
+            "method": "用KuaiRec近全观测的用户-视频矩阵作参照，训练七类推荐模型并各配两种重排器；按固定规则在日志或子采样上选出满足2%准确率损失、多样性最高的权重，再在未参与选择的另一半用户的全观测反馈上核对真实损失与多样性增益，并比较稀疏与全观测下的模型排序和重排效果方向。",
+            "application": "推测：电商重排调权时可先用随机曝光小流量估计候选权重附近的准确率代价曲线，再结合日志目标选权重，并同时报告留出用户上的超预算比例与多样性增益。",
+            "caveat": "证据来自单一短视频平台、1411名精选用户和经典模型，非线上A/B，结论外推需谨慎。"
+          },
+          "title_zh": "在交互日志上选择的重排权重是否遵守准确率预算？来自KuaiRec的证据",
+          "summary": "在KuaiRec近全观测矩阵上检验：按2% NDCG预算在日志上选MMR/校准重排权重，在留出用户上38%超预算、23%超两倍，而全观测选择为20%和5%；1%均匀子采样能较好排序模型却常判错重排效果方向。",
+          "reason": "为精排/重排离线调参的预算可信度提供直接警示，但仅限短视频单平台与经典模型。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 11,
+            "finding": "留出用户核对显示，日志上选的权重超预算比例远高于全观测选择，且严重超标集中在正样本训练模型的校准重排。"
+          },
+          "tags": [
+            "离线评估",
+            "重排调参",
+            "准确率预算",
+            "曝光偏差",
+            "多样性"
+          ],
+          "institutions": [
+            "University of Maine at Presque Isle"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 34
+        },
+        {
+          "id": "2612.08653",
+          "title": "Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation",
+          "abstract": "LLM-derived item embeddings have become an important tool for sequential recommendation by injecting semantic knowledge that interaction logs alone cannot provide. A remaining bottleneck is not only whether language models produce useful item representations, but also how such semantic evidence should be allowed to affect the final top-$K$ decision. We show that direct auxiliary ranking losses and unrestricted semantic residuals often improve one frequency region while damaging another, because they alter a base ranker that is already well calibrated for many users. This paper proposes Base-Preserving Boundary Calibration (BPBC), a backbone-agnostic layer that calibrates only uncertain candidate orders while preserving the original LLM-enhanced recommender. BPBC learns a detached candidate utility under a bounded score budget, activates it through validation-selected frequency and margin gates, and leaves large-margin base orders unchanged by construction. The framework turns semantic adaptation into a controlled decision-boundary problem rather than another representation-learning objective. Across recurrent, bidirectional, and self-attentive sequential backbones, BPBC improves strong LLM-enhanced recommenders under a unified evaluation protocol. Diagnostics show that the gains come from boundary-local calibration and automatic risk control, not from increasing the weight of auxiliary semantic losses. Appendix can be found in code repository.",
+          "authors": [
+            "Jinfeng Xu",
+            "Zheyu Chen",
+            "Ziyue Peng",
+            "Zheng Lin",
+            "Jing Yang",
+            "Zhengru Fang",
+            "Shuo Yang",
+            "Jinze Li",
+            "Wenhao Yuan",
+            "Jian Chen",
+            "Victor Leung"
+          ],
+          "published": "2026-12-05T07:30:59Z",
+          "url": "https://arxiv.org/abs/2612.08653v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.08653v1",
+          "explanation": {
+            "problem": "LLM语义信号加进排序后，常在一个商品频次区间涨、另一个区间跌，需要决定语义证据到底能在多大范围内改动最终top-K顺序。",
+            "method": "先用LLM语义嵌入训练一个基座序列推荐器并得到基础分；再以停止梯度的方式取基础分、分差、商品频次和语义一致度作为特征，训练一个只更新自身的小打分头，输出被裁剪在固定预算内的分数修正；修正只在基础排名靠近截断位、且落在验证集选出的频次区间时才生效，大分差的原顺序按构造保持不变。",
+            "application": "推测可借鉴到电商精排重排：把LLM语义或多模态残差限制在top-K边界带内、按频次分桶用验证集选门控与预算，并保留原精排顺序作为保护基线。",
+            "caveat": "证据仅来自三个离线数据集的全库排序指标，无线上A/B、无曝光公平性验证，收益也未与语义表征模块单独拆开归因。"
+          },
+          "title_zh": "保基边界校准：面向LLM增强序列推荐",
+          "summary": "提出BPBC：在LLM增强序列推荐器之上加一个与基座分离、带分数预算裁剪、由验证集选择频率与边界门控的校准层，只改动top-K边界附近的不确定候选顺序。在Yelp、Beauty、Fashion三个数据集与GRU4Rec、BERT4Rec、SASRec三个骨干上，NDCG@10与HR@10均优于GenAIR等语义基线，但全部为离线全库排序评测，无线上A/B。",
+          "reason": "对做精排价值建模与重排的工程师有直接参考价值：给出“语义残差只允许在边界预算内改动排序”的可落地约束与验证集门控选法；限制是仅离线指标、无线上验证与曝光公平性保证。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 6,
+            "finding": "表2显示BPBC在三个数据集×三个骨干的每个区块均为最高，例如Yelp-SASRec的NDCG@10为0.4275±0.0020，对比最强语义基线GenAIR的0.4137±0.0027，并标注配对种子t检验p<0.05；但这是离线全库排序评测，不含线上A/B。"
+          },
+          "tags": [
+            "边界校准",
+            "LLM增强序列推荐",
+            "重排",
+            "长尾频次门控",
+            "离线评测"
+          ],
+          "institutions": [
+            "The University of British Columbia",
+            "Hong Kong Polytechnic University",
+            "Hong Kong University of Science and Technology",
+            "University of Luxembourg",
+            "Universiti Malaya",
+            "The University of Hong Kong"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 9,
+          "prompt_tokens": 160767,
+          "completion_tokens": 4659,
+          "total_tokens": 165426,
+          "prompt_cache_hit_tokens": 61952,
+          "prompt_cache_miss_tokens": 98815,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.81"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.81"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 160767,
+        "completion_tokens": 4659,
+        "total_tokens": 165426,
+        "prompt_cache_hit_tokens": 61952,
+        "prompt_cache_miss_tokens": 98815,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.81"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.81"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -4538,17 +4750,21 @@
     "2612.04884",
     "2612.04890",
     "2612.08491",
+    "2612.08653",
     "2612.10396",
     "2612.11153",
     "2612.12810",
     "2612.12974",
     "2612.13427",
     "2612.13650",
+    "2612.13864",
     "2612.15876",
-    "2612.16098"
+    "2612.16098",
+    "2612.16518"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
+    "basepreservingboundarycalibrationforllmenhancedsequentialrecommendation",
     "betterrankersworseretrieversthehiddencostofrlposttrainingingenerativerecommendation",
     "beyondlatefusionreciprocalcritiqueandrevocabledecodingformultimodalgenerativerecommendation",
     "beyondpointwiselearningglobalrankingpreferencesforefficientllmreranking",
@@ -4563,6 +4779,7 @@
     "deepcrossdivisionnetworkforproductandratiofeatureinteractionsinindustrialranking",
     "directedupstreamlearningsteeringauxiliarymodelsforfrozenrecommenders",
     "dnaunlockingdepthscalinginctrmodels",
+    "dorerankingweightsselectedoninteractionlogsrespectanaccuracybudgetevidencefromkuairec",
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "efficientbusinesscontrollableautoregressivererankingforindustrialrecommendation",
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
@@ -4593,6 +4810,7 @@
     "multitaskposttrainingofsmalllanguagemodelsforindustrialjobpersonmatchingfromsftcoldstarttoreinforcementlearning",
     "needwisegenerationfreeconversationalrecommendationfromneedleveltypeddecisions",
     "omniprerankprogressivecomputationreuseforprerankingasasteptowardsunifiedranking",
+    "onemodeltwoqueryworldsunifyingkeywordandnaturallanguagequeryunderstandingatneteasecloudmusic",
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
     "operatechnicalreport",
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
