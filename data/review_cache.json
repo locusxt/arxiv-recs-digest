@@ -3584,5 +3584,57 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 14
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.16098v1": {
+    "id": "2612.16098",
+    "title": "CUPA: Direct Uplift Learning with LLM Counterfactual Profiles for Advertiser Rebate Allocation",
+    "abstract": "Online platforms widely use incentives to influence user decisions, making uplift modeling key to identifying individuals whose behavior is most likely to change under an intervention. Existing studies mainly focus on consumer-facing promotions such as coupons, discounts, and cashback. In contrast, we study a less-explored advertiser-side incentive setting, where an advertising platform encourages advertisers to adopt budget-increase recommendations through pop-up reminders and conditional rebates on advertising expenditure. The resulting decision requires identifying advertisers whose adoption is genuinely increased by the incentive, rather than those who would adopt naturally, despite sparse outcomes and absent counterfactual feedback. We propose CUPA, an LLM-augmented uplift learning framework. CUPA introduces a direct post-incentive response-uplift decomposition, which jointly predicts the adoption probability under incentive and the conditional average treatment effect through separate response and uplift heads. This parameterization makes uplift an explicit learning target rather than a noisy difference between independently estimated potential outcomes. To supervise the otherwise unobserved uplift, we use an LLM to reason about each advertiser under incentivized and non-incentivized scenarios and construct paired counterfactual response profiles. We further refine the LLM-induced pairwise preferences using factual residuals from a cross-fitted doubly robust score, producing dense yet behaviorally grounded supervision for the uplift head. We evaluate CUPA on 1,074,601 industrial advertiser-incentive records and further validate it on IHDP, a semi-synthetic benchmark with ground-truth treatment effects. CUPA consistently outperforms baselines on industrial uplift prioritization and achieves the best treatment-effect estimation and ranking among compared methods on IHDP.",
+    "authors": [
+      "Ke Chen",
+      "Kai Wang",
+      "Boning Xu",
+      "Yi Mao",
+      "Xin Zhu",
+      "Jie He",
+      "Zhangang Lin",
+      "Ching Law",
+      "Xiaosong Han"
+    ],
+    "published": "2026-12-10T04:31:18Z",
+    "url": "https://arxiv.org/abs/2612.16098v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.16098v1",
+    "explanation": {
+      "problem": "平台给广告主发提额提醒加返点，要挑出“因为返点才提额”的广告主，而不是本来就会提额的人，但每个人只能看到一种结果。",
+      "method": "先把广告主的行为序列、数值和类别特征统一编码进一个Transformer；模型直接输出两个量，一个是收到激励后的采纳概率，一个是激励带来的采纳增量，未激励概率由两者相减得到。训练时让大模型分别假设“有激励”和“无激励”给同一广告主打分，得到成对的反事实画像和增益先验；再用真实投放记录算出的双稳健残差去修正这些成对偏好，作为增益头的软标签。线上只保留这个点式Transformer，大模型和配对构造全部离线丢弃。",
+      "application": "推测：可把同样的“大模型成对反事实画像+事实残差修正”用于优惠券、补贴等消费者侧增益建模，作为现有增益模型的辅助监督；线上仍用轻量打分模型，便于控制成本。",
+      "caveat": "工业数据只有AUUC/Qini等排序指标，没有真实个体反事实，也没有线上A/B或预算约束下的实际收益验证。"
+    },
+    "title_zh": "CUPA：面向广告主返点分配、利用大模型反事实画像的直接增益学习",
+    "summary": "CUPA把激励后采纳概率与增益拆成两个预测头，用大模型对同一广告主在有无激励两种情形下生成成对反事实画像，再用交叉拟合双稳健得分的残差修正成对偏好标签来监督增益头。在107万条京东广告主激励记录上，AUUC、Qini和top-10%增益均优于元学习器、因果森林和深度增益模型；在IHDP半合成基准上，√PEHE和Spearman排序也最优。",
+    "reason": "对做激励/补贴增益建模的推荐工程师有直接参考价值：大模型只做离线辅助监督、线上仍是无大模型的点式打分，但工业侧只有排序类指标、无真实反事实与线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "causal",
+    "evidence": {
+      "page": 7,
+      "finding": "工业测试集上CUPA的AUUC为0.1485、Qini为0.4375、top-10%增益为0.2572，均高于因果森林和DragonNet等基线；但这是离线排序指标，不是线上A/B结果。"
+    },
+    "tags": [
+      "增益建模",
+      "反事实画像",
+      "大模型辅助监督",
+      "广告返点分配",
+      "双稳健估计"
+    ],
+    "institutions": [
+      "吉林大学",
+      "京东"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
