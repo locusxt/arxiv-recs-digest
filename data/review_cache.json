@@ -3849,5 +3849,48 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.13864v1": {
+    "id": "2612.13864",
+    "title": "Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec",
+    "abstract": "Teams often tune the weight $λ$ of a diversity or calibration re-ranker on offline logs within a small accuracy budget. We check whether such choices keep the budget on KuaiRec's nearly fully observed matrix (1,411 users $\\times$ 3,327 videos). For 14 recommenders combined with MMR or calibrated re-ranking, a predefined rule picks the $λ$ that maximizes diversity among liked items within a 2% loss of NDCG@10, and each choice is checked on held-out users (100 random splits). Weights chosen on other users' logs exceed the budget in 38% of checks and twice it in 23%, against 20% and 5% when chosen on fully observed feedback. Twofold excesses concentrate on calibrated re-ranking of the seven models trained on positive plays (56% against none). There the logs understate the accuracy cost, especially when re-ranking shifts lists toward longer videos; a duration-adjusted label lowers it only to 37% (against 4%). Uniform 1% subsamples show no median understatement but much noise: they rank base models well (Kendall's $τ$ = 0.79 for NDCG; logs 0.36), yet misjudge the sign of a re-ranker's NDCG effect in 28% of comparisons. Ranking models rests on large differences; tuning $λ$ rests on far smaller ones.",
+    "authors": [
+      "Zhe Dong"
+    ],
+    "published": "2026-12-08T19:03:49Z",
+    "url": "https://arxiv.org/abs/2612.13864v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.13864v1",
+    "explanation": {
+      "problem": "团队在稀疏日志上调重排权重并设定准确率损失上限，这个上限在真实用户上是否还守得住。",
+      "method": "用KuaiRec近全观测的用户-视频矩阵作参照，训练七类推荐模型并各配两种重排器；按固定规则在日志或子采样上选出满足2%准确率损失、多样性最高的权重，再在未参与选择的另一半用户的全观测反馈上核对真实损失与多样性增益，并比较稀疏与全观测下的模型排序和重排效果方向。",
+      "application": "推测：电商重排调权时可先用随机曝光小流量估计候选权重附近的准确率代价曲线，再结合日志目标选权重，并同时报告留出用户上的超预算比例与多样性增益。",
+      "caveat": "证据来自单一短视频平台、1411名精选用户和经典模型，非线上A/B，结论外推需谨慎。"
+    },
+    "title_zh": "在交互日志上选择的重排权重是否遵守准确率预算？来自KuaiRec的证据",
+    "summary": "在KuaiRec近全观测矩阵上检验：按2% NDCG预算在日志上选MMR/校准重排权重，在留出用户上38%超预算、23%超两倍，而全观测选择为20%和5%；1%均匀子采样能较好排序模型却常判错重排效果方向。",
+    "reason": "为精排/重排离线调参的预算可信度提供直接警示，但仅限短视频单平台与经典模型。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 11,
+      "finding": "留出用户核对显示，日志上选的权重超预算比例远高于全观测选择，且严重超标集中在正样本训练模型的校准重排。"
+    },
+    "tags": [
+      "离线评估",
+      "重排调参",
+      "准确率预算",
+      "曝光偏差",
+      "多样性"
+    ],
+    "institutions": [
+      "University of Maine at Presque Isle"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 34
   }
 }
