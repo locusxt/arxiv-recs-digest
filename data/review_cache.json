@@ -3636,5 +3636,62 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.14174v2": {
+    "id": "2612.14174",
+    "title": "Objective vs. Subjective Content Understanding: Quantifying the Gap Between World Knowledge in Foundation Models And User Behavior For Short-Video Engagement Forecast",
+    "abstract": "Foundation models encode objective, largely static world knowledge, formalized in language and, increasingly, in pixels and other modalities. But how well do they capture the knowledge embedded in user behavior - signals that are noisy, context-dependent, and irreducibly subjective? Much of modern recommendation implicitly assumes the two coincide: cold-start leans on multi-modal embedding similarity, and generative retrieval derives semantic IDs from frozen multi-modal encoders. We make this assumption explicit and measure its cost. Using large-scale short-video data, we quantify the gap between objective content understanding (frozen foundation model embeddings) and subjective content understanding (models tuned end-to-end to interaction data) through two tasks. First, we predict a content item's lifetime engagement rates along a graded ladder of subjective signal - a learned head over frozen embeddings versus end-to-end fine-tuning. End-to-end adaptation wins consistently over the strongest frozen embedding alternative; notably, the gap is largest for the smallest backbone and narrows as the encoder scales from 2B to 8B, suggesting scale partially - but far from fully - substitutes for behavioral supervision. Second, we autoregressively forecast engagement-intensity trajectories over a content's first 24 hours to locate the crossover at which observed behavior renders content understanding uninformative. Objective knowledge carries real but narrow value: it is worth at most about one hour of early engagement traffic, after which observed behavior dominates. Beyond quantifying practitioner folklore, we contribute strong machine learning models for engagement forecasting, and argue that the gap is governed by the platform's distribution policy, making the alignment of semantic and behavioral similarity a central obstacle for foundation model powered recommenders.",
+    "authors": [
+      "Hao Yu",
+      "Yuanfeng Li",
+      "Zhenheng Yang",
+      "Yang Gao",
+      "Chenghui Yu",
+      "Robert Jing",
+      "Matt Neal",
+      "Jianyu Wang",
+      "Rui Luo",
+      "Jagadish Ramamurthy",
+      "Hongyu Xiong",
+      "Xiangjun Fan",
+      "Yang Song",
+      "Lars Backstrom",
+      "Fei Sha"
+    ],
+    "published": "2026-12-09T02:01:35Z",
+    "url": "https://arxiv.org/abs/2612.14174v2",
+    "pdf_url": "https://arxiv.org/pdf/2612.14174v2",
+    "explanation": {
+      "problem": "推荐系统常默认基础模型对内容的理解能代表用户会怎么互动，论文要量化这个假设偏差有多大。",
+      "method": "把冻结的多模态模型嵌入加轻量预测头当作客观内容理解，把端到端微调同一模型当作主观内容理解。第一个任务预测内容终身互动率，比较不同规模骨干和不同预测头；第二个任务用内容嵌入加已观测互动序列，自回归预测首24小时互动强度轨迹，并逐步增加观测小时数，找出内容信息失效的交叉点。",
+      "application": "推测可用于评估冷启动和生成式检索中语义ID是否应引入行为对齐，以及决定内容编码器端到端微调的投入优先级。",
+      "caveat": "证据来自单一平台离线预测任务，没有线上A/B或端到端推荐收益验证。"
+    },
+    "title_zh": "客观与主观内容理解：量化基础模型世界知识与用户行为在短视频互动预测中的差距",
+    "summary": "用短视频数据比较冻结多模态嵌入加预测头与端到端微调在终身互动率预测和首24小时互动轨迹预测上的差距。端到端微调在终身互动率上相对R2领先13–20%，而冻结内容嵌入在轨迹预测中的价值最多相当于约1小时早期互动数据。",
+    "reason": "为精排内容特征与冷启动语义ID设计提供量化依据：冻结多模态嵌入对行为信号的价值有限，但结论来自单一平台离线任务，未验证线上收益。",
+    "score": 68,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 3
+    },
+    "primary_topic": "value",
+    "evidence": {
+      "page": 10,
+      "finding": "在LER-Prod上，端到端LoRA微调的Qwen3-VL 8B取得R2 0.583，高于冻结嵌入加适配头的0.514和线性头的0.347，说明行为监督带来的提升在离线终身互动率预测中稳定存在。"
+    },
+    "tags": [
+      "多模态内容理解",
+      "短视频互动预测",
+      "端到端微调",
+      "冷启动",
+      "生成式检索"
+    ],
+    "institutions": [
+      "Meta"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 17
   }
 }
