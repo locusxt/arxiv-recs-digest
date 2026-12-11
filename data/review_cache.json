@@ -3438,5 +3438,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 36
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.15876v1": {
+    "id": "2612.15876",
+    "title": "RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling",
+    "abstract": "Modern ads ranking systems update models daily or hourly to track shifting user behavior. However, continual training exposes CVR prediction to heterogeneous and non-stationary label noise from accidental clicks, delayed attribution, and system artifacts. Such noisy updates can overwrite stable user preference patterns, leading to catastrophic forgetting. We introduce RoLGaL (Robust Learning with Guardrail-Guided Labeling), a framework for robust continual CVR training. RoLGaL combines label diffusion, guardrail-guided correction, and a multi-head auxiliary architecture to construct adjusted labels for auxiliary supervision. Rather than replacing the serving target, RoLGaL applies these adjusted labels solely to an auxiliary task, improving representation robustness while preserving primary-head calibration and adding zero inference latency. On the Criteo Attribution dataset, RoLGaL improves AUC by 0.25% and reduces LogLoss by 0.55%. Under simulated label corruption, it achieves 0.31% and 0.34% AUC lifts at 1% and 5% noise, respectively. In large-scale A/B testing at a leading advertising platform, RoLGaL achieves a statistically significant 0.23% lift in a primary revenue-related business metric with zero inference overhead, and has since been deployed across 10+ production CVR models.",
+    "authors": [
+      "Xiaoli Gao",
+      "Qiuping Xu",
+      "Amir Roshankar",
+      "Rong Jin"
+    ],
+    "published": "2026-12-09T22:47:24Z",
+    "url": "https://arxiv.org/abs/2612.15876v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.15876v1",
+    "explanation": {
+      "problem": "持续训练CVR模型时，误点击、延迟归因等造成的脏标签会覆盖稳定偏好，导致模型学偏和遗忘。",
+      "method": "先对每个观测标签做一步贝叶斯软修正，得到去噪后的软标签；再用上一步冻结模型的预测作为保守参照，若修正标签与参照差异过大就判为高风险并回退到参照值；多组不同噪声和阈值配置并行产生多个修正视角；这些修正标签只监督辅助头，主头仍用原始标签训练以保持校准，服务时去掉辅助头。",
+      "application": "推测可把该辅助去噪头接入电商精排CVR多任务模型，用上一版模型或规则作护栏，主头保持原标签以守住出价校准。",
+      "caveat": "线上A/B只报告整体营收指标提升，未单独验证扩散、护栏、多头各模块的线上贡献，噪声实验为人工翻转模拟。"
+    },
+    "title_zh": "RoLGaL：通过护栏引导标注实现CVR预测的鲁棒学习",
+    "summary": "RoLGaL用标签扩散生成软修正标签，再用历史检查点作护栏判定高风险样本并调整标签，仅作为辅助任务与主任务联合训练，服务时丢弃辅助头。Criteo上AUC提升0.25%，注入噪声下1%和5%噪声分别提升0.31%和0.34%，线上A/B主营收指标显著提升0.23%。",
+    "reason": "辅助任务去噪、主头保校准、零推理开销的思路可直接迁移到精排CVR持续训练，但线上收益未拆分各模块贡献。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "value",
+    "evidence": {
+      "page": 5,
+      "finding": "12天线上A/B在全球流量上取得主营收相关指标+0.23%的统计显著提升，但未拆分各模块贡献，且离线NE改善仅-0.29%。"
+    },
+    "tags": [
+      "CVR预测",
+      "标签噪声",
+      "持续学习",
+      "辅助任务",
+      "校准"
+    ],
+    "institutions": [
+      "Meta"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 6
   }
 }
