@@ -4274,6 +4274,210 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-11",
+      "candidates": 303,
+      "papers": [
+        {
+          "id": "2612.16098",
+          "title": "CUPA: Direct Uplift Learning with LLM Counterfactual Profiles for Advertiser Rebate Allocation",
+          "abstract": "Online platforms widely use incentives to influence user decisions, making uplift modeling key to identifying individuals whose behavior is most likely to change under an intervention. Existing studies mainly focus on consumer-facing promotions such as coupons, discounts, and cashback. In contrast, we study a less-explored advertiser-side incentive setting, where an advertising platform encourages advertisers to adopt budget-increase recommendations through pop-up reminders and conditional rebates on advertising expenditure. The resulting decision requires identifying advertisers whose adoption is genuinely increased by the incentive, rather than those who would adopt naturally, despite sparse outcomes and absent counterfactual feedback. We propose CUPA, an LLM-augmented uplift learning framework. CUPA introduces a direct post-incentive response-uplift decomposition, which jointly predicts the adoption probability under incentive and the conditional average treatment effect through separate response and uplift heads. This parameterization makes uplift an explicit learning target rather than a noisy difference between independently estimated potential outcomes. To supervise the otherwise unobserved uplift, we use an LLM to reason about each advertiser under incentivized and non-incentivized scenarios and construct paired counterfactual response profiles. We further refine the LLM-induced pairwise preferences using factual residuals from a cross-fitted doubly robust score, producing dense yet behaviorally grounded supervision for the uplift head. We evaluate CUPA on 1,074,601 industrial advertiser-incentive records and further validate it on IHDP, a semi-synthetic benchmark with ground-truth treatment effects. CUPA consistently outperforms baselines on industrial uplift prioritization and achieves the best treatment-effect estimation and ranking among compared methods on IHDP.",
+          "authors": [
+            "Ke Chen",
+            "Kai Wang",
+            "Boning Xu",
+            "Yi Mao",
+            "Xin Zhu",
+            "Jie He",
+            "Zhangang Lin",
+            "Ching Law",
+            "Xiaosong Han"
+          ],
+          "published": "2026-12-10T04:31:18Z",
+          "url": "https://arxiv.org/abs/2612.16098v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.16098v1",
+          "explanation": {
+            "problem": "平台给广告主发提额提醒加返点，要挑出“因为返点才提额”的广告主，而不是本来就会提额的人，但每个人只能看到一种结果。",
+            "method": "先把广告主的行为序列、数值和类别特征统一编码进一个Transformer；模型直接输出两个量，一个是收到激励后的采纳概率，一个是激励带来的采纳增量，未激励概率由两者相减得到。训练时让大模型分别假设“有激励”和“无激励”给同一广告主打分，得到成对的反事实画像和增益先验；再用真实投放记录算出的双稳健残差去修正这些成对偏好，作为增益头的软标签。线上只保留这个点式Transformer，大模型和配对构造全部离线丢弃。",
+            "application": "推测：可把同样的“大模型成对反事实画像+事实残差修正”用于优惠券、补贴等消费者侧增益建模，作为现有增益模型的辅助监督；线上仍用轻量打分模型，便于控制成本。",
+            "caveat": "工业数据只有AUUC/Qini等排序指标，没有真实个体反事实，也没有线上A/B或预算约束下的实际收益验证。"
+          },
+          "title_zh": "CUPA：面向广告主返点分配、利用大模型反事实画像的直接增益学习",
+          "summary": "CUPA把激励后采纳概率与增益拆成两个预测头，用大模型对同一广告主在有无激励两种情形下生成成对反事实画像，再用交叉拟合双稳健得分的残差修正成对偏好标签来监督增益头。在107万条京东广告主激励记录上，AUUC、Qini和top-10%增益均优于元学习器、因果森林和深度增益模型；在IHDP半合成基准上，√PEHE和Spearman排序也最优。",
+          "reason": "对做激励/补贴增益建模的推荐工程师有直接参考价值：大模型只做离线辅助监督、线上仍是无大模型的点式打分，但工业侧只有排序类指标、无真实反事实与线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "causal",
+          "evidence": {
+            "page": 7,
+            "finding": "工业测试集上CUPA的AUUC为0.1485、Qini为0.4375、top-10%增益为0.2572，均高于因果森林和DragonNet等基线；但这是离线排序指标，不是线上A/B结果。"
+          },
+          "tags": [
+            "增益建模",
+            "反事实画像",
+            "大模型辅助监督",
+            "广告返点分配",
+            "双稳健估计"
+          ],
+          "institutions": [
+            "吉林大学",
+            "京东"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 11
+        },
+        {
+          "id": "2612.15876",
+          "title": "RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling",
+          "abstract": "Modern ads ranking systems update models daily or hourly to track shifting user behavior. However, continual training exposes CVR prediction to heterogeneous and non-stationary label noise from accidental clicks, delayed attribution, and system artifacts. Such noisy updates can overwrite stable user preference patterns, leading to catastrophic forgetting. We introduce RoLGaL (Robust Learning with Guardrail-Guided Labeling), a framework for robust continual CVR training. RoLGaL combines label diffusion, guardrail-guided correction, and a multi-head auxiliary architecture to construct adjusted labels for auxiliary supervision. Rather than replacing the serving target, RoLGaL applies these adjusted labels solely to an auxiliary task, improving representation robustness while preserving primary-head calibration and adding zero inference latency. On the Criteo Attribution dataset, RoLGaL improves AUC by 0.25% and reduces LogLoss by 0.55%. Under simulated label corruption, it achieves 0.31% and 0.34% AUC lifts at 1% and 5% noise, respectively. In large-scale A/B testing at a leading advertising platform, RoLGaL achieves a statistically significant 0.23% lift in a primary revenue-related business metric with zero inference overhead, and has since been deployed across 10+ production CVR models.",
+          "authors": [
+            "Xiaoli Gao",
+            "Qiuping Xu",
+            "Amir Roshankar",
+            "Rong Jin"
+          ],
+          "published": "2026-12-09T22:47:24Z",
+          "url": "https://arxiv.org/abs/2612.15876v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.15876v1",
+          "explanation": {
+            "problem": "持续训练CVR模型时，误点击、延迟归因等造成的脏标签会覆盖稳定偏好，导致模型学偏和遗忘。",
+            "method": "先对每个观测标签做一步贝叶斯软修正，得到去噪后的软标签；再用上一步冻结模型的预测作为保守参照，若修正标签与参照差异过大就判为高风险并回退到参照值；多组不同噪声和阈值配置并行产生多个修正视角；这些修正标签只监督辅助头，主头仍用原始标签训练以保持校准，服务时去掉辅助头。",
+            "application": "推测可把该辅助去噪头接入电商精排CVR多任务模型，用上一版模型或规则作护栏，主头保持原标签以守住出价校准。",
+            "caveat": "线上A/B只报告整体营收指标提升，未单独验证扩散、护栏、多头各模块的线上贡献，噪声实验为人工翻转模拟。"
+          },
+          "title_zh": "RoLGaL：通过护栏引导标注实现CVR预测的鲁棒学习",
+          "summary": "RoLGaL用标签扩散生成软修正标签，再用历史检查点作护栏判定高风险样本并调整标签，仅作为辅助任务与主任务联合训练，服务时丢弃辅助头。Criteo上AUC提升0.25%，注入噪声下1%和5%噪声分别提升0.31%和0.34%，线上A/B主营收指标显著提升0.23%。",
+          "reason": "辅助任务去噪、主头保校准、零推理开销的思路可直接迁移到精排CVR持续训练，但线上收益未拆分各模块贡献。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "value",
+          "evidence": {
+            "page": 5,
+            "finding": "12天线上A/B在全球流量上取得主营收相关指标+0.23%的统计显著提升，但未拆分各模块贡献，且离线NE改善仅-0.29%。"
+          },
+          "tags": [
+            "CVR预测",
+            "标签噪声",
+            "持续学习",
+            "辅助任务",
+            "校准"
+          ],
+          "institutions": [
+            "Meta"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 6
+        },
+        {
+          "id": "2612.13650",
+          "title": "When Early Offline Evaluation Rejects Better Conversion Models",
+          "abstract": "Conversion-rate models are often compared offline on recent clicks whose conversions are still arriving. Such comparisons favor the model with lower average logits on the pending conversions. On Criteo data with 30-day labels, a network trained with a delayed-feedback loss had the lower mature log loss in all 8 development and holdout windows, yet a comparison one day after each window rejected it every time. Inverse probability of censoring weighting and label imputation remove most of this bias, but each fails under conditions found in real data, and their residual error matters more as traffic grows. Using only information available at each decision, a rule that declares a winner only when both corrections agree beyond a bias margin chose wrongly in 2.5% of Criteo comparisons with 7-day labels, and only between nearly tied models, against 25.0% for direct comparison. In a 21-week e-commerce replay with 30-day labels, it never chose wrongly and decided 1.4 days sooner on average than an equally safe test on imputed labels after three days. Opposite shifts in conversion rate and delays can still mislead both corrections. Delayed feedback thus changes how such models should be evaluated, not just trained.",
+          "authors": [
+            "Zhe Dong"
+          ],
+          "published": "2026-12-08T18:35:04Z",
+          "url": "https://arxiv.org/abs/2612.13650v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13650v1",
+          "explanation": {
+            "problem": "新CVR模型上线前常用近期点击做离线筛选，但转化要等几十天才回传，早比会选错模型。",
+            "method": "把两个已训练模型在同一批点击上的比较看成一个可随时间反复检查的决策：每个预设观察日，用历史完整标签分别做两种标签校正，一种按转化到达概率给已到转化加权，另一种给未转化点击估计其最终转化概率；只有当两种校正同向且插补结果超过一个偏差余量时才宣布胜者，否则继续等标签成熟，并同时报告实际到达转化数与历史预期数之比作为漂移诊断。",
+            "application": "推测可把该规则用于电商CVR新模型上线前的离线守门，并复用到达比诊断监控大促期间转化率与延迟漂移。",
+            "caveat": "证据仅来自Criteo与REES46两个公开数据集、有限窗口和少量模型族，且转化率与延迟反向漂移时规则仍会失效。"
+          },
+          "title_zh": "当早期离线评估拒绝更好的转化模型时",
+          "summary": "该文指出，在转化标签尚未成熟时直接比较两个CVR模型的可见标签对数损失，会系统性偏向在待转化点击上平均logit更低的模型；作者提出在预设观察点、要求IPCW与带偏差余量的插补两种校正同向越过边界才宣布胜者。在Criteo 7天标签严格设定下，直接比较40次中错10次，该规则仅错1次（近似平局），平均多等约1天；在REES46 30天标签21周回放168次比较中该规则0次错误，直接比较错16次，但作者也说明当转化率与延迟反向漂移时两种校正会同时失效。",
+          "reason": "为精排CVR模型上线前的离线筛选提供了可落地的防偏决策流程与诊断指标，但证据仅来自两个公开数据集和有限窗口。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "value",
+          "evidence": {
+            "page": 15,
+            "finding": "严格时序下Criteo 7天标签40次比较中直接比较错10次、推荐规则仅错1次，但平均多等约1天且40%比较等到成熟。"
+          },
+          "tags": [
+            "延迟反馈",
+            "离线评估",
+            "CVR模型选择",
+            "标签校正",
+            "序贯检验"
+          ],
+          "institutions": [
+            "University of Maine at Presque Isle, Maine, USA"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 36
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 12,
+          "prompt_tokens": 182981,
+          "completion_tokens": 6353,
+          "total_tokens": 189334,
+          "prompt_cache_hit_tokens": 94464,
+          "prompt_cache_miss_tokens": 88517,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "354.04"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "354.04"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 12,
+        "prompt_tokens": 182981,
+        "completion_tokens": 6353,
+        "total_tokens": 189334,
+        "prompt_cache_hit_tokens": 94464,
+        "prompt_cache_miss_tokens": 88517,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "354.04"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "354.04"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -4338,7 +4542,10 @@
     "2612.11153",
     "2612.12810",
     "2612.12974",
-    "2612.13427"
+    "2612.13427",
+    "2612.13650",
+    "2612.15876",
+    "2612.16098"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -4351,6 +4558,7 @@
     "breakingthetiepersonalizedrerankingforrelevancesaturatededucationalusergeneratedcontentsearch",
     "ccrankmixerviewcenteredtrainingofpertokenffnsforindustrialranking",
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
+    "cupadirectupliftlearningwithllmcounterfactualprofilesforadvertiserrebateallocation",
     "curecoupledusergroupedreinforcementlearningforcrossdomainrecommendationwithnonoverlappingusers",
     "deepcrossdivisionnetworkforproductandratiofeatureinteractionsinindustrialranking",
     "directedupstreamlearningsteeringauxiliarymodelsforfrozenrecommenders",
@@ -4392,6 +4600,7 @@
     "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
     "rlefreinforcementlearningfromecosystemfeedbackforllmpoweredindustrialretrieval",
     "roblockwideanddeepscalingofrecommendersystemsviaembeddingcollapsemitigation",
+    "rolgalrobustlearningforcvrpredictionviaguardrailguidedlabeling",
     "scenarioandvalueawaremodelscalingforadrankingonheterogeneoustraffic",
     "semanticidsareinterfacesstabilityconstrainedevolutionforcontinualgenerativerecommendation",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
@@ -4401,6 +4610,7 @@
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
     "weightcodingevolvingwebscalerecommendersthroughdirectweighteditswithllmagents",
     "welfareenhancingmechanismdesignforagentecosystems",
+    "whenearlyofflineevaluationrejectsbetterconversionmodels",
     "whenthebestitemsdisappearfirstavailabilitybiasinrecommendersystems",
     "xsplitarguslearningreusablehistorytokensforefficientctrprediction"
   ]
