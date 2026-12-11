@@ -3693,5 +3693,53 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 17
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.16518v1": {
+    "id": "2612.16518",
+    "title": "One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music",
+    "abstract": "NetEase Cloud Music serves short keyword queries via a BERT-based Main Search pipeline with limited rewriting, and natural-language requests via MusicMind using high-latency external LLMs weak on long-tail music entities. Unifying both faces three challenges: (1) asymmetric signals, as Main Search lacks expansion labels while MusicMind has sparse query-level consumption logs; (2) cross-source disparities in volume, difficulty, and annotation noise; and (3) misalignment between semantic plausibility and retrieval utility, where end-to-end RL risks degrading core parsing. We introduce OneModel, a self-hosted 4B generative model unifying core query parsing (intent, structured constraints, core keywords) and multi-path semantic expansion in one schema. It bridges both interfaces via verified broad-query expansion synthesis and gated consumption-prior retrieval, and injects catalog knowledge through music-domain continual pretraining (CPT) with a probe-guided curriculum that prioritizes hard examples while downweighting suspected noise. Finally, field-isolated Group Relative Policy Optimization (GRPO) restricts policy updates to expansion tokens while penalizing core-parsing drift, optimizing expansions with live retrieval and post-search consumption feedback. Offline, CPT and curriculum fine-tuning lift Main Search intent accuracy from 87.63% to 93.20% and MusicMind entity F1 by 2.30% relative; field-isolated GRPO raises expansion consumption coverage from 13.68% to 19.65% while keeping Main Search core parsing stable. Online, OneModel boosts Main Search CTR by 0.32% overall (+3.30% on broad queries) within a ~ 200ms latency budget, and raises MusicMind Effective Consumption Rate by 19.18% relative (28.37% to 33.81%) while cutting latency from 1--2s to ~ 500ms.",
+    "authors": [
+      "Huiyun Liu",
+      "Zhongtian Hua",
+      "Cuirong Sun",
+      "Hanrui Wang",
+      "Zhongqian Xie"
+    ],
+    "published": "2026-12-10T10:43:07Z",
+    "url": "https://arxiv.org/abs/2612.16518v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.16518v1",
+    "explanation": {
+      "problem": "同一产品里短关键词搜索和自然语言搜索各用一套模型，能力互补却互相拖累，想合成一个模型又不让彼此变差。",
+      "method": "把两种查询统一成同一份结构化输出：意图、约束、核心词和扩展路径。先用音乐目录语料继续预训练补长尾知识，再按探针识别出的难例和疑似噪声做课程式微调。最后只对扩展字段做强化学习，用真实检索结果和搜索后消费作奖励，并惩罚核心解析漂移。",
+      "application": "推测：电商搜索可借鉴其统一schema、门控行为先验注入和仅对改写/扩展字段做强化学习并加护栏的做法，用于查询改写与多路召回扩展。",
+      "caveat": "线上A/B只给整体增益，未单独验证各训练模块的因果贡献，且仅限音乐搜索场景。"
+    },
+    "title_zh": "一个模型，两个查询世界：在网易云音乐统一关键词与自然语言查询理解",
+    "summary": "用自托管4B生成模型统一关键词搜索与自然语言搜索的查询解析和多路语义扩展，结合音乐领域继续预训练、探针引导课程学习与仅作用于扩展字段的GRPO。离线意图准确率87.63%→93.20%、扩展消费覆盖率13.68%→19.65%，线上主搜CTR+0.32%（宽泛查询+3.30%）、MusicMind有效消费率+19.18%相对。",
+    "reason": "对做生成式查询理解与重排的电商推荐工程师有直接参考价值，尤其是字段隔离强化学习与消费反馈奖励设计；但证据限于音乐搜索单一场景，线上增益未拆分各模块贡献。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "search",
+    "evidence": {
+      "page": 8,
+      "finding": "14天线上A/B显示主搜整体CTR+0.32%、宽泛查询+3.30%，MusicMind有效消费率28.37%→33.81%，但未拆分各模块贡献。"
+    },
+    "tags": [
+      "查询理解",
+      "生成式查询扩展",
+      "强化学习",
+      "课程学习",
+      "统一建模"
+    ],
+    "institutions": [
+      "NetEase Cloud Music",
+      "Zhengzhou University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 9
   }
 }
