@@ -3741,5 +3741,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 9
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.09884v1": {
+    "id": "2612.09884",
+    "title": "Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval",
+    "abstract": "Generative Retrieval (GR) has emerged as a promising paradigm for large-scale search, retrieving items through autoregressively generated Semantic Identifiers (SIDs). While hyperbolic space has shown great potential in dense retrieval for capturing taxonomical hierarchies and power-law distributions, its integration into GR remains largely unexplored. Existing methods typically construct SIDs via Euclidean quantization, reducing the induced prefix tree to a discrete constraint structure where parent-child relations lack geometric constraints. Consequently, standard Trie-based decoding cannot dynamically guide path expansion by hierarchical consistency. To address these, we propose \\textbf{Lore}ntz Prefix Entailment Cones for Hyperbolic \\textbf{G}enerative Product \\textbf{R}etrieval (\\textbf{LoreGR}). LoreGR first constructs SIDs using a Lorentz residual quantizer under hyperbolic distance. To preserve the tree taxonomy, we parameterize prefix nodes using depth-aware radial bands on the Lorentz manifold, modeling them as transitive hyperbolic entailment cones optimized via a pairwise structural loss. During inference, we align the final-layer decoder hidden states with geodesic prefix paths in the Lorentz tangent space to dynamically calibrate next-token logits before beam expansion. Extensive experiments on three public datasets and one proprietary industrial dataset demonstrate the effectiveness of our proposed framework.",
+    "authors": [
+      "Gaoming Zhang",
+      "Angqing Jiang",
+      "Liyuan Kong",
+      "Jianchun Song",
+      "Yuan Zhan",
+      "Wei Lin",
+      "Defu Lian"
+    ],
+    "published": "2026-12-06T17:07:19Z",
+    "url": "https://arxiv.org/abs/2612.09884v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.09884v1",
+    "explanation": {
+      "problem": "生成式检索的语义ID前缀树只是离散查表结构，父子层级没有几何约束，解码时也无法按层级一致性引导路径扩展。",
+      "method": "先用双曲距离做残差量化，把商品编码成多层语义ID，并加正则让码本使用更均衡；再把每个前缀节点放在洛伦兹流形上按深度分层的半径带内，用蕴含锥和成对结构损失让子前缀落在父锥内、非后代被推开；解码时把解码器隐状态投影到父节点切空间，计算与候选子节点的路径能量，在Trie合法候选上软校准下一词概率后再做束搜索。",
+      "application": "推测可把该锥约束与路径能量校准迁移到电商生成式召回的语义ID解码，用于缓解长尾与冷启商品的层级混淆；需在自有数据上单独验证校准模块的增量。",
+      "caveat": "仅有离线数据集对比与消融，无线上A/B，端到端增益未按模块单独归因。"
+    },
+    "title_zh": "洛伦兹前缀蕴含锥用于双曲生成式商品检索",
+    "summary": "用洛伦兹距离的残差量化构造语义ID，并以深度感知的双曲蕴含锥约束前缀树，在解码时用查询条件化的路径能量校准下一词logits。在三个公开数据集和一个工业数据集上，召回与排序指标均优于稀疏、稠密、双曲及生成式检索基线，但增益来自整体框架，各模块贡献仅由消融间接支持。",
+    "reason": "为生成式检索的语义ID前缀树引入几何约束与解码校准，对精排前的生成式召回有直接参考价值；但缺少线上A/B，工业数据仅离线评测。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 6,
+      "finding": "表2显示LoreGR在四个数据集的召回与排序指标上均优于全部基线，属离线对比实验，非线上A/B。"
+    },
+    "tags": [
+      "生成式检索",
+      "双曲几何",
+      "语义ID",
+      "约束解码",
+      "商品检索"
+    ],
+    "institutions": [
+      "University of Science and Technology of China",
+      "Meituan"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 9
   }
 }
