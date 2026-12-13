@@ -3892,5 +3892,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 34
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.16498v1": {
+    "id": "2612.16498",
+    "title": "Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation",
+    "abstract": "Utilizing LLMs to profile users has emerged as a promising paradigm for accurate recommendations. However, most existing methods rely on free-form profiling, which incurs massive computational cost and latency in both the training and inference phases. Specifically, exploring user profiles with reinforcement learning (RL) increases computational overhead across repeated rollouts, while the token-level autoregression of LLMs over millions of users further compounds these costs. Notably, we observe that user profiles summarized by LLMs are essentially \\emph{form-free} rather than semantic-free, they can be covered by a finite set of templates with cloze blanks. Motivated by this, we propose ClozeRec, a cloze-based personalized user profiling framework that enhances both effectiveness and efficiency across training and inference for recommendation. Specifically, our framework operates in two stages. First, we design an iterative process to distill a domain-aware template base from effective free-form profiles, comprehensively covering available profile attributes. Second, we use reinforcement learning to train a lightweight policy that selects a personalized subset of templates for downstream recommendation tasks. By exploiting the shared structure of template filling, we introduce a tree-attention rollout mechanism to accelerate training, as cloze-based templates share common prefixes across parallel profile generation while requiring shorter inputs. At inference, profiles are efficiently instantiated by populating the selected templates, avoiding costly autoregressive generation and its excessive high-bandwidth memory communication overhead. Extensive experiments on standard benchmarks demonstrate that ClozeRec not only drastically reduces computational cost but also outperforms state-of-the-art recommendation methods.",
+    "authors": [
+      "Hongren Wang",
+      "Tianjun Wei",
+      "Yingpeng Du",
+      "Jie Zhang"
+    ],
+    "published": "2026-12-10T10:23:44Z",
+    "url": "https://arxiv.org/abs/2612.16498v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.16498v1",
+    "explanation": {
+      "problem": "用大模型给每个用户写自然语言画像太贵，训练和上线都要逐字生成，想在不丢个性化的情况下把成本压下来。",
+      "method": "先用大模型生成自由画像，再蒸馏出少量固定画像维度，每个维度写成一句带空格的模板；对每个用户，用一个轻量策略从模板库中挑出个性化子集，只让冻结的大模型填槽位值；策略用下游排序器的排序质量作奖励做强化学习；训练时把同一用户的多个候选画像组织成前缀树，共享模板前缀只算一次。",
+      "application": "推测可把电商用户画像改为固定维度模板库加策略选维，槽位值离线预计算，线上只做选择与拼接，从而降低画像侧延迟与算力。",
+      "caveat": "仅在三个公开数据集的离线十候选排序上验证，无线上A/B，效率数字来自单卡小规模测量。"
+    },
+    "title_zh": "填空：面向个性化推荐的高效完形用户画像",
+    "summary": "将自由文本用户画像重构为从共享完形模板库中选择维度并填空，用GRPO训练轻量选择策略、以冻结LLM排序器NDCG为奖励，并用树注意力合并并行rollout的共享前缀。三个公开数据集上多数排序指标优于七种画像基线，训练与推理成本大幅下降。",
+    "reason": "把画像生成从逐token自回归改为模板选择加槽位填充，并用树注意力摊薄RL rollout成本，对LLM4Rec精排的画像侧开销有直接借鉴；但实验是离线小候选集排序，未验证线上A/B与大规模真实请求。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 5,
+      "finding": "离线对比实验中，ClozeRec在三个数据集、两种4B骨干上多数HR@3/NDCG指标领先七种画像基线，但HR@5在部分设置被PURE反超，且全部为离线十候选排序评测。"
+    },
+    "tags": [
+      "用户画像",
+      "完形模板",
+      "强化学习",
+      "LLM4Rec",
+      "推理效率"
+    ],
+    "institutions": [
+      "Nanyang Technological University, Singapore"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
