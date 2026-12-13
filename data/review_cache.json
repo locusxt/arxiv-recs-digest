@@ -4025,5 +4025,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 25
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.15128v1": {
+    "id": "2612.15128",
+    "title": "Learning-Free Attribute Hypergraphs for Relational Retrieval",
+    "abstract": "Graph neural networks (GNNs) are the default for relational retrieval, such as prior-art search and recommendation, but they need labeled training data and retraining whenever the data change. We study a learning-free alternative. Items are vertices of a hypergraph whose hyperedges are shared attribute values or interactions -- terms, classification codes, applicants, past citations, readers, tags, or visitors -- and candidates are ranked by simple scoring functions on this hypergraph: a weighted random walk with restart, its exact one-step transition, or BM25. Nothing is trained; a few settings are tuned, on validation queries where available. In three main experiments the best learning-free scorer matches or exceeds a GNN: on 164,075 Japanese patents it reaches the recall of a supervised GNN for cut-offs up to 100 once applicant, attorney, and IPC hyperedges are added; on Goodbooks book recommendation the one-step scorer exceeds LightGCN by 4.5 points of Recall@20 (95% CI 3.7-5.3); on Gowalla location recommendation it reaches 18.5%, comparable to the published LightGCN (18.3%). An in-depth analysis of PubMed citation recommendation delineates where the approach does not apply: for new papers connected to the corpus only through 500 vocabulary words, GraphSAGE leads by 7.2 points, and by 4.7 points even when new papers keep half of their citation links, although the best learning-free scorer then switches from BM25 to the random walk. Elsewhere, wherever all three scorers were compared, the one-step or BM25 scorer matched or beat the walk. Attribute hypergraphs are thus a practical learning-free basis when relevance is carried by shared relational structure.",
+    "authors": [
+      "Tsuyoshi Yamashita",
+      "Andrew Shin",
+      "Kunitake Kaneko"
+    ],
+    "published": "2026-12-09T15:13:14Z",
+    "url": "https://arxiv.org/abs/2612.15128v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.15128v1",
+    "explanation": {
+      "problem": "在没有标注数据、数据频繁变化时，能否不训练模型就做好基于关系的检索和推荐。",
+      "method": "把每个物品当作顶点，把共享的词、分类码、申请人、读者、访客等属性值或交互各建成一条超边，不同属性通过共享物品自然连通。查询时从用户历史或查询文档出发，用加权随机游走、精确一步转移或BM25在超图上给候选打分，少量参数在验证查询上选。输出带共享超边解释的排序列表。",
+      "application": "推测可用于新品或新属性频繁上线的场景做免训练召回基线，或用一步转移/BM25做可解释的相似物品召回，并与精排模型互补。",
+      "caveat": "每个领域仅一个数据集，GNN基线多为CPU小预算训练，冷启动内容场景明显不如GraphSAGE。"
+    },
+    "title_zh": "免学习的属性超图用于关系型检索",
+    "summary": "把物品作为顶点、共享属性值或交互作为超边，用加权重启随机游走、其精确一步转移或BM25直接打分，无需训练。在专利、Goodbooks、Gowalla三个主实验中最佳免学习打分器与GNN持平或更好，但PubMed冷启动引用推荐明显落后GraphSAGE。",
+    "reason": "对无标签或频繁新增属性的推荐场景，提供可解释、免训练的强基线，但需注意其依赖共享关系结构、冷启动内容场景失效。",
+    "score": 65,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 6,
+      "finding": "专利主实验中，加入申请人、代理人、IPC超边后，免学习游走在Recall@50均值36.9%接近GNN的37.1%，K≤100内持平，但K=150/200落后1.8/3.0点。"
+    },
+    "tags": [
+      "超图检索",
+      "免训练推荐",
+      "随机游走",
+      "BM25",
+      "冷启动"
+    ],
+    "institutions": [
+      "Keio University",
+      "Dai Nippon Printing Co., Ltd. (DNP)"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 14
   }
 }
