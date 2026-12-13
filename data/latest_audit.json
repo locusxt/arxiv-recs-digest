@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "candidates": [
     {
       "id": "2612.16045",
@@ -150,17 +150,6 @@
       ]
     },
     {
-      "id": "2612.16498",
-      "title": "Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation",
-      "abstract": "Utilizing LLMs to profile users has emerged as a promising paradigm for accurate recommendations. However, most existing methods rely on free-form profiling, which incurs massive computational cost and latency in both the training and inference phases. Specifically, exploring user profiles with reinforcement learning (RL) increases computational overhead across repeated rollouts, while the token-level autoregression of LLMs over millions of users further compounds these costs. Notably, we observe that user profiles summarized by LLMs are essentially \\emph{form-free} rather than semantic-free, they can be covered by a finite set of templates with cloze blanks. Motivated by this, we propose ClozeRec, a cloze-based personalized user profiling framework that enhances both effectiveness and efficiency across training and inference for recommendation. Specifically, our framework operates in two stages. First, we design an iterative process to distill a domain-aware template base from effective free-form profiles, comprehensively covering available profile attributes. Second, we use reinforcement learning to train a lightweight policy that selects a personalized subset of templates for downstream recommendation tasks. By exploiting the shared structure of template filling, we introduce a tree-attention rollout mechanism to accelerate training, as cloze-based templates share common prefixes across parallel profile generation while requiring shorter inputs. At inference, profiles are efficiently instantiated by populating the selected templates, avoiding costly autoregressive generation and its excessive high-bandwidth memory communication overhead. Extensive experiments on standard benchmarks demonstrate that ClozeRec not only drastically reduces computational cost but also outperforms state-of-the-art recommendation methods.",
-      "published": "2026-12-10T10:23:44Z",
-      "keyword_score": 22,
-      "topics": [
-        "recommendation",
-        "systems"
-      ]
-    },
-    {
       "id": "2612.16376",
       "title": "Jamming Utilization: An Evaluation Hazard in Learned Frequency-Hopping Receivers",
       "abstract": "Jamming utilization, which is deliberately treating a reactive jammer's emission as a favourable signal for frequency detection, is an established anti-jamming technique, and reported performance that is improving with jammer power is its known signature. We are showing that the same mechanism is arising unintentionally in a conventionally trained learned hop detector, and here it is not functioning as a technique but as an evaluation hazard, since it is silently inflating the metric by which the receiver gets judged. Our energy-pattern hop detector is reporting higher accuracy when a follower jammer is running (0.842) than when no jammer is present at all (0.712), and this is happening because the detector is reporting the slot carrying the most distinctive energy, which is the jammer's target, and it is getting scored correct exactly when the jammer happens to guess right. When we are restricting the evaluation to packets where the jammer targeted a decoy, so that agreeing with the jammer is guaranteed to be wrong, the same detector is finding the true hop on only 1.8% of packets, which is statistically indistinguishable from the 1.6% chance level of a 64-slot band. We are also showing that this signature reverses the apparent ranking between attacks, since the follower jammer, despite using less energy than a barrage jammer, is producing the stronger evaluation distortion, and we are recommending that any learned frequency-hopping receiver evaluated against a reactive jammer should report a decoy-conditioned control alongside raw accuracy.",
@@ -168,20 +157,6 @@
       "keyword_score": 4,
       "topics": [
         "ranking"
-      ]
-    },
-    {
-      "id": "2612.15929",
-      "title": "From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning for Scalable, Robust and Predictable Recommendation",
-      "abstract": "Industrial-scale recommendation systems commonly employ multi-stage ranking architectures, progressing from coarse retrieval to fine-grained scoring. However, as the candidate corpus expands, driven by automated creation and generative content, these systems face three compounding challenges: (1) Scalability, where candidate growth outpaces compute and latency budgets, forcing aggressive early-stage truncation that reduces ranking coverage and limits the marginal value of increased candidate diversity; (2) Sparsity, where growing cardinality fragments per-entity supervision, amplifying variance and weakening cold-start and long-tail generalization; and (3) Predictability, where the lack of explicit control over how heterogeneous signals are consumed can cause minor input or configuration perturbations to trigger disproportionate shifts in prediction and delivery outcomes, undermining system stability and user experience. In this paper, we propose Hierarchical Semantic Residual Learning (HSRL), a hierarchical semantic paradigm that systematically allocates model capacity across coarse-to-fine semantic tiers. Coarse tiers operate on stable semantic units with shared computation and aggregated supervision, producing robust and stable baseline predictions, while finer tiers apply lightweight residual refinements under explicit regularization to capture granularity and distinctions while bounding their influence on overall predictions. We tested HSRL in Meta's recommender system at retrieval and ranking stages, demonstrating significant gain across offline and online A/B experiments, together with enhanced scalability, stability and predictability under incremental updates. Although evaluated in the ads stack, HSRL is a general framework and can be applied broadly to large-scale recommendation and retrieval systems facing similar scaling, sparsity, and stability challenges.",
-      "published": "2026-12-10T00:22:57Z",
-      "keyword_score": 22,
-      "topics": [
-        "ranking",
-        "recommendation",
-        "retrieval",
-        "systems",
-        "training"
       ]
     },
     {
@@ -480,47 +455,6 @@
       "topics": [
         "recommendation"
       ]
-    },
-    {
-      "id": "2612.09812",
-      "title": "Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation",
-      "abstract": "Large language model (LLM) embeddings provide semantic information for items with sparse interaction histories, but improvements from LLM-enhanced cross-domain recommenders do not by themselves establish that transferable preferences have been learned. We examine the additional value of source-domain behavior when the LLM item embeddings are fixed. Our diagnostic framework covers item adapters, shared user embeddings, and mixed behavior sequences, using identity permutation, semantic permutation, inference-time source removal, auxiliary-only source training, and regularization replacement controls. For three Amazon domain pairs, LLM-enhanced models yield 7.85-10.40 percentage points over SASRec, delivering long-tail gains, whereas the additional gains of cross-domain models vary across tasks and comparison baselines. With multiple-comparison correction, no detectable effects emerge from user matching or source-domain semantic correspondence. Most of the point-estimate gain of cross-domain models over the LLM-enhanced baseline is reproduced by single-domain counterparts, but the CIs neither establish equivalence nor exclude meaningful transfer gains. Comparing cross-domain models with architecture-matched controls on Recall@10, the largest upper endpoint of the 95% CIs (2.86 percentage points) lies below the smallest lower endpoint of LLM-SA's gain over SASRec. Implementation choices produce changes comparable to the cross-domain increments. These findings motivate stronger baselines and diagnostic controls before attributing gains to cross-domain preference transfer.",
-      "published": "2026-12-06T15:23:31Z",
-      "keyword_score": 18,
-      "topics": [
-        "recommendation",
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2612.09496",
-      "title": "ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation",
-      "abstract": "Graph-based recommendation has become a fundamental paradigm of modern recommender systems with broad real-world applications. To improve recommendation capability, previous works have mainly focused on enriching user and item representations with LLM-derived semantic knowledge or retrieving compact personalized subgraphs. However, these existing works neglect two key factors, i.e., user heterogeneity and complementary information, which limit their effectiveness across users of varying activity levels and interaction densities. To address these limitations, we propose an Adaptive Dual-Path Evolution framework with Per-User Tuning for Graph-Based Recommendation, termed ADEPT. ADEPT consists of three novel and effective strategies. Specifically, we first design an Adaptive Granularity Subgraph Construction to learn user-specific subgraph granularities from coverage-based pseudo-labels. Then, a Dual-Path Graph Evolution with Contrastive Learning strategy is proposed to simultaneously preserve low-frequency collaborative commonality and high-frequency user-specific distinctions during subgraph propagation. Finally, we develop a Per-User Calibrated Multi-Signal Inference strategy to fuse structural, collaborative, and semantic scores with per-user calibration, making each signal's contribution adapt to the user's score distribution. Comprehensive experiments and comparisons are conducted across 3 benchmark datasets and 10 competitive baselines. The results demonstrate that ADEPT consistently outperforms these baselines on multiple metrics and achieves promising recommendation performance.",
-      "published": "2026-12-06T08:08:05Z",
-      "keyword_score": 17,
-      "topics": [
-        "recommendation",
-        "retrieval",
-        "training"
-      ]
-    },
-    {
-      "id": "2612.09419",
-      "title": "MUSS: Multi-Attribute Unlearning for Safe and Scalable Drug Recommendation",
-      "abstract": "Modern drug recommendation systems provide essential clinical support, but their reliance on sensitive Electronic Health Records (EHRs) introduces privacy risks that necessitate attribute unlearning. Unlike traditional domains, medical applications require attribute unlearning to maintain exceptionally high recommendation performance, as any degradation in accuracy potentially leads to fatal clinical accidents. This performance requirement is further complicated by the nature of EHR data, which contains multiple sensitive attributes that must be efficiently unlearned to ensure privacy. Therefore, two fundamental challenges arise: i) CH1: how to maintain the high recommendation performance, thereby preventing medical accidents and ensuring patient safety, and ii) CH2: how to achieve efficient multi-attribute unlearning, thereby scalably eliminating the privacy risks in EHR data.To address these challenges, we propose MUSS, a Multi-attribute Unlearning framework for Safe and Scalable drug recommendation, consisting of two stages. Stage I (Representation Decomposition) applies a score-aligned decomposition to patient embeddings, restricting updates to an orthogonal residual component while bounding score perturbations to provide theoretical control over recommendation utility. Stage II (Joint Defense) constructs a multi-attribute-aware HSIC metric that captures the joint dependence between multiple attributes and patient embeddings, allowing us to reduce their collective inferability from patient embeddings in a single step, thereby achieving efficient multi-attribute unlearning. Extensive experiments on two real-world datasets under this shared adapter protocol demonstrate the effectiveness of our framework.",
-      "published": "2026-12-06T05:46:05Z",
-      "keyword_score": 9,
-      "topics": [
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.09347",
-      "title": "Fine-Tuned or Just Prompted? Pitfalls in Evaluating Reasoning Compression for Small Language Models",
-      "abstract": "Does fine-tuning a small language model on shortened reasoning beat simply prompting the released model to be brief? We fine-tuned Phi-4-mini-reasoning, Qwen3.5-2B and SmolLM3-3B on 6,000 examples with either their original reasoning or a compressed rewrite, and compared them with the untouched models on 4,462 held-out questions under a plan recorded in advance. Under that plan it did not: models trained on the rewrite used fewer tokens per correct answer than models trained on the original reasoning, but no fine-tuned model qualified to replace the untouched model prompted to be concise. The larger lesson is how easily this comparison is mismeasured. Grader bias: a rule-based grader wrongly rejected up to 25% of one untouched model's answers and almost none of the fine-tuned models' answers, which favours training. Shared decode seeds: passing one seed value with every request shifted whole result sets by more than their confidence intervals. Blocked training order: ordering the training examples by source changed the answer length of two of the three models trained on the original reasoning, and with it the size of the token saving. After correcting for all three pitfalls, every pre-specified result still pointed the same way, but the sizes of several effects changed substantially. We recommend validating the grader against human labels, drawing an independent seed for each request, and shuffling the training order.",
-      "published": "2026-12-06T03:15:30Z",
-      "keyword_score": 0,
-      "topics": []
     },
     {
       "id": "2612.17312",
@@ -2669,104 +2603,6 @@
       ]
     },
     {
-      "id": "2612.09884",
-      "title": "Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval",
-      "abstract": "Generative Retrieval (GR) has emerged as a promising paradigm for large-scale search, retrieving items through autoregressively generated Semantic Identifiers (SIDs). While hyperbolic space has shown great potential in dense retrieval for capturing taxonomical hierarchies and power-law distributions, its integration into GR remains largely unexplored. Existing methods typically construct SIDs via Euclidean quantization, reducing the induced prefix tree to a discrete constraint structure where parent-child relations lack geometric constraints. Consequently, standard Trie-based decoding cannot dynamically guide path expansion by hierarchical consistency. To address these, we propose \\textbf{Lore}ntz Prefix Entailment Cones for Hyperbolic \\textbf{G}enerative Product \\textbf{R}etrieval (\\textbf{LoreGR}). LoreGR first constructs SIDs using a Lorentz residual quantizer under hyperbolic distance. To preserve the tree taxonomy, we parameterize prefix nodes using depth-aware radial bands on the Lorentz manifold, modeling them as transitive hyperbolic entailment cones optimized via a pairwise structural loss. During inference, we align the final-layer decoder hidden states with geodesic prefix paths in the Lorentz tangent space to dynamically calibrate next-token logits before beam expansion. Extensive experiments on three public datasets and one proprietary industrial dataset demonstrate the effectiveness of our proposed framework.",
-      "published": "2026-12-06T17:07:19Z",
-      "keyword_score": 22,
-      "topics": [
-        "llm4rec",
-        "ranking",
-        "retrieval",
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2612.09862",
-      "title": "CHASE: Conformal Heuristic Search for Multi-hop Evidence Retrieval on Knowledge Graphs",
-      "abstract": "We study bounded-hop evidence retrieval on knowledge graphs, where a system returns answer entities with evidence walks and aims for the set to contain at least one correct answer with probability at least $1-α$. Graph search prunes branches irreversibly: local per-hop calibration can accumulate errors, while post-hoc conformal filtering after a fixed beam is capped by beam recall. We introduce CHASE, a conformal heuristic search method whose question-level nonconformity score is the smallest pruning threshold at which search reaches a gold answer. For a state-based scorer, this score is computed exactly by a bottleneck dynamic program over graph states, enabling calibrated pruning inside search with one exchangeable score per question. The guarantee is standard marginal split-conformal coverage under exchangeability, but it cannot exceed the $H$-hop reachability ceiling and abstains when the requested level is not certifiable. On WebQSP, CWQ, and BioHopR with $H=2$, exchangeable re-split coverage tracks the target within 0.5 percentage points above the Hit@1 floor. Same-scorer comparisons isolate set construction: every statistically significant comparison against UaG-style variants and wide CPR-style beams favors CHASE, while narrow beams trade smaller sets for a hard recall cap. Sets can grow near the reachability ceiling, e.g., CWQ at an 80% target. Conformal training reduces APSS by 20-59%, and pruned search exactly matches unpruned DP output while visiting 3-27x fewer DP states with zero LLM calls.",
-      "published": "2026-12-06T16:37:03Z",
-      "keyword_score": 21,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.09781",
-      "title": "Past the Plateau: Offline Optimization of Already-Strong Prompts",
-      "abstract": "A recurring situation in production NLP is a prompt that is already strong, written by domain experts and hardened through search-based optimizers until further manual effort stops paying off. We present an empirical study of late-stage prompt optimization, asking whether a lightweight, offline-trained model can extract additional gains from an already-strong prompt cheaply enough to be practical. We study this on two public benchmarks (GSM8K, IFBench), using public data, task-standard metrics, and a specified train/validation/test protocol, and validate it on a proprietary legal citation-verification task derived from a deployed product workflow and an expert-refined prompt, for which we report relative gains only. We find that (i) measurable gains remain past the plateau, including on top of a strong search optimizer it composes with; (ii) the gains come from systematic, bidirectional calibration rather than blunt strictness, and require a learned preference model, since naively sampling and selecting variants does not suffice in the near-ceiling regime; and (iii) how much it helps depends on how much headroom remains, an empirical pattern that can help indicate when to apply it. The method is inexpensive to apply within a task/prompt family: after a one-time offline data-construction and training cost, it produces a candidate static prompt in a single reformulator pass, with no live search loop. This makes it feasible for the late-stage problem rather than cheaper than search at the same task.",
-      "published": "2026-12-06T14:50:14Z",
-      "keyword_score": 3,
-      "topics": [
-        "search"
-      ]
-    },
-    {
-      "id": "2612.09747",
-      "title": "Omni2Vec: From Omni-Modal Language Models to Unified Embeddings",
-      "abstract": "Recent advances in omni-modal large language models (Omni LLMs) offer unprecedented opportunities for learning unified representations across text, images, videos, and audio. However, how to effectively transfer their capabilities into general-purpose embedding models remains underexplored. We introduce Omni2Vec, the first fully open framework for transforming Omni LLMs into unified embedding models for any-to-any multimodal retrieval. Our training recipe combines balanced data exposure, source-homogeneous batching, and multi-positive contrastive learning to accommodate heterogeneous retrieval tasks. Using approximately three million training exposures exclusively from public datasets, Omni2Vec achieves an overall score of 54.7 across 190 tasks on MMEB-V3, outperforming all baselines in our public-data and comparable-scale evaluation. Through systematic experiments, we characterize the interplay between data and model scaling and identify effective strategies for training omni-modal embeddings, including KL distillation, which yields a 3.27-point improvement on video tasks under a matched training budget. Comparisons with models trained on substantially larger corpora suggest considerable potential for further scaling. Beyond semantic alignment, we demonstrate that target-modality preferences can be effectively controlled through lightweight query calibration without modifying the encoder or candidate index. We release the complete training and evaluation pipeline, including data construction recipes, training data, training logs, intermediate checkpoints, model weights, and comprehensive evaluation results, providing a fully reproducible foundation for future research on omni-modal embeddings. Code and models are available at https://github.com/EIT-NLP/Omni2Vec",
-      "published": "2026-12-06T14:10:29Z",
-      "keyword_score": 10,
-      "topics": [
-        "retrieval",
-        "search",
-        "systems",
-        "training"
-      ]
-    },
-    {
-      "id": "2612.09736",
-      "title": "CRISP: Coarse-to-Fine Refinement with Informative Global Semantic Profiling for Topic Dilution",
-      "abstract": "When large language models (LLMs) generate topic labels in standard pipelines, each label is produced in isolation from the rest of the document collection. We show that this lack of global context leads to Topic Dilution: labels that are semantically valid but systematically too broad to differentiate between clusters. We trace this failure to a dual deficiency: contextual isolation deprives the LLM of cross-cluster awareness, while unfiltered intra-cluster noise obscures each cluster's distinctive identity. We propose CRISP, a training-free coarse-to-fine framework that first constructs a discriminative profile of the entire document space and then uses this profile to steer fine-grained per-cluster label generation, supplying the cross-cluster awareness absent from standard pipelines. We further introduce Semantic Entropy ($H_{\\mathrm{sem}}$), a metric that captures over-generalization where conventional co-occurrence measures fail. On standard benchmarks, CRISP reduces semantic entropy to within 0.01 entropy units of embedding-based discriminability on all three benchmarks and lifts label-driven document retrieval P@5 from 0.37 to 0.71. On 20 Newsgroups, CRISP-All achieves a zero-shot classification Macro-F1 of 44.3%, compared with 33.8% for TopicGPT.",
-      "published": "2026-12-06T13:59:53Z",
-      "keyword_score": 3,
-      "topics": [
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2612.09706",
-      "title": "Automated Data Collection and Registration System for Politically Exposed Persons: A Solution for Financial Innovation",
-      "abstract": "Politically exposed person (PEP) screening remains hampered by fragmented, unstructured, and fast-changing public information. Existing solutions are either proprietary and opaque or narrowly scoped scrapers that lack auditability and consistent quality controls. We present an end-to-end, provenance-aware system that automatically acquires, validates, normalizes, and stores PEP profiles from publicly accessible web sources. The system introduces (i) a jurisdiction-agnostic PEP schema that models offices, terms, affiliations, and close-associate relationships with temporal scope and source provenance; (ii) a modular extraction pipeline for heterogeneous websites; and (iii) cross-source verification and entity resolution to reconcile noisy, multilingual signals into a single profile. Beyond basic identity, the pipeline aggregates photographs, biographical details, and contextual metadata and packages an evidence bundle (URLs, timestamps, snapshots) to support audit and explainability. We evaluate coverage, precision, timeliness, and cost at scale against public baselines and official rosters, and we discuss deployment trade-offs, legal/ethical safeguards, and failure modes. The results show a transparent, auditable alternative to black-box lists and demonstrate practical applicability to AML operations.",
-      "published": "2026-12-06T13:13:06Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2612.09466",
-      "title": "WikiSetRisk: Bounded Graph-Conditioned Evidence-Set Retrieval for LLM-Compiled Wikis",
-      "abstract": "LLM-compiled Wikis turn source collections into linked pages that retrieval agents can navigate. Under a hard read budget, however, the agent must choose jointly sufficient pages before seeing their contents: one missing bridge can break multi-hop reasoning, while exposing graph structure on every query adds cost. This creates a pre-read action-allocation problem between never and always using the graph. To address this allocation problem, we present WikiSetRisk, a no-training controller that makes graph-conditioned retrieval a selective, bounded second-stage action. It first selects a joint evidence set from an anonymous page directory, then uses a gold-free structural opportunity score to permit at most one graph-aware proposal. A constraint-checked acceptance rule adopts the proposal only when it is valid and has greater induced-edge support. On 350 prospectively frozen, question-organized and query-withheld MuSiQue artifacts, WikiSetRisk improves Page Complete@5 over the primary policy by 4.57 points (95% CI [2.00,7.43]), with the direction preserved by source-span and blind human-verified audits. A dated-snapshot mechanism bank isolates a 4.29-point gain from graph input over matched-call no-link self-refinement ([2.00,6.86]). The graph-specific effect remains positive across frozen candidate orders (+3.05 points pooled) and controlled expansion from 20 to 200 candidates (+6.04 points pooled). The controller uses 32.4% fewer tokens than always refining, while HotpotQA and DeepSeek-V4-Pro preserve the retrieval direction. Together, these results establish one bounded graph-conditioned retrieval action as an effective and auditable strategy for complete evidence-set acquisition in the controlled pre-read layer of LLM-compiled Wikis.",
-      "published": "2026-12-06T07:03:30Z",
-      "keyword_score": 12,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.09438",
-      "title": "Forensic Localization in LLM Multi-Agent Systems",
-      "abstract": "LLM-based multi-agent systems extend single agents with role specialization and inter-agent communication, but they also expand the attack surface: an attacker can compromise an externally writable module of one agent, and the malicious payload may propagate across communication hops before some downstream agent invokes an attacker-chosen tool. Existing defenses against such attacks can often be circumvented by stronger or adaptive attacks, which motivates a complementary forensic capability that traces an incorrect tool invocation back to its root cause. We formulate this task as three-level forensic localization, where the goal is to jointly identify the source agent that the attacker compromises, the specific module of this agent that is exploited, and the exact units inside this module carrying the malicious payload. To enable systematic evaluation, we construct MAFL-Bench, the first forensic localization benchmark for LLM-based multi-agent systems, which spans three application scenarios, four communication structures, and twelve attack instances, with 21,200 interaction logs annotated at the agent, module, and unit levels. We further propose MATracer, a black-box forensic framework that resolves the three-level attribution through a coarse-to-fine cascade driven by log-likelihood queries on a proxy LLM, progressively localizing the source agent, the compromised module, and the contaminated units. Extensive experiments show that MATracer accurately localizes the attack across diverse multi-agent settings, outperforms ten baselines on nearly every configuration and attack, and remains robust under adaptive attacks. Our code and data are available at https://github.com/kalis757/MAFL-Bench.",
-      "published": "2026-12-06T06:19:01Z",
-      "keyword_score": 3,
-      "topics": [
-        "search"
-      ]
-    },
-    {
-      "id": "2612.09422",
-      "title": "EduRAG: A Retrieval-Augmented Chatbot for Open Educational Resource Discovery",
-      "abstract": "The increasing accessibility of open educational resources (OER) has posed new obstacles for the efficient identification of pertinent learning materials due to the fragmented nature of digital repositories. Based on a grant-supported research project at Towson University, this article presents EduRAG, a research-driven chatbot built on Retrieval-Augmented Generation (RAG), designed to enhance access to open textbooks and educational materials. Unlike standard generative models, this open textbook chatbot combines semantic retrieval with large language model (LLM) development to deliver contextually relevant, grounded responses to academic inquiries. To ensure technical transparency and reproducibility, metadata for 15,225 textbooks was gathered from various OER repositories, including the Open Textbook Library, OASIS, and MERLOT, and subsequently indexed utilizing a FAISS vector database with sentence transformer embeddings. The open textbook chatbot employs a locally hosted Llama 3.1 model to produce replies derived from acquired contextual information, mitigating the risk of AI hallucinations. The experimental assessment of relevant academic queries yielded an average response delay of 7.85 seconds and semantic similarity score of 0.56. The model was adapted by following the librarian-curated reference service standards. The findings demonstrate that this method significantly enhances the accessibility and discoverability of open textbooks via structured conversational engagement, providing a proof of concept of a scalable framework for intelligent educational assistants and AI-powered library reference support.",
-      "published": "2026-12-06T05:49:16Z",
-      "keyword_score": 12,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
       "id": "2612.16191",
       "title": "HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms",
       "abstract": "Customer lifetime value (LTV) prediction over multiple time horizons is crucial for optimizing long-term user engagement and marketing strategies. However, existing LTV solutions typically rely on a limited number of static experts and treat different horizons as independent prediction tasks. Such approaches fall short in ride-hailing platforms due to two critical challenges: (i) diverse and heterogeneous user behaviors that exhibit a severe alignment mismatch with their LTVs (where similar behaviors can result in vastly different LTVs, and vice versa), and (ii) the difficulty of jointly modeling multiple horizons whose different value scales and distributions create optimization trade-offs. To address these challenges, we propose HydraLTV, a novel heterogeneous behavior-conditioned diffusion framework for multi-horizon LTV prediction. Specifically, we design a heterogeneous context encoder that aligns intra-user cross-grained behaviors with inter-user similarities to learn unified user representations. Furthermore, we develop a hurdle-gated increment diffusion head that models multi-horizon LTV as a monotonic trajectory of non-negative increments, accurately characterizing the LTV distribution at each horizon while capturing cross-horizon dependencies. Extensive evaluation on two real-world datasets demonstrates that HydraLTV overall outperforms state-of-the-art baselines across all horizons, achieving an average reduction of 4.1% in Normalized Mean Absolute Error (NMAE) over the strongest baseline.",
@@ -2797,14 +2633,10 @@
     "2612.10866",
     "2612.14174",
     "2612.14249",
-    "2612.16498",
-    "2612.15929",
     "2612.13931",
-    "2612.09884",
     "2612.17228",
     "2612.16923",
     "2612.15449",
-    "2612.09862",
     "2612.17026",
     "2612.15364",
     "2612.14246",
@@ -2816,7 +2648,6 @@
     "2612.16540",
     "2612.14092",
     "2612.12286",
-    "2612.09812",
     "2612.16984",
     "2612.16045",
     "2612.14821",
@@ -2824,7 +2655,6 @@
     "2612.14093",
     "2612.13986",
     "2612.12984",
-    "2612.09496",
     "2612.12901",
     "2612.11688",
     "2612.11277",
@@ -2842,15 +2672,31 @@
     "2612.16907",
     "2612.12932",
     "2612.12929",
+    "2612.11526",
+    "2612.17347",
+    "2612.16738",
+    "2612.16555",
+    "2612.15137",
     "2612.15411",
     "2612.11286",
     "2612.14101",
+    "2612.15097",
     "2612.15085",
     "2612.11107",
     "2612.13859",
     "2612.13629"
   ],
   "reviews": [
+    {
+      "id": "2612.10205",
+      "status": "error",
+      "error": "Review failed after retry: Evidence excerpt absent from cited page"
+    },
+    {
+      "id": "2612.11107",
+      "status": "error",
+      "error": "Review failed after retry: Evidence excerpt absent from cited page"
+    },
     {
       "id": "2612.16191",
       "cached": true,
@@ -2859,11 +2705,11 @@
       "reason": "多时间窗LTV的增量分解与门控扩散思路可迁移到电商用户价值建模，但仅有离线数据、无线上A/B验证。"
     },
     {
-      "id": "2612.15929",
-      "cached": true,
+      "id": "2612.16576",
+      "cached": false,
       "status": "eligible",
-      "score": 73,
-      "reason": "为精排与检索提供“粗语义锚定+有界残差”的稳定可预测建模思路，但证据限于Meta广告栈的聚合相对指标。"
+      "score": 60,
+      "reason": "其假设分层与谱系记忆思路可迁移到精排模型迭代，但证据限于离线基准和一次生产描述，无线上A/B。"
     },
     {
       "id": "2612.14174",
@@ -2878,27 +2724,15 @@
       "error": "Review failed after retry: Evidence excerpt absent from cited page"
     },
     {
-      "id": "2612.09884",
-      "cached": true,
-      "status": "eligible",
-      "score": 73,
-      "reason": "为生成式检索的语义ID前缀树引入几何约束与解码校准，对精排前的生成式召回有直接参考价值；但缺少线上A/B，工业数据仅离线评测。"
-    },
-    {
-      "id": "2612.16498",
+      "id": "2612.15128",
       "cached": false,
       "status": "eligible",
-      "score": 73,
-      "reason": "把画像生成从逐token自回归改为模板选择加槽位填充，并用树注意力摊薄RL rollout成本，对LLM4Rec精排的画像侧开销有直接借鉴；但实验是离线小候选集排序，未验证线上A/B与大规模真实请求。"
-    },
-    {
-      "id": "2612.10205",
-      "status": "error",
-      "error": "Review failed after retry: Evidence excerpt absent from cited page"
+      "score": 65,
+      "reason": "对无标签或频繁新增属性的推荐场景，提供可解释、免训练的强基线，但需注意其依赖共享关系结构、冷启动内容场景失效。"
     },
     {
       "id": "2612.14239",
-      "cached": false,
+      "cached": true,
       "status": "eligible",
       "score": 67,
       "reason": "单次前向的检索加排序与异步教师蒸馏可迁移到精排候选打分，但证据限于文本分类与段落重排，无电商点击或转化实验。"
@@ -2907,85 +2741,85 @@
   "abstract_candidates": [
     {
       "id": "2612.16191",
-      "score": 88
-    },
-    {
-      "id": "2612.14174",
-      "score": 85
-    },
-    {
-      "id": "2612.16498",
-      "score": 78
-    },
-    {
-      "id": "2612.15929",
-      "score": 88
-    },
-    {
-      "id": "2612.09884",
-      "score": 80
-    },
-    {
-      "id": "2612.14239",
-      "score": 76
-    },
-    {
-      "id": "2612.12107",
-      "score": 72
-    },
-    {
-      "id": "2612.11277",
       "score": 82
     },
     {
-      "id": "2612.16576",
+      "id": "2612.15128",
       "score": 72
     },
     {
-      "id": "2612.10205",
+      "id": "2612.14174",
       "score": 78
     },
     {
-      "id": "2612.15411",
+      "id": "2612.14239",
       "score": 70
     },
     {
+      "id": "2612.12107",
+      "score": 62
+    },
+    {
+      "id": "2612.14092",
+      "score": 66
+    },
+    {
+      "id": "2612.16984",
+      "score": 62
+    },
+    {
+      "id": "2612.11277",
+      "score": 74
+    },
+    {
+      "id": "2612.16576",
+      "score": 80
+    },
+    {
+      "id": "2612.10205",
+      "score": 88
+    },
+    {
+      "id": "2612.15411",
+      "score": 68
+    },
+    {
       "id": "2612.11107",
-      "score": 76
+      "score": 86
     }
   ],
   "shortlist": [
     {
+      "id": "2612.10205",
+      "score": 88
+    },
+    {
+      "id": "2612.11107",
+      "score": 86
+    },
+    {
       "id": "2612.16191",
-      "score": 88
-    },
-    {
-      "id": "2612.15929",
-      "score": 88
-    },
-    {
-      "id": "2612.14174",
-      "score": 85
-    },
-    {
-      "id": "2612.11277",
       "score": 82
     },
     {
-      "id": "2612.09884",
+      "id": "2612.16576",
       "score": 80
     },
     {
-      "id": "2612.16498",
+      "id": "2612.14174",
       "score": 78
     },
     {
-      "id": "2612.10205",
-      "score": 78
+      "id": "2612.11277",
+      "score": 74
+    },
+    {
+      "id": "2612.15128",
+      "score": 72
     },
     {
       "id": "2612.14239",
-      "score": 76
+      "score": 70
     }
   ],
   "eligible": [
@@ -3000,14 +2834,14 @@
       "score": 60
     },
     {
-      "id": "2612.15929",
+      "id": "2612.16576",
       "rubric": {
-        "fit": 4,
+        "fit": 3,
         "evidence": 3,
-        "action": 4
+        "action": 3
       },
-      "primary_topic": "ranking",
-      "score": 73
+      "primary_topic": "llm4rec",
+      "score": 60
     },
     {
       "id": "2612.14174",
@@ -3020,24 +2854,14 @@
       "score": 68
     },
     {
-      "id": "2612.09884",
+      "id": "2612.15128",
       "rubric": {
-        "fit": 4,
+        "fit": 3,
         "evidence": 3,
         "action": 4
       },
       "primary_topic": "retrieval",
-      "score": 73
-    },
-    {
-      "id": "2612.16498",
-      "rubric": {
-        "fit": 4,
-        "evidence": 3,
-        "action": 4
-      },
-      "primary_topic": "llm4rec",
-      "score": 73
+      "score": 65
     },
     {
       "id": "2612.14239",
@@ -3051,8 +2875,6 @@
     }
   ],
   "recent_topics": [
-    "recommendation",
-    "llm4rec",
     "reranking",
     "retrieval",
     "llm4rec",
@@ -3070,11 +2892,14 @@
     "value",
     "search",
     "reranking",
-    "calibration"
+    "calibration",
+    "llm4rec",
+    "retrieval",
+    "ranking"
   ],
   "selected": [
-    "2612.16498",
-    "2612.09884",
-    "2612.15929"
+    "2612.14174",
+    "2612.15128",
+    "2612.14239"
   ]
 }
