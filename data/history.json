@@ -4690,6 +4690,215 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-13",
+      "candidates": 270,
+      "papers": [
+        {
+          "id": "2612.16498",
+          "title": "Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation",
+          "abstract": "Utilizing LLMs to profile users has emerged as a promising paradigm for accurate recommendations. However, most existing methods rely on free-form profiling, which incurs massive computational cost and latency in both the training and inference phases. Specifically, exploring user profiles with reinforcement learning (RL) increases computational overhead across repeated rollouts, while the token-level autoregression of LLMs over millions of users further compounds these costs. Notably, we observe that user profiles summarized by LLMs are essentially \\emph{form-free} rather than semantic-free, they can be covered by a finite set of templates with cloze blanks. Motivated by this, we propose ClozeRec, a cloze-based personalized user profiling framework that enhances both effectiveness and efficiency across training and inference for recommendation. Specifically, our framework operates in two stages. First, we design an iterative process to distill a domain-aware template base from effective free-form profiles, comprehensively covering available profile attributes. Second, we use reinforcement learning to train a lightweight policy that selects a personalized subset of templates for downstream recommendation tasks. By exploiting the shared structure of template filling, we introduce a tree-attention rollout mechanism to accelerate training, as cloze-based templates share common prefixes across parallel profile generation while requiring shorter inputs. At inference, profiles are efficiently instantiated by populating the selected templates, avoiding costly autoregressive generation and its excessive high-bandwidth memory communication overhead. Extensive experiments on standard benchmarks demonstrate that ClozeRec not only drastically reduces computational cost but also outperforms state-of-the-art recommendation methods.",
+          "authors": [
+            "Hongren Wang",
+            "Tianjun Wei",
+            "Yingpeng Du",
+            "Jie Zhang"
+          ],
+          "published": "2026-12-10T10:23:44Z",
+          "url": "https://arxiv.org/abs/2612.16498v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.16498v1",
+          "explanation": {
+            "problem": "用大模型给每个用户写自然语言画像太贵，训练和上线都要逐字生成，想在不丢个性化的情况下把成本压下来。",
+            "method": "先用大模型生成自由画像，再蒸馏出少量固定画像维度，每个维度写成一句带空格的模板；对每个用户，用一个轻量策略从模板库中挑出个性化子集，只让冻结的大模型填槽位值；策略用下游排序器的排序质量作奖励做强化学习；训练时把同一用户的多个候选画像组织成前缀树，共享模板前缀只算一次。",
+            "application": "推测可把电商用户画像改为固定维度模板库加策略选维，槽位值离线预计算，线上只做选择与拼接，从而降低画像侧延迟与算力。",
+            "caveat": "仅在三个公开数据集的离线十候选排序上验证，无线上A/B，效率数字来自单卡小规模测量。"
+          },
+          "title_zh": "填空：面向个性化推荐的高效完形用户画像",
+          "summary": "将自由文本用户画像重构为从共享完形模板库中选择维度并填空，用GRPO训练轻量选择策略、以冻结LLM排序器NDCG为奖励，并用树注意力合并并行rollout的共享前缀。三个公开数据集上多数排序指标优于七种画像基线，训练与推理成本大幅下降。",
+          "reason": "把画像生成从逐token自回归改为模板选择加槽位填充，并用树注意力摊薄RL rollout成本，对LLM4Rec精排的画像侧开销有直接借鉴；但实验是离线小候选集排序，未验证线上A/B与大规模真实请求。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 5,
+            "finding": "离线对比实验中，ClozeRec在三个数据集、两种4B骨干上多数HR@3/NDCG指标领先七种画像基线，但HR@5在部分设置被PURE反超，且全部为离线十候选排序评测。"
+          },
+          "tags": [
+            "用户画像",
+            "完形模板",
+            "强化学习",
+            "LLM4Rec",
+            "推理效率"
+          ],
+          "institutions": [
+            "Nanyang Technological University, Singapore"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        },
+        {
+          "id": "2612.09884",
+          "title": "Lorentz Prefix Entailment Cones for Hyperbolic Generative Product Retrieval",
+          "abstract": "Generative Retrieval (GR) has emerged as a promising paradigm for large-scale search, retrieving items through autoregressively generated Semantic Identifiers (SIDs). While hyperbolic space has shown great potential in dense retrieval for capturing taxonomical hierarchies and power-law distributions, its integration into GR remains largely unexplored. Existing methods typically construct SIDs via Euclidean quantization, reducing the induced prefix tree to a discrete constraint structure where parent-child relations lack geometric constraints. Consequently, standard Trie-based decoding cannot dynamically guide path expansion by hierarchical consistency. To address these, we propose \\textbf{Lore}ntz Prefix Entailment Cones for Hyperbolic \\textbf{G}enerative Product \\textbf{R}etrieval (\\textbf{LoreGR}). LoreGR first constructs SIDs using a Lorentz residual quantizer under hyperbolic distance. To preserve the tree taxonomy, we parameterize prefix nodes using depth-aware radial bands on the Lorentz manifold, modeling them as transitive hyperbolic entailment cones optimized via a pairwise structural loss. During inference, we align the final-layer decoder hidden states with geodesic prefix paths in the Lorentz tangent space to dynamically calibrate next-token logits before beam expansion. Extensive experiments on three public datasets and one proprietary industrial dataset demonstrate the effectiveness of our proposed framework.",
+          "authors": [
+            "Gaoming Zhang",
+            "Angqing Jiang",
+            "Liyuan Kong",
+            "Jianchun Song",
+            "Yuan Zhan",
+            "Wei Lin",
+            "Defu Lian"
+          ],
+          "published": "2026-12-06T17:07:19Z",
+          "url": "https://arxiv.org/abs/2612.09884v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.09884v1",
+          "explanation": {
+            "problem": "生成式检索的语义ID前缀树只是离散查表结构，父子层级没有几何约束，解码时也无法按层级一致性引导路径扩展。",
+            "method": "先用双曲距离做残差量化，把商品编码成多层语义ID，并加正则让码本使用更均衡；再把每个前缀节点放在洛伦兹流形上按深度分层的半径带内，用蕴含锥和成对结构损失让子前缀落在父锥内、非后代被推开；解码时把解码器隐状态投影到父节点切空间，计算与候选子节点的路径能量，在Trie合法候选上软校准下一词概率后再做束搜索。",
+            "application": "推测可把该锥约束与路径能量校准迁移到电商生成式召回的语义ID解码，用于缓解长尾与冷启商品的层级混淆；需在自有数据上单独验证校准模块的增量。",
+            "caveat": "仅有离线数据集对比与消融，无线上A/B，端到端增益未按模块单独归因。"
+          },
+          "title_zh": "洛伦兹前缀蕴含锥用于双曲生成式商品检索",
+          "summary": "用洛伦兹距离的残差量化构造语义ID，并以深度感知的双曲蕴含锥约束前缀树，在解码时用查询条件化的路径能量校准下一词logits。在三个公开数据集和一个工业数据集上，召回与排序指标均优于稀疏、稠密、双曲及生成式检索基线，但增益来自整体框架，各模块贡献仅由消融间接支持。",
+          "reason": "为生成式检索的语义ID前缀树引入几何约束与解码校准，对精排前的生成式召回有直接参考价值；但缺少线上A/B，工业数据仅离线评测。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 6,
+            "finding": "表2显示LoreGR在四个数据集的召回与排序指标上均优于全部基线，属离线对比实验，非线上A/B。"
+          },
+          "tags": [
+            "生成式检索",
+            "双曲几何",
+            "语义ID",
+            "约束解码",
+            "商品检索"
+          ],
+          "institutions": [
+            "University of Science and Technology of China",
+            "Meituan"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 9
+        },
+        {
+          "id": "2612.15929",
+          "title": "From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning for Scalable, Robust and Predictable Recommendation",
+          "abstract": "Industrial-scale recommendation systems commonly employ multi-stage ranking architectures, progressing from coarse retrieval to fine-grained scoring. However, as the candidate corpus expands, driven by automated creation and generative content, these systems face three compounding challenges: (1) Scalability, where candidate growth outpaces compute and latency budgets, forcing aggressive early-stage truncation that reduces ranking coverage and limits the marginal value of increased candidate diversity; (2) Sparsity, where growing cardinality fragments per-entity supervision, amplifying variance and weakening cold-start and long-tail generalization; and (3) Predictability, where the lack of explicit control over how heterogeneous signals are consumed can cause minor input or configuration perturbations to trigger disproportionate shifts in prediction and delivery outcomes, undermining system stability and user experience. In this paper, we propose Hierarchical Semantic Residual Learning (HSRL), a hierarchical semantic paradigm that systematically allocates model capacity across coarse-to-fine semantic tiers. Coarse tiers operate on stable semantic units with shared computation and aggregated supervision, producing robust and stable baseline predictions, while finer tiers apply lightweight residual refinements under explicit regularization to capture granularity and distinctions while bounding their influence on overall predictions. We tested HSRL in Meta's recommender system at retrieval and ranking stages, demonstrating significant gain across offline and online A/B experiments, together with enhanced scalability, stability and predictability under incremental updates. Although evaluated in the ads stack, HSRL is a general framework and can be applied broadly to large-scale recommendation and retrieval systems facing similar scaling, sparsity, and stability challenges.",
+          "authors": [
+            "Yue Zhang",
+            "Jingyi Guan",
+            "Fei Jia",
+            "Hangjun Xu",
+            "Yucheng Liu",
+            "Vinodh Kumar Sunkara",
+            "Parsa Saadatpanah",
+            "Vijay Pappu"
+          ],
+          "published": "2026-12-10T00:22:57Z",
+          "url": "https://arxiv.org/abs/2612.15929v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.15929v1",
+          "explanation": {
+            "problem": "候选物品爆炸、单物品反馈稀疏、原始ID漂移，导致模型难扩展、长尾不稳、预测对微小输入扰动过于敏感。",
+            "method": "先把物品按业务或内容语义组织成由粗到细的层级；粗层用高容量模型在共享语义单元上给出稳定基线分，细层用轻量模型只学习相对粗层的残差修正；再用分层信号正则限制易变ID特征只作用于细层，并用语义聚类共享计算；最终按权重融合各层得分。",
+            "application": "推测可把商品类目/内容语义ID作为粗层锚点、细粒度商品与实时行为作残差层，并复用A/A方差指标评估扰动稳定性。",
+            "caveat": "仅Meta广告栈的聚合相对指标，无跨范式对比与完整消融，收益不能逐模块归因。"
+          },
+          "title_zh": "从稳定语义到细粒度信号：面向可扩展、鲁棒且可预测推荐的分层语义残差学习",
+          "summary": "提出HSRL，把物品组织成由粗到细的语义层级，粗层提供稳定语义锚点，细层用轻量残差在分层信号正则下做有界修正，并在Meta广告检索与排序栈验证。离线NE与召回有增益，在线A/B检索topline提升0.33%（pretest）和0.4%（backtest），创意排序提升0.16%，混合语义聚类在同等预算下减少24%簇数、降低14% GPU；但仅报告聚合相对值，未做跨范式对比。",
+          "reason": "为精排与检索提供“粗语义锚定+有界残差”的稳定可预测建模思路，但证据限于Meta广告栈的聚合相对指标。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 7,
+            "finding": "离线消融显示辅助分层残差设计取得最佳NE与召回，且粗层权重越大A/A方差下降越多，但均为相对基线的聚合指标。"
+          },
+          "tags": [
+            "分层语义",
+            "残差学习",
+            "检索排序",
+            "稳定性",
+            "语义聚类"
+          ],
+          "institutions": [
+            "Meta Platform Inc."
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 9
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 9,
+          "prompt_tokens": 269705,
+          "completion_tokens": 4707,
+          "total_tokens": 274412,
+          "prompt_cache_hit_tokens": 164480,
+          "prompt_cache_miss_tokens": 105225,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.69"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.69"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 269705,
+        "completion_tokens": 4707,
+        "total_tokens": 274412,
+        "prompt_cache_hit_tokens": 164480,
+        "prompt_cache_miss_tokens": 105225,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.69"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.69"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -4751,6 +4960,7 @@
     "2612.04890",
     "2612.08491",
     "2612.08653",
+    "2612.09884",
     "2612.10396",
     "2612.11153",
     "2612.12810",
@@ -4759,7 +4969,9 @@
     "2612.13650",
     "2612.13864",
     "2612.15876",
+    "2612.15929",
     "2612.16098",
+    "2612.16498",
     "2612.16518"
   ],
   "recommended_titles": [
@@ -4782,9 +4994,11 @@
     "dorerankingweightsselectedoninteractionlogsrespectanaccuracybudgetevidencefromkuairec",
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "efficientbusinesscontrollableautoregressivererankingforindustrialrecommendation",
+    "fillintheblanksefficientclozebaseduserprofilingforpersonalizedrecommendation",
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
+    "fromstablesemanticstofinegrainedsignalshierarchicalsemanticresiduallearningforscalablerobustandpredictablerecommendation",
     "gramrrgenerativerationalealignmentformultiintentretrievalandrankinginecommercesearch",
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
     "hierarchicalconditionaltransitionmemoryforgenerativerecommendation",
@@ -4796,6 +5010,7 @@
     "learninggenerativerankingpoliciesforwholepageoptimization",
     "learningsemanticandcoengagementawareembeddingforitemtoitemrecommendation",
     "learningtheplatformnotthelearnersequencingshortcutsintheofflineevaluationofeducationalrecommendersystemsandllmrankers",
+    "lorentzprefixentailmentconesforhyperbolicgenerativeproductretrieval",
     "lostinthefunnelselectioninducedmiscalibrationinrankinganddecisionsystems",
     "lqreclatequantizationforsequentialrecommendation",
     "ltvgptagenerativeframeworkforanyhorizoncustomerlifetimevalueprediction",

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "candidates": [
     {
       "id": "2612.16045",
@@ -66,36 +66,6 @@
       "keyword_score": 4,
       "topics": [
         "causal"
-      ]
-    },
-    {
-      "id": "2612.08766",
-      "title": "Social Harness: Continual Self-Improvement for Robot Social Intelligence",
-      "abstract": "Social robots encounter diverse people, environments, and interaction contexts that cannot be fully anticipated at design time. Consequently, both the failures that emerge and the social capabilities needed to address them are often revealed only through real-world interactions. Yet, most deployed social robotic systems remain static, relying on developers to manually identify failures, diagnose their causes, and implement improvements. We introduce Social Harness, a framework that treats real-world interactions as supervision for continual self-improvement of the robot's harness to improve robot social intelligence. The framework records multimodal interactions, diagnoses behavioral failures, proposes harness improvements and integrates them. Counterfactual practice via experience replay compares robot behaviors under the original and modified harnesses given identical recorded sensory inputs, using video compositing and a vision-language model judge to assess improvements. A five-day user study with six returning participants (18 sessions) demonstrates end-to-end feasibility: the loop incorporated 40 new modifications, while mean perceived social intelligence ratings rose across three visits. These findings provide promising initial evidence that Social Harness enables continual improvement of robot social intelligence through real-world human--robot interactions.",
-      "published": "2026-12-05T10:46:37Z",
-      "keyword_score": 4,
-      "topics": [
-        "causal"
-      ]
-    },
-    {
-      "id": "2612.08570",
-      "title": "Learning to imagine the engagement: a world model for planning asset defense under partial observability",
-      "abstract": "Defending ground assets against a raid hinges on when to commit limited resources and which threats to engage under imperfect information. Not only do sensor measurements carry noise, but whether all threats have been detected is not known. A competent planner must account for the possibility that future threats may appear. This work introduces Athena, a generative world model architecture. Athena is adapted here to learn the evolution of multi-agent engagements from logged data. It comprises two principal networks: the observer, which maintains a predictive belief from noisy measurements, and the propagator, which imagines joint continuations of the engagement conditioned upon the actions of the defender. Athena affords the defender the ability to reason counterfactually about the engagement, i.e., exploring the possible consequences of decisions in imagination before committing to them in reality. In synthetic two-dimensional engagements, planning in Athena's imagination reduces the mean number of high-value asset (HVA) hits by 49%, whilst expending 16% fewer interceptors than a tuned doctrine across 256 held-out engagements. The cost metric accounts for hits on assets as well as interceptor expenditure. Compared to a reinforcement-learning policy trained in the true simulator, Athena incurs no higher engagement cost in 81% of engagements, reducing HVA hits by 27% whilst expending 4% fewer interceptors.",
-      "published": "2026-12-05T04:50:43Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2612.08402",
-      "title": "Generative AI search boosts perceived result quality regardless of the underlying information availability",
-      "abstract": "The broad introduction of generative AI into popular search engines is reshaping global information access. What happens when these AI summaries are generated in low-quality information environments? We used the natural variation in availability of information for U.S. counties to perform a large-scale audit of Google's AI Overview (AIO) feature of generated search summaries. Issuing 115 civic queries across all 3,000+ U.S. counties at two different time points, we show that Google's AIOs are generated at very high rates even in information-sparse environments, and that summaries generated for lower-resourced counties disproportionately draw on databases and aggregators over local news or government sources. A pre-registered online experiment (N = 1,971) further demonstrates that participants consistently perceive AIOs as more relevant and more credible than traditional search results. AIOs also substantially reduce participants' propensity to click on cited sources. Additionally, our results indicate that, when evaluating AIOs, people may have a harder time distinguishing between high and low-information environments. Together, these findings suggest that AI-based search makes information seem more reliable than traditional search results, and washes out the differences between low- and high-quality information. Generally, while AIOs seem to build on high-quality information when available, they undermine it in two major ways: people are less likely to engage with sources directly, and they may not notice when high-quality information is gone.",
-      "published": "2026-12-04T23:04:07Z",
-      "keyword_score": 18,
-      "topics": [
-        "causal",
-        "search",
-        "systems"
       ]
     },
     {
@@ -318,17 +288,6 @@
         "recommendation",
         "retrieval",
         "search"
-      ]
-    },
-    {
-      "id": "2612.13864",
-      "title": "Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec",
-      "abstract": "Teams often tune the weight $λ$ of a diversity or calibration re-ranker on offline logs within a small accuracy budget. We check whether such choices keep the budget on KuaiRec's nearly fully observed matrix (1,411 users $\\times$ 3,327 videos). For 14 recommenders combined with MMR or calibrated re-ranking, a predefined rule picks the $λ$ that maximizes diversity among liked items within a 2% loss of NDCG@10, and each choice is checked on held-out users (100 random splits). Weights chosen on other users' logs exceed the budget in 38% of checks and twice it in 23%, against 20% and 5% when chosen on fully observed feedback. Twofold excesses concentrate on calibrated re-ranking of the seven models trained on positive plays (56% against none). There the logs understate the accuracy cost, especially when re-ranking shifts lists toward longer videos; a duration-adjusted label lowers it only to 37% (against 4%). Uniform 1% subsamples show no median understatement but much noise: they rank base models well (Kendall's $τ$ = 0.79 for NDCG; logs 0.36), yet misjudge the sign of a re-ranker's NDCG effect in 28% of comparisons. Ranking models rests on large differences; tuning $λ$ rests on far smaller ones.",
-      "published": "2026-12-08T19:03:49Z",
-      "keyword_score": 27,
-      "topics": [
-        "ranking",
-        "recommendation"
       ]
     },
     {
@@ -562,110 +521,6 @@
       "published": "2026-12-06T03:15:30Z",
       "keyword_score": 0,
       "topics": []
-    },
-    {
-      "id": "2612.09228",
-      "title": "Search, Sources and Facts: What Drives an LLM's Car-Brand Recommendations in Poland and Estonia",
-      "abstract": "Chinese car brands are gaining share in European markets, and buyers ask AI assistants which car to choose. We asked Gemini 4 Hydrogen how Chinese newcomers and established brands fare in its recommendations for buyers in Poland and Estonia, and what moves those recommendations: the brand name, the source of the evidence or the facts in it. We collected 796 answers to 48 buyer questions in Polish, Estonian and English, with search on and off. For Polish questions about Poland, Chinese brands made up 13.5% of the Chinese and established brands named per answer, averaged over questions, without search, close to their 13.4% share of new-car registrations to October 2026, and 23.0% with search. Across all questions the Chinese share was 10.8% without search and 16.3% with it, a rise of 5.5 percentage points (95% interval 2.9 to 8.4) that held with any one make left out. For Estonia it was 7.1% and 9.0%, 1.9 and 2.4 times the 3.7% registration share. Question language had no measurable effect. Two model adjudicators put the brand matcher's precision at 99.7% to 100% and its recall at 99.5%. In 1,152 prompts that gave the evidence directly, a better value of one fact raised the target car's choice rate by 94 to 100 percentage points over a worse value, and a Chinese car priced 10% below an otherwise identical established car was chosen every time. With identical facts, real names and a stated Chinese origin had small or no effects, while the model chose the first-listed car in 378 of 384 answers. A car attributed to a known national media outlet beat cars attributed to an anonymous blog in all 192 source prompts, in any position. The data come from one model, two markets and one 69-minute collection run. For this model, most of the Chinese brands' visibility was present without search, search added about 5.5 points, and when the evidence was controlled, its facts decided the choice.",
-      "published": "2026-12-05T22:51:20Z",
-      "keyword_score": 21,
-      "topics": [
-        "recommendation",
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.09108",
-      "title": "Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective",
-      "abstract": "Fixed graph propagation is widely used in graph collaborative filtering, yet its role is primarily understood from a representation-shaping perspective. We investigate a complementary optimization-conditioning question: how does a fixed propagator affect the process through which recommendation preferences are learned? To address this question, we introduce Propagator-Conditioned Optimization (PCO), which formulates fixed-propagator collaborative filtering as low-rank positive-semidefinite kernel learning over propagator-induced ranking measurements. PCO characterizes three effects: the expected ranking margins induced before preference learning, the early row-wise gradient pressure jointly determined by the propagator and triplet sampler, and the joint geometry governing the conditioning of ranking comparisons. Guided by these insights, we develop EQUIP, a no additional trainable parameters, plug-and-play propagator that leaves the loss, sampler, trainable factors, and auxiliary objectives unchanged. Experiments on four public benchmarks validate PCO's predictions and show that EQUIP improves optimization conditioning and convergence, weakens exposure-gradient coupling, and maintains competitive recommendation accuracy. Code is available in https://github.com/LingFeng-Liu-AI/EQUIP .",
-      "published": "2026-12-05T18:35:06Z",
-      "keyword_score": 16,
-      "topics": [
-        "ranking",
-        "recommendation",
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2612.09092",
-      "title": "Emptying Input Columns at a Fixed Weight Count: A Pre-Specified Placebo Test in Pruned Transformer Encoders",
-      "abstract": "Recent work treats input columns that a pruner empties, so that no kept weight reads the input (\"channel corruption\"), as harmful and designs pruning scores to avoid them. We test a narrow form of this claim at a fixed kept-weight count per matrix. One MNLI checkpoint each of DistilBERT, BERT and RoBERTa was pruned to 50-70% sparsity by magnitude or Wanda scores and repaired so that no row or column was empty. An isolate arm then emptied a random 5% of each matrix's input columns, and a placebo removed as many approximately score-matched weights elsewhere; both had a short recovery (96 optimizer steps). Under a rule fixed in a self-timestamped registration (all deviations reported), 8 of 18 model-selector-sparsity configurations had a mean harm above 1 accuracy point with a 95% interval above zero, but no lower bound exceeded 1. An exploratory follow-up showed that the contrast is a bundle: on attention-output and feed-forward-output matrices, emptying a column also strands the upstream row that writes it, about 2% of the kept weights. Reallocating that budget cut the mean harm from 0.98 to 0.17 points, in an arm without its own placebo. A second exploratory follow-up, registered after both studies, applied the arms only to the query, key, value and feed-forward input matrices, where nothing is stranded: averaged over each model's configurations, emptying the chosen columns rather than leaving each its top weight changed accuracy by less than 0.5 points in every model, with no consistent sign; all three estimates were positive, but no interval excluded zero. Because equal kept counts can hide unequal usable counts, we recommend that pruning controls report kept weights in units read by no weight or by one.",
-      "published": "2026-12-05T18:07:54Z",
-      "keyword_score": 3,
-      "topics": [
-        "search"
-      ]
-    },
-    {
-      "id": "2612.08854",
-      "title": "Clinically grounded large language models for personalized diabetes management with continuous glucose monitoring",
-      "abstract": "The expanding use of continuous glucose monitoring (CGM) creates a growing need to support clinically grounded, individualized diabetes management without proportionally increasing clinician workload. We establish GlucoReason-Bench with 15,866 clinician-annotated concept entries to evaluate clinical reasoning over glucose dynamics and patient-specific clinical information, revealing incomplete recognition of clinical findings, biased etiological attribution, and a preference for generic management advice among leading large language models. To address these limitations, we develop GlucoMind using Glycemic Sequential Concept Reasoning, which grounds individualized management recommendations in clinically meaningful findings and plausible contributing factors. GlucoMind improves the relevance and contextual specificity of management recommendations, outperforming the strongest guided frontier model, GPT-5.4, by 25.7 percentage points in report-level recommendation ranking (nDCG@5). Improvements extend across independent type 1 and held-out type 2 diabetes cohorts, with favorable physician assessments of both daily and longitudinal management reports. In an offline physician--AI collaboration study, GlucoMind assistance reduces adjusted report preparation time by 76.4% relative to independent physician writing, accompanied by favorable blinded assessments of the physician-finalized reports. Together, these findings highlight the potential of clinically grounded large language models to scale individualized diabetes management while reducing physician workload and preserving professional oversight.",
-      "published": "2026-12-05T12:55:38Z",
-      "keyword_score": 16,
-      "topics": [
-        "ranking",
-        "recommendation",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.08772",
-      "title": "TG-CLEA: A Triplet Graph Attention Network with Contrastive Learning for Next Basket Recommendation",
-      "abstract": "Predicting a user's future purchases in next-basket recommendations, considering their historical basket sequence, recently has gained considerable attention both in academia and industry. To improve recommendations, it is crucial to filter out irrelevant baskets and identify truly relevant items, given the unpredictable nature of user behaviors. In this regard, graph-based recommender systems use neighborhood data to derive embeddings. Therefore, in this paper, we propose the novel method, TG-CLEA, that utilizing the power of graph attention mechanisms with previously denoised triplet input data can enhance the ability of the next basket recommendation engine to capture intricate relationships and patterns, improving its overall performance. To achieve this, we adopt the CLEA denoising generator empowered by Gumbel Softmax. We then adaptively extract items relevant to the target item from a historical basket, obtaining two sub-basket sequences for each basket over each user. After that, we represent the positive and negative sub-baskets by creating two graphs, each based on their respective constituent items as well as the anchor graph as the inputs of the graph attention network. Finally, a two-stage anchor-guided contrastive learning process is used for relevance modeling. We conduct our experiments over three real-world datasets. The results demonstrate that our proposed TG-CLEA outperforms existing state-of-the-art alternatives in recommendation performance.",
-      "published": "2026-12-05T10:55:18Z",
-      "keyword_score": 18,
-      "topics": [
-        "recommendation",
-        "search",
-        "training"
-      ]
-    },
-    {
-      "id": "2612.08742",
-      "title": "PAT: Popularity-Aware Tokenization for Generative Recommendation",
-      "abstract": "Despite the effectiveness of generative recommendation via token-wise autoregressive generation, we find that it suffers from severe popularity bias, concentrating disproportionate exposure on popular items. Through systematic empirical analysis, we identify upstream token-level popularity bias as a key root cause: standard frequency-agnostic quantization maps popular items onto a narrow subset of semantic tokens, and the dominance of these tokens is further amplified during downstream generation. To address this issue at its source, we propose Popularity-Aware Tokenization (PAT), a backbone-agnostic framework that promotes higher popularity-weighted token entropy during tokenizer training. Because global token entropy over discrete assignments is non-differentiable in mini-batch training, PAT introduces a differentiable surrogate regularizer that tracks historical token popularity via an exponential moving average and guides local soft assignments away from over-concentrated tokens. Jointly optimizing this regularizer with the semantic reconstruction loss encourages a more balanced popularity allocation across semantically similar tokens while preserving representation fidelity. Operating strictly during upstream tokenization, PAT integrates seamlessly into existing generative recommendation backbones without altering model architectures or adding inference overhead. Extensive experiments across three public datasets and two representative backbones demonstrate the effectiveness of PAT in mitigating popularity bias while improving recommendation quality.",
-      "published": "2026-12-05T10:04:06Z",
-      "keyword_score": 23,
-      "topics": [
-        "llm4rec",
-        "recommendation",
-        "training"
-      ]
-    },
-    {
-      "id": "2612.08653",
-      "title": "Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation",
-      "abstract": "LLM-derived item embeddings have become an important tool for sequential recommendation by injecting semantic knowledge that interaction logs alone cannot provide. A remaining bottleneck is not only whether language models produce useful item representations, but also how such semantic evidence should be allowed to affect the final top-$K$ decision. We show that direct auxiliary ranking losses and unrestricted semantic residuals often improve one frequency region while damaging another, because they alter a base ranker that is already well calibrated for many users. This paper proposes Base-Preserving Boundary Calibration (BPBC), a backbone-agnostic layer that calibrates only uncertain candidate orders while preserving the original LLM-enhanced recommender. BPBC learns a detached candidate utility under a bounded score budget, activates it through validation-selected frequency and margin gates, and leaves large-margin base orders unchanged by construction. The framework turns semantic adaptation into a controlled decision-boundary problem rather than another representation-learning objective. Across recurrent, bidirectional, and self-attentive sequential backbones, BPBC improves strong LLM-enhanced recommenders under a unified evaluation protocol. Diagnostics show that the gains come from boundary-local calibration and automatic risk control, not from increasing the weight of auxiliary semantic losses. Appendix can be found in code repository.",
-      "published": "2026-12-05T07:30:59Z",
-      "keyword_score": 22,
-      "topics": [
-        "ranking",
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.08592",
-      "title": "Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics",
-      "abstract": "LLM agents invoke tools and external services on behalf of users, and permission control has become a central problem in agent security. Existing permission evaluations each define their own threat models, authorization scopes, and metrics, so their results cannot be compared across works. This paper systematizes 18 representative works, 11 of them peer-reviewed, uses four sets (granted, authorized, needed, and exercised) to give unified definitions of least privilege, overreach, over-grant, and over-use, and identifies three classes of validity problems: scope disclosure, behavior-only measurement, and observation granularity. We then propose a five-dimensional evaluation framework covering privilege minimality, overreach rate, the security-utility trade-off, robustness, and human approval effectiveness, and a cross-benchmark comparison finds that no single work achieves complete measurement. We also propose a reference evaluation protocol, PermProbe. Simulations show that pre-registered visibility stratification can detect a concentrated disclosure gap at current benchmark scales, while run-level tests on repeated runs can inflate the Type I error rate to as much as four times the nominal level. Finally, we give ten recommendations for evaluation design and several open problems.",
-      "published": "2026-12-05T05:40:41Z",
-      "keyword_score": 3,
-      "topics": [
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.08441",
-      "title": "A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization",
-      "abstract": "As AI systems evolve into tool-using agents, open-ended optimization can proceed through repeated intervention and reliable evaluation. Yet many existing systems remain workflow-centric, with predefined stages and roles, and follow a single lineage or rely on hand-designed exploration mechanisms. We present NOVA, a self-evolving, agent-centric swarm of AI researchers for tasks with well-defined evaluation metrics. Agents coordinate through shared experimental state, observing one another as part of their evolving environment while maintaining distinct research preferences. Under a fixed budget, agent concurrency governs the breadth-depth trade-off, and budget-mediated selection determines which agents remain active. Role Evolution distills successful and failed trajectories into updated agent policies. The knowledge loop integrates external literature, business knowledge, and experimental evidence through on-demand research and an agent-facing LLM Wiki, while a Reflector maintains an external Wiki for humans. We evaluate NOVA across recommendation model optimization, learning-algorithm optimization, low-level performance engineering, and constrained mathematical optimization, and further validate it through competition against human teams and production deployment. NOVA ranks 1st among 630 teams in the preliminary round and 4th among 20 finalist teams in the Tencent Advertising Algorithm Competition, and delivers GMV lifts of 2.2% and 1.3% in two human-approved online A/B tests on Weixin Moments. These results show that NOVA has shifted optimization from AI-in-the-human-loop to human-in-the-AI-loop, where humans define objectives and boundaries and intervene only when needed.",
-      "published": "2026-12-05T00:16:47Z",
-      "keyword_score": 14,
-      "topics": [
-        "causal",
-        "recommendation",
-        "training",
-        "value"
-      ]
     },
     {
       "id": "2612.17312",
@@ -2492,19 +2347,6 @@
       ]
     },
     {
-      "id": "2612.16518",
-      "title": "One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music",
-      "abstract": "NetEase Cloud Music serves short keyword queries via a BERT-based Main Search pipeline with limited rewriting, and natural-language requests via MusicMind using high-latency external LLMs weak on long-tail music entities. Unifying both faces three challenges: (1) asymmetric signals, as Main Search lacks expansion labels while MusicMind has sparse query-level consumption logs; (2) cross-source disparities in volume, difficulty, and annotation noise; and (3) misalignment between semantic plausibility and retrieval utility, where end-to-end RL risks degrading core parsing. We introduce OneModel, a self-hosted 4B generative model unifying core query parsing (intent, structured constraints, core keywords) and multi-path semantic expansion in one schema. It bridges both interfaces via verified broad-query expansion synthesis and gated consumption-prior retrieval, and injects catalog knowledge through music-domain continual pretraining (CPT) with a probe-guided curriculum that prioritizes hard examples while downweighting suspected noise. Finally, field-isolated Group Relative Policy Optimization (GRPO) restricts policy updates to expansion tokens while penalizing core-parsing drift, optimizing expansions with live retrieval and post-search consumption feedback. Offline, CPT and curriculum fine-tuning lift Main Search intent accuracy from 87.63% to 93.20% and MusicMind entity F1 by 2.30% relative; field-isolated GRPO raises expansion consumption coverage from 13.68% to 19.65% while keeping Main Search core parsing stable. Online, OneModel boosts Main Search CTR by 0.32% overall (+3.30% on broad queries) within a ~ 200ms latency budget, and raises MusicMind Effective Consumption Rate by 19.18% relative (28.37% to 33.81%) while cutting latency from 1--2s to ~ 500ms.",
-      "published": "2026-12-10T10:43:07Z",
-      "keyword_score": 27,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search",
-        "systems"
-      ]
-    },
-    {
       "id": "2612.16320",
       "title": "What Gets Lost in a Handoff? Query Awareness and Information Reuse Across Questions",
       "abstract": "Large Language Model agents increasingly collaborate on complex tasks by passing information through handoffs. To manage strict context limits, agents typically condense accumulated evidence into summaries before passing them downstream. However, this creates a fundamental tension: tailoring a summary to optimise for an immediate task may inadvertently discard broader context required for future, unanticipated tasks. We empirically investigate this reuse penalty by comparing query-aware and generic summaries on a dataset of full research papers paired with multiple information-seeking questions. Downstream agents are evaluated on their ability to answer both the immediate question and held-out questions using only the compressed handoffs. Our results reveal a persistent \"held-out gap\": while query-aware summaries outperform generic summaries on the immediate question, they consistently underperform them on held-out questions. Crucially, simply increasing word budgets fails to close this gap, as tailored summaries inherently strip away evidence outside the current query's scope. Extractive sentence selection narrows the gap but yields lower absolute performance. These findings expose a critical vulnerability in multi-agent architectures: optimising context for the present fundamentally degrades the robustness of the shared knowledge base for the future. Consequently, evaluating agent handoffs must move beyond measuring immediate utility to explicitly assessing the preservation of reusable information.",
@@ -2925,103 +2767,6 @@
       ]
     },
     {
-      "id": "2612.09323",
-      "title": "Syntactic-Semantic Feature Fusion for Entity Extraction in Tunnel Specification Knowledge Graph Construction",
-      "abstract": "Tunnel specifications contain dense technical knowledge governing infrastructure design and maintenance, yet this knowledge remains largely trapped in unstructured text. Knowledge graphs can organize such regulatory content into a structured, queryable form, but their construction hinges on accurate entity extraction from highly specialized documents. This paper proposes a feature fusion framework for named entity recognition that integrates part-of-speech embeddings with contextual representations from a pretrained language model, feeding the combined features into a neural network decoder for sequence labelling. Two fusion strategies, direct concatenation and attention-gated integration, are evaluated. Extracted entities are linked through rule-based relation extraction and stored in a graph database. Experiments on annotated clauses from real-world tunnel specifications covering ventilation, fire safety, and electrical systems show that the attention-gated model achieves a weighted F1 of 86.6%, outperforming the baseline by 2.8 percentage points. Ablation results confirm that syntactic features yield benefits for entity categories prone to ambiguous boundaries.",
-      "published": "2026-12-06T02:43:30Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2612.09315",
-      "title": "A Traceable Clause-Level Retrieval and Evidence-Based Question Answering System for Tunnel Specifications",
-      "abstract": "Tunnel engineering specifications are critical normative documents for compliance verification and decision support. Existing text-based retrieval methods do not sufficiently exploit the hierarchical structure between clauses, making it difficult to reliably locate evidence and prioritize core clauses. This paper proposes a clause-level retrieval and evidence localization method for tunnel specifications that explicitly leverages document structure as retrieval evidence. A two-stage framework is adopted, where text-based candidate retrieval is followed by structure-aware reranking. A lightweight structural knowledge graph is constructed to encode clause hierarchy and document membership, enabling the derivation of interpretable document-level aggregation and clause-level structural cues. These features provide an explainable structural bias for ranking without training reranking models or requiring additional annotation. Experiments on actual tunnel specifications with 50 engineering queries show improved top-ranking accuracy and evidence coverage over lexical and semantic baselines, while keeping millisecond-level retrieval latency. The results indicate that modeling structural cues is an effective foundation for evidence-based question answering.",
-      "published": "2026-12-06T02:16:40Z",
-      "keyword_score": 25,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2612.08838",
-      "title": "Impact of Response Length on Nugget-Level Stance Distribution in Conversational Search",
-      "abstract": "In this study, we investigate how response length affects the nugget-level stance distribution of information in large language model (LLM)-based conversational search. The balance of pro and con information presented in system responses may influence user opinion formation, but it remains unclear whether changing response length also changes this balance. We focus on eleven controversial topics, such as \"Are social networking sites good for our society?\" For each topic, we generated ten pro-, neutral-, and con-stance queries, resulting in 330 queries in total. We then collected long and short responses from two LLMs, segmented the responses into nuggets, and assigned each nugget a pro, neutral, or con label with respect to the corresponding topic. The results show that short responses tend to contain fewer neutral nuggets and a higher proportion of nuggets aligned with the stance implied by the query than long responses. This tendency is especially clear for con-stance queries and is observed in both LLMs. We also find that the strength of this effect varies depending on the topic. These findings suggest that response length should be considered as a factor that can influence the balance of viewpoints presented in conversational search.",
-      "published": "2026-12-05T12:31:00Z",
-      "keyword_score": 12,
-      "topics": [
-        "search"
-      ]
-    },
-    {
-      "id": "2612.08827",
-      "title": "Generating Comparative Table by LLM-based Product Review Summarization",
-      "abstract": "In this study, we propose a method for generating a comparative table by summarizing product reviews using a Large Language Model (LLM). A comparative table summarizes, for each aspect of two products, the evaluations present in reviews and the number of reviews for each evaluation. By using an LLM to create the table, it becomes possible to generate the table on demand and to change the aspects to be compared depending on the products. The proposed method employs an LLM to extract aspects and their associated evaluations from reviews. These evaluations are summarized for each aspect to create a table mapping evaluations to their respective aspects. We used a review dataset from Rakuten Ichiba and automatically summarized reviews using an LLM to generate comparative tables. We conducted a user study to verify whether the tables are useful for comparing products. Based on the results of the user study, the proposed method was found to be more helpful for comparison than the baseline.",
-      "published": "2026-12-05T12:19:30Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2612.08640",
-      "title": "Unbind, Edit, Then Rebind: On Adaptive Editing for Composed Image Retrieval",
-      "abstract": "Composed Image Retrieval aims to retrieve the target image given a reference image and a textual modification. Existing methods either overlook fine-grained editing on image components or rely on direct alignment in the fine-grained level without holistic semantics. To address this issue, we propose REBIND, an Unbind-Edit-Rebind pipeline that unbinds components from the holistic visual space, edits them according to the fine-grained modification, and rebinds them back for retrieval. Specifically, we first map the holistic image representations into fine-grained components through a network parameterized with the Cayley transform. The model then learns to distinguish preserved and active components according to the modification text via Partial Optimal Transport and performs adaptive editing. Finally, the edited components are rebound to holistic semantics for retrieval. Extensive experiments on Fashion-IQ and CIRR demonstrate that REBIND achieves state-of-the-art performance.",
-      "published": "2026-12-05T07:17:17Z",
-      "keyword_score": 9,
-      "topics": [
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2612.08575",
-      "title": "Evaluating and Controlling Query-Encoder Updates for a Fixed Image Index",
-      "abstract": "Re-encoding large image galleries is costly, so multimodal retrieval systems often update only the query encoder over a frozen image index. Yet one query update alters rankings across every shared collection, risking illusory source gains and silent target regressions. We pair cross-collection auditing with source-only sizing---without target selection data or extra online passes---across four dual encoders and four collections up to 542,246 images. First, uncalibrated baselines confound weight learning with centering: subtracting a source query mean from an unmodified encoder explains 42% to 144% of apparent source Recall@5 gains over native encoders, while matched calibration reverses negative uncalibrated changes on two contrastive models. Second, cheap target proxies mislead deployment checks: under matched calibration, default updates lose 2.06 to 2.41 full-catalog Recall@5 points on VisualNews across three models, whereas 5,000-image uniform sampling and coarse quantization distort changes in catalog-dependent directions and flip disjoint queries. Positive-preserving pooling from the calibrated original guarantees a one-sided upward bound on paired recall changes and recovers exact full-catalog Recall@1 to Recall@10 for moderate updates at under 0.4% catalog cost. Third, cross-collection losses stem largely from update overshoot. Selected solely on source development data, halving the default CLIP ViT-L/14 adapter reverses its VisualNews regression into a +0.73-point Recall@5 gain over the calibrated original, +3.13 above the default update; text-tower interpolation adds +6.36 source points, and fixed-weight distillation caps source negative flips below 0.6%.",
-      "published": "2026-12-05T04:59:16Z",
-      "keyword_score": 17,
-      "topics": [
-        "retrieval",
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2612.08384",
-      "title": "Nostrano: Native Italian Retrieval Data and a Compact Reranker Trained on It",
-      "abstract": "Most Italian training data for neural retrieval is machine-translated from English, and almost none of it covers legislation. We present Nostrano, an openly licensed Italian retrieval dataset generated by a local LLM from 33,617 passages of native Italian text (Wikipedia and national legislation from Normattiva). It has four subsets: 59,815 retrieval queries and 12,371 reasoning queries, each with ten hard negatives scored by an 8B cross-encoder teacher; 7,571 three-turn conversations with full rewrites; and 9,996 queries with graded relevance judgments over ten candidates. The whole pipeline ran on one consumer GPU in roughly 135 GPU-hours. The test split was reviewed in full by an LLM of a different model family, with a human check of its objections; estimated error rates are 2% for retrieval, 12% for reasoning and 27% for conversations, and we publish them. In controlled comparisons with the same model, recipe and number of queries, Nostrano beats the strongest existing Italian training data (machine-translated) on EU-law retrieval in three model families -- a dense embedder, a late-interaction retriever and a cross-encoder -- and is on par elsewhere on Italian law, long documents and general-domain retrieval; an ablation shows that most of this advantage comes from the curated negatives and teacher scores rather than from the questions alone. We also release Setaccio, a 135M-parameter Italian cross-encoder distilled on Nostrano. Evaluated against 19 existing rerankers on identical candidate lists, it is on par with the best model up to roughly 300M parameters and 2.3x faster than bge-reranker-v2-m3 on CPU, while models 4-13x larger remain ahead. We release the data, the model and the code.",
-      "published": "2026-12-04T22:41:40Z",
-      "keyword_score": 32,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2612.08375",
-      "title": "RaBitQ Vector Search on the Arm Cores of a CXL Memory Device: Costs, Energy, and a Hot Tier",
-      "abstract": "Some CXL memory devices carry processors. We measure two-stage RaBitQ vector search on one, Marvell's Structera A with 16 Arm cores. Its speed depends on four costs: the call, the memory path, the waiting host thread, and irregular refinement. With these handled, one board reaches the single-query IVF latency of a tuned 32-core host socket at about a third of the incremental energy. On billion-scale DEEP1B, the board keeps the most-probed clusters as a hot tier in front of CXL memory, which lowers median latency by 18% and energy by 17%. Against a host DRAM cache with the same clusters, it saves 13% energy at equal latency. The gain grows with the memory its cores reach.",
-      "published": "2026-12-04T22:30:33Z",
-      "keyword_score": 14,
-      "topics": [
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2612.08345",
-      "title": "After the Model Change: Answer History Predicts Brand Mentions in a New Gemini Model Better than Brand Memory",
-      "abstract": "On 12 November 2026 Google brought Gemini 4 Hydrogen to Google Search for all users. Brand monitoring built on the previous model then needs to know whether the answer history collected so far still says which brands the new model will name. We froze forecasts from 12 Gemini 3.1 Pro answers per brand and question and scored them on Gemini 4 Hydrogen answers collected 2.5 days after the last Pro answer: 54 buyer questions in English, Estonian and Finnish, 12 software brands, 162 answers without search and 162 with search. We compared this history with two brand-level memory scores: a recall probe that asked Hydrogen to list the best-known brands in each category, and a public authority score derived from Hydrogen's recall. Without search, the pooled Pro history scored a Brier score of 0.0489, against 0.0313 for the same kind of forecast on Pro's own answers of 13 November. The arm with search also added a search instruction; there the history scored 0.0587, against 0.0563 for Pro history on a Pro wave with the same instruction. The recall probe scored 0.1986 and 0.2022, the authority score 0.2215 and 0.2216, and a constant 0.5 scores 0.25. History beat both memory scores in both arms, with every paired interval excluding zero, also with any one brand left out. Hydrogen ranked Microsoft Dynamics 365 among the best-known CRM brands and named it in 2% of answers; it never listed MyCashflow yet named it in 33% to 50% of answers about small online shops in Finland and Estonia. Of 197 brand and question cells that Pro named always or never on 13 November, 186 kept that pattern without search and 181 with search; the changes concentrated in e-commerce. Two model adjudicators confirmed all 100 sampled mentions. Per-question answer history survived this model change with a moderate loss of accuracy, and brand memory is a weak substitute for it.",
-      "published": "2026-12-04T21:51:40Z",
-      "keyword_score": 10,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search"
-      ]
-    },
-    {
       "id": "2612.16191",
       "title": "HydraLTV: Heterogeneous Behavior-Conditioned Diffusion for Lifetime Value Prediction in Ride-Hailing Platforms",
       "abstract": "Customer lifetime value (LTV) prediction over multiple time horizons is crucial for optimizing long-term user engagement and marketing strategies. However, existing LTV solutions typically rely on a limited number of static experts and treat different horizons as independent prediction tasks. Such approaches fall short in ride-hailing platforms due to two critical challenges: (i) diverse and heterogeneous user behaviors that exhibit a severe alignment mismatch with their LTVs (where similar behaviors can result in vastly different LTVs, and vice versa), and (ii) the difficulty of jointly modeling multiple horizons whose different value scales and distributions create optimization trade-offs. To address these challenges, we propose HydraLTV, a novel heterogeneous behavior-conditioned diffusion framework for multi-horizon LTV prediction. Specifically, we design a heterogeneous context encoder that aligns intra-user cross-grained behaviors with inter-user similarities to learn unified user representations. Furthermore, we develop a hurdle-gated increment diffusion head that models multi-horizon LTV as a monotonic trajectory of non-negative increments, accurately characterizing the LTV distribution at each horizon while capturing cross-horizon dependencies. Extensive evaluation on two real-world datasets demonstrates that HydraLTV overall outperforms state-of-the-art baselines across all horizons, achieving an average reduction of 4.1% in Normalized Mean Absolute Error (NMAE) over the strongest baseline.",
@@ -3045,28 +2790,21 @@
   ],
   "prefilter": [
     "2612.16191",
-    "2612.08384",
     "2612.14076",
     "2612.14596",
     "2612.15128",
     "2612.13150",
     "2612.10866",
-    "2612.16518",
-    "2612.13864",
     "2612.14174",
     "2612.14249",
-    "2612.09315",
-    "2612.08742",
     "2612.16498",
     "2612.15929",
     "2612.13931",
     "2612.09884",
-    "2612.08653",
     "2612.17228",
     "2612.16923",
     "2612.15449",
     "2612.09862",
-    "2612.09228",
     "2612.17026",
     "2612.15364",
     "2612.14246",
@@ -3079,8 +2817,6 @@
     "2612.14092",
     "2612.12286",
     "2612.09812",
-    "2612.08772",
-    "2612.08402",
     "2612.16984",
     "2612.16045",
     "2612.14821",
@@ -3089,20 +2825,29 @@
     "2612.13986",
     "2612.12984",
     "2612.09496",
-    "2612.08575",
     "2612.12901",
     "2612.11688",
     "2612.11277",
-    "2612.09108",
-    "2612.08854",
     "2612.16576",
     "2612.16568",
     "2612.14861",
     "2612.13160",
-    "2612.08441",
+    "2612.12571",
+    "2612.11029",
+    "2612.10205",
+    "2612.16618",
+    "2612.13449",
+    "2612.11049",
+    "2612.17213",
+    "2612.16907",
+    "2612.12932",
+    "2612.12929",
     "2612.15411",
+    "2612.11286",
+    "2612.14101",
     "2612.15085",
     "2612.11107",
+    "2612.13859",
     "2612.13629"
   ],
   "reviews": [
@@ -3121,13 +2866,6 @@
       "reason": "为精排与检索提供“粗语义锚定+有界残差”的稳定可预测建模思路，但证据限于Meta广告栈的聚合相对指标。"
     },
     {
-      "id": "2612.16518",
-      "cached": false,
-      "status": "eligible",
-      "score": 80,
-      "reason": "对做生成式查询理解与重排的电商推荐工程师有直接参考价值，尤其是字段隔离强化学习与消费反馈奖励设计；但证据限于音乐搜索单一场景，线上增益未拆分各模块贡献。"
-    },
-    {
       "id": "2612.14174",
       "cached": true,
       "status": "eligible",
@@ -3135,30 +2873,35 @@
       "reason": "为精排内容特征与冷启动语义ID设计提供量化依据：冻结多模态嵌入对行为信号的价值有限，但结论来自单一平台离线任务，未验证线上收益。"
     },
     {
-      "id": "2612.08742",
+      "id": "2612.11277",
       "status": "error",
       "error": "Review failed after retry: Evidence excerpt absent from cited page"
     },
     {
       "id": "2612.09884",
-      "cached": false,
+      "cached": true,
       "status": "eligible",
       "score": 73,
       "reason": "为生成式检索的语义ID前缀树引入几何约束与解码校准，对精排前的生成式召回有直接参考价值；但缺少线上A/B，工业数据仅离线评测。"
     },
     {
-      "id": "2612.08653",
+      "id": "2612.16498",
       "cached": false,
       "status": "eligible",
       "score": 73,
-      "reason": "对做精排价值建模与重排的工程师有直接参考价值：给出“语义残差只允许在边界预算内改动排序”的可落地约束与验证集门控选法；限制是仅离线指标、无线上验证与曝光公平性保证。"
+      "reason": "把画像生成从逐token自回归改为模板选择加槽位填充，并用树注意力摊薄RL rollout成本，对LLM4Rec精排的画像侧开销有直接借鉴；但实验是离线小候选集排序，未验证线上A/B与大规模真实请求。"
     },
     {
-      "id": "2612.13864",
+      "id": "2612.10205",
+      "status": "error",
+      "error": "Review failed after retry: Evidence excerpt absent from cited page"
+    },
+    {
+      "id": "2612.14239",
       "cached": false,
       "status": "eligible",
-      "score": 80,
-      "reason": "为精排/重排离线调参的预算可信度提供直接警示，但仅限短视频单平台与经典模型。"
+      "score": 67,
+      "reason": "单次前向的检索加排序与异步教师蒸馏可迁移到精排候选打分，但证据限于文本分类与段落重排，无电商点击或转化实验。"
     }
   ],
   "abstract_candidates": [
@@ -3167,48 +2910,48 @@
       "score": 88
     },
     {
-      "id": "2612.16518",
-      "score": 82
-    },
-    {
-      "id": "2612.13864",
-      "score": 74
-    },
-    {
       "id": "2612.14174",
-      "score": 80
-    },
-    {
-      "id": "2612.08742",
-      "score": 80
-    },
-    {
-      "id": "2612.16498",
-      "score": 74
-    },
-    {
-      "id": "2612.15929",
       "score": 85
     },
     {
+      "id": "2612.16498",
+      "score": 78
+    },
+    {
+      "id": "2612.15929",
+      "score": 88
+    },
+    {
       "id": "2612.09884",
+      "score": 80
+    },
+    {
+      "id": "2612.14239",
       "score": 76
     },
     {
-      "id": "2612.08653",
-      "score": 76
+      "id": "2612.12107",
+      "score": 72
+    },
+    {
+      "id": "2612.11277",
+      "score": 82
     },
     {
       "id": "2612.16576",
-      "score": 68
+      "score": 72
     },
     {
-      "id": "2612.08441",
-      "score": 72
+      "id": "2612.10205",
+      "score": 78
     },
     {
       "id": "2612.15411",
-      "score": 72
+      "score": 70
+    },
+    {
+      "id": "2612.11107",
+      "score": 76
     }
   ],
   "shortlist": [
@@ -3218,31 +2961,31 @@
     },
     {
       "id": "2612.15929",
-      "score": 85
-    },
-    {
-      "id": "2612.16518",
-      "score": 82
+      "score": 88
     },
     {
       "id": "2612.14174",
-      "score": 80
+      "score": 85
     },
     {
-      "id": "2612.08742",
-      "score": 80
+      "id": "2612.11277",
+      "score": 82
     },
     {
       "id": "2612.09884",
-      "score": 76
+      "score": 80
     },
     {
-      "id": "2612.08653",
-      "score": 76
+      "id": "2612.16498",
+      "score": 78
     },
     {
-      "id": "2612.13864",
-      "score": 74
+      "id": "2612.10205",
+      "score": 78
+    },
+    {
+      "id": "2612.14239",
+      "score": 76
     }
   ],
   "eligible": [
@@ -3267,16 +3010,6 @@
       "score": 73
     },
     {
-      "id": "2612.16518",
-      "rubric": {
-        "fit": 4,
-        "evidence": 4,
-        "action": 4
-      },
-      "primary_topic": "search",
-      "score": 80
-    },
-    {
       "id": "2612.14174",
       "rubric": {
         "fit": 4,
@@ -3297,30 +3030,27 @@
       "score": 73
     },
     {
-      "id": "2612.08653",
+      "id": "2612.16498",
       "rubric": {
         "fit": 4,
         "evidence": 3,
         "action": 4
       },
-      "primary_topic": "ranking",
+      "primary_topic": "llm4rec",
       "score": 73
     },
     {
-      "id": "2612.13864",
+      "id": "2612.14239",
       "rubric": {
-        "fit": 4,
+        "fit": 3,
         "evidence": 4,
-        "action": 4
+        "action": 3
       },
       "primary_topic": "ranking",
-      "score": 80
+      "score": 67
     }
   ],
   "recent_topics": [
-    "ranking",
-    "llm4rec",
-    "llm4rec",
     "recommendation",
     "llm4rec",
     "reranking",
@@ -3337,11 +3067,14 @@
     "ranking",
     "causal",
     "value",
-    "value"
+    "value",
+    "search",
+    "reranking",
+    "calibration"
   ],
   "selected": [
-    "2612.16518",
-    "2612.13864",
-    "2612.08653"
+    "2612.16498",
+    "2612.09884",
+    "2612.15929"
   ]
 }
