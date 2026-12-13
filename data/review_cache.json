@@ -3981,5 +3981,49 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 45
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.16576v1": {
+    "id": "2612.16576",
+    "title": "Open-Ended Autonomous Model Research for Recommendation Systems",
+    "abstract": "We present RECTHRY (Recommendation Three-tier Hypothesis-driven Research system), an autonomous agent for open-ended model development in recommender systems. Most LLM research agents are driven by scalar search signals that dictate whether search is progressing and what to explore next. Yet recommender-model trials are costly, and a score conflates the underlying idea with its implementation, training configuration, and evaluation noise: a low score can obscure a promising idea, while a high score need not indicate a genuine gain. RECTHRY is instead driven by explicit hypotheses, where trial scores serve as evidence to strengthen or weaken the hypotheses they test. It organizes search into three tiers: hypotheses about performance bottlenecks, ideas describing concrete interventions, and executable candidates pairing implementations with training configurations. To overcome the training-time bottleneck, RECTHRY runs in a batch-wise loop: each round applies explicit modeling operators to propose a coordinated batch of ideas and candidates, evaluates them in parallel, and synthesizes outcomes to update hypotheses. A shared lineage graph records these operator transitions and links trial outcomes across all three tiers, providing structured memory for cross-round reasoning while making the search interpretable and steerable for human researchers to add or revise hypotheses and ideas. Across three public benchmarks (250 trials each), RECTHRY outperforms all LLM-based agents on two sequential retrieval tasks and remains competitive on watch-time prediction. We also applied RECTHRY to a production recommendation model, where it discovered modeling changes that improved performance.",
+    "authors": [
+      "Ziqi Chen",
+      "Mohamed Hammad"
+    ],
+    "published": "2026-12-10T11:36:21Z",
+    "url": "https://arxiv.org/abs/2612.16576v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.16576v1",
+    "explanation": {
+      "problem": "让LLM智能体像研究员一样，在训练昂贵、指标噪声大的推荐模型迭代中，有依据地决定下一批实验做什么。",
+      "method": "智能体先维护一组关于模型瓶颈的自然语言假设，再用探索、改进、组合、调参四类操作把假设转成建模想法，每个想法实例化为多个可执行候选并并行训练。每批结果统一回收后更新假设状态，所有想法和试验记录在谱系图中作为外部记忆，供跨轮推理和人工干预。",
+      "application": "推测：可用于精排模型结构迭代的离线自动探索，把候选生成、并行训练和谱系审计接入现有实验平台，并由人工注入业务约束。",
+      "caveat": "主要证据是三个公开数据集上的离线单次搜索与五折复评，生产部分仅称有改进被采纳，未给出线上A/B或收益数字。"
+    },
+    "title_zh": "面向推荐系统的开放式自主模型研究",
+    "summary": "提出假设驱动的LLM研究智能体，用假设、想法、可执行候选三层结构和谱系图组织批量实验，在三个公开推荐基准上250次试验内两个序列检索任务优于LLM基线，KuaiRec上落后于EVO-AGENT。",
+    "reason": "其假设分层与谱系记忆思路可迁移到精排模型迭代，但证据限于离线基准和一次生产描述，无线上A/B。",
+    "score": 60,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 3
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 10,
+      "finding": "KuaiRand-1K上最佳候选综合分2.949，高于最强LLM基线EVO-AGENT的2.633和初始HSTU的2.268，属离线单次搜索的测试集结果。"
+    },
+    "tags": [
+      "LLM智能体",
+      "假设驱动搜索",
+      "推荐模型自动设计",
+      "谱系图",
+      "离线基准"
+    ],
+    "institutions": [
+      "Google"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 25
   }
 }
