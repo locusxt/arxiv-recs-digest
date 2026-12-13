@@ -3938,5 +3938,48 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.14239v1": {
+    "id": "2612.14239",
+    "title": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
+    "abstract": "Small language models rarely run production decisions because they trail large models without fine-tuning. Yet parameter count mainly limits knowledge and single-pass depth limits multi-step reasoning. For classification, tagging and reranking, a 0.8B model's pretrained features already suffice and need only supervision. We present Knack (Qwen3.5-0.8B), which learns online while serving inputs with no human labels. System 1 fetches 50 candidates from a frozen layer-7 bank, aligns them via a contextualizer, and ranks all 50 in one pass, while an asynchronous teacher labels a shift-aware subset of inputs for forward-KL student training and listwise fetch head refitting. Across 19 language benchmarks, Knack averages .675, topping its 27B teacher (.664) and GLM-5.3-Flash (.664) at 196 docs/s per GPU ($69\\times$ faster). The first 200 queries close .63 of the teacher gap, beating OCaTS and Cache & Distil by +.099 to +.131. Unchanged on 14 reranking benchmarks (4B cross-encoder teacher), Knack averages .572 on BM25 (.616 hybrid) versus .589 (.650) for Qwen3-Reranker-8B at $9.1\\times$ the throughput. Code will be open source.",
+    "authors": [
+      "Khalid Shaikh"
+    ],
+    "published": "2026-12-09T03:20:37Z",
+    "url": "https://arxiv.org/abs/2612.14239v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.14239v1",
+    "explanation": {
+      "problem": "小模型不微调就比大模型差，但线上又没有人工标注，能否边服务边自学到接近大模型的效果。",
+      "method": "先把所有候选选项离线过一遍冻结的低层网络并缓存状态；线上输入只走一次前向，由一个小打分头从候选池挑出50个，再用对齐模块把缓存状态拼进上下文，由上层一次性给出50个选项的排序概率。服务的同时，后台大模型教师按预算只标注一小部分输入，学生用其软分布做前向KL训练，并定期重训打分头。",
+      "application": "推测可用于电商精排：把商品候选离线编码缓存，线上单次前向完成召回式筛选与排序，并用大模型对少量曝光样本打软标签持续更新，降低在线打分成本。",
+      "caveat": "全部证据来自公开文本分类与段落重排基准，无电商场景、无点击或转化指标，且学生上限受教师质量约束。"
+    },
+    "title_zh": "Knack：面向固定选项与排序任务的样本高效在岗学习",
+    "summary": "提出用0.8B小模型在服务流上在线学习：离线缓存候选低层状态，在线一次前向完成50选项检索与排序，异步大模型教师按漂移感知预算标注少量输入做前向KL蒸馏。19个标注集均值.675超过27B教师.664，14个重排集BM25上.572低于8B重排器.589但快9.1倍。",
+    "reason": "单次前向的检索加排序与异步教师蒸馏可迁移到精排候选打分，但证据限于文本分类与段落重排，无电商点击或转化实验。",
+    "score": 67,
+    "rubric": {
+      "fit": 3,
+      "evidence": 4,
+      "action": 3
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 4,
+      "finding": "表1显示19个标注集上Knack均值.675，高于27B教师.664与GLM-5.3-Flash.664，单GPU 196 docs/s，属离线测试集对比而非线上A/B。"
+    },
+    "tags": [
+      "在线蒸馏",
+      "单次前向排序",
+      "候选缓存",
+      "样本高效",
+      "重排"
+    ],
+    "institutions": [
+      "Apple"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 45
   }
 }
