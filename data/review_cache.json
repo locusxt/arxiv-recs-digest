@@ -4262,5 +4262,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 18
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.21451v1": {
+    "id": "2612.21451",
+    "title": "Latent Readouts for LLM-Based Recommendation",
+    "abstract": "Language-model recommenders form latent states by feeding back hidden states or generating preliminary recommendations. Can the title decoder form these states as it reads the interaction history? ReadRec appends learned readouts to the history prompt. Causal attention lets each readout gather evidence from the history. Next-title prediction trains the readouts and decoder jointly. We derive how the readouts depend on historical tokens and how title supervision updates their queries. On three product domains, ReadRec improves all four metrics over the corresponding decoder baseline under both decoding settings. It leads IntuRec in 11 of 12 comparisons under B decoding and all 12 under D. Four readouts add 6,144 parameters to a 1.5B decoder. ReadRec reaches 2.65--2.68 times IntuRec's online throughput on an A800 and uses 50.2% fewer parameters in its online recommendation pipeline. The code is available at https://github.com/LIZESHENG13/ReadRec.",
+    "authors": [
+      "Zesheng Li",
+      "Shan Chen",
+      "Chengchang Pan",
+      "Honggang Qi"
+    ],
+    "published": "2026-12-14T04:07:41Z",
+    "url": "https://arxiv.org/abs/2612.21451v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.21451v1",
+    "explanation": {
+      "problem": "让大模型在读取用户历史时顺手形成中间状态，而不是先额外生成一轮再推荐。",
+      "method": "在历史标题后追加几个可训练的位置标记，与历史一起送入因果解码器；每个标记通过注意力汇总历史证据，后续标记还能看到前面的标记。标题解码同时关注原始历史与这些标记状态，用下一标题预测损失联合训练标记和解码器。推理时一次前向缓存前缀，再用目录约束的束搜索打分候选标题。",
+      "application": "推测可用于生成式重排：在候选标题打分前插入少量读出位置，复用前缀缓存降低多阶段推理开销。",
+      "caveat": "仅三个亚马逊品类离线全目录评测，无线上A/B，且增益幅度较小（相对IntuRec-D约2–4%）。"
+    },
+    "title_zh": "面向LLM推荐的潜在读出",
+    "summary": "在历史标题后追加少量可训练“读出”位置，让因果解码器在同一前向中形成潜在状态并生成下一标题，联合训练。三个亚马逊品类上四项指标均优于对应解码基线，且单解码器在线吞吐为IntuRec的2.65–2.68倍。",
+    "reason": "以6,144个参数换取生成式重排的排序提升与单阶段推理，但仅离线全目录评测、无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 5,
+      "finding": "离线全目录评测中，ReadRec-D在三个品类四项指标均超过D3与IntuRec-D，Recall@5相对IntuRec-D提升约2.4–3.7%，但无线上A/B。"
+    },
+    "tags": [
+      "LLM4Rec",
+      "生成式推荐",
+      "潜在推理",
+      "序列推荐",
+      "推理效率"
+    ],
+    "institutions": [
+      "中国科学院大学计算机科学与技术学院"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 10
   }
 }
