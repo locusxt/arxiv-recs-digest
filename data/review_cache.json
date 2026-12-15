@@ -4071,5 +4071,60 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 14
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.20909v1": {
+    "id": "2612.20909",
+    "title": "TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation",
+    "abstract": "Generative recommendation (GR) assigns each item a discrete Semantic ID (SID) via vector quantization and autoregressively predicts user preferences. However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality. We propose TopoSID, a topological pairwise alignment framework for SID construction that explicitly injects inter-item relational structure into the discrete token space. TopoSID constructs an interaction graph and an attribute graph to capture collaborative and attribute-based item relationships, and defines a parameter-free multi-order topological similarity score that captures structural information theoretically equivalent to GCN propagation, yet avoids the optimization conflicts and scalability bottlenecks of jointly training a graph network. This score is then used as pairwise alignment objectives, supervising SID similarities to reflect high-order graph topology. Extensive experiments demonstrate that TopoSID generally improves recommendation quality across multiple tokenizer backbones, and an online A/B test on an advertising platform confirms significant gains in revenue (+1.77%), ROI (+2.90%), and GMV (+4.64%) with zero additional inference latency.",
+    "authors": [
+      "Sirui Chen",
+      "Yi Xu",
+      "Hao Deng",
+      "Yuan Gao",
+      "Yu Zhang",
+      "Xiaoyi Zeng",
+      "Jinxin Hu",
+      "Can Wang",
+      "Jiawei Chen"
+    ],
+    "published": "2026-12-13T15:59:04Z",
+    "url": "https://arxiv.org/abs/2612.20909v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.20909v1",
+    "explanation": {
+      "problem": "现有语义ID分词器只逐条重建物品向量，完全不管物品之间的相似关系，导致离散码空间丢失推荐最需要的成对结构。",
+      "method": "先用用户交互和物品属性分别建两张二部图，再对物品对统计多跳邻居集合的重叠比例，得到无需训练参数的多阶拓扑相似度；训练分词器时，让物品对在语义ID空间的余弦相似度去逼近该分数，与原有重建损失一起优化。",
+      "application": "推测可迁移到电商生成式重排的语义ID构建：用行为共现图和类目/品牌属性图生成成对监督，替换或补充现有对比/共现二分类目标，并可按用户分批采样提高正对密度。",
+      "caveat": "线上证据仅来自单一广告平台10天10%流量A/B，离线提升幅度大但未报告方差，且分词器训练耗时约增至3.85倍。"
+    },
+    "title_zh": "TopoSID：面向生成式推荐语义ID的拓扑成对对齐",
+    "summary": "TopoSID在RQ-VAE类语义ID分词器中加入由交互图和属性图计算的无参数多阶拓扑相似度，作为成对对齐目标监督SID相似度。离线在Amazon-M2与阿里广告工业数据集上多数骨干取得提升，10天线上A/B（10%流量）报告广告收入+1.77%、ROI+2.90%、GMV+4.64%且无额外推理延迟。",
+    "reason": "对做生成式重排/语义ID的工程师有直接价值：无需额外推理开销即可把协同与属性高阶关系注入离散码空间；但线上仅单一广告平台10天A/B，且分词器训练时间约增至3.85倍。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 6,
+      "finding": "离线对比显示TopoSID在PSRQ骨干上把Amazon-M2的Recall@10从15.65提升到21.33、NDCG@10从9.71提升到16.10，在MMQ骨干上工业数据集Recall@10从20.23提升到21.44，但CAT-ID2在Amazon-M2的Recall@10（10.15）仍高于TopoSID（9.64）。"
+    },
+    "tags": [
+      "语义ID",
+      "生成式推荐",
+      "图拓扑对齐",
+      "向量量化",
+      "线上A/B"
+    ],
+    "institutions": [
+      "Zhejiang University",
+      "Alibaba Group",
+      "State Key Laboratory of Blockchain and Data Security, Zhejiang University",
+      "College of Computer Science and Technology, Zhejiang University",
+      "Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security, Zhejiang University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 15
   }
 }
