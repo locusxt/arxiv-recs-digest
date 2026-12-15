@@ -5108,6 +5108,217 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-15",
+      "candidates": 302,
+      "papers": [
+        {
+          "id": "2612.20909",
+          "title": "TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation",
+          "abstract": "Generative recommendation (GR) assigns each item a discrete Semantic ID (SID) via vector quantization and autoregressively predicts user preferences. However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality. We propose TopoSID, a topological pairwise alignment framework for SID construction that explicitly injects inter-item relational structure into the discrete token space. TopoSID constructs an interaction graph and an attribute graph to capture collaborative and attribute-based item relationships, and defines a parameter-free multi-order topological similarity score that captures structural information theoretically equivalent to GCN propagation, yet avoids the optimization conflicts and scalability bottlenecks of jointly training a graph network. This score is then used as pairwise alignment objectives, supervising SID similarities to reflect high-order graph topology. Extensive experiments demonstrate that TopoSID generally improves recommendation quality across multiple tokenizer backbones, and an online A/B test on an advertising platform confirms significant gains in revenue (+1.77%), ROI (+2.90%), and GMV (+4.64%) with zero additional inference latency.",
+          "authors": [
+            "Sirui Chen",
+            "Yi Xu",
+            "Hao Deng",
+            "Yuan Gao",
+            "Yu Zhang",
+            "Xiaoyi Zeng",
+            "Jinxin Hu",
+            "Can Wang",
+            "Jiawei Chen"
+          ],
+          "published": "2026-12-13T15:59:04Z",
+          "url": "https://arxiv.org/abs/2612.20909v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.20909v1",
+          "explanation": {
+            "problem": "现有语义ID分词器只逐条重建物品向量，完全不管物品之间的相似关系，导致离散码空间丢失推荐最需要的成对结构。",
+            "method": "先用用户交互和物品属性分别建两张二部图，再对物品对统计多跳邻居集合的重叠比例，得到无需训练参数的多阶拓扑相似度；训练分词器时，让物品对在语义ID空间的余弦相似度去逼近该分数，与原有重建损失一起优化。",
+            "application": "推测可迁移到电商生成式重排的语义ID构建：用行为共现图和类目/品牌属性图生成成对监督，替换或补充现有对比/共现二分类目标，并可按用户分批采样提高正对密度。",
+            "caveat": "线上证据仅来自单一广告平台10天10%流量A/B，离线提升幅度大但未报告方差，且分词器训练耗时约增至3.85倍。"
+          },
+          "title_zh": "TopoSID：面向生成式推荐语义ID的拓扑成对对齐",
+          "summary": "TopoSID在RQ-VAE类语义ID分词器中加入由交互图和属性图计算的无参数多阶拓扑相似度，作为成对对齐目标监督SID相似度。离线在Amazon-M2与阿里广告工业数据集上多数骨干取得提升，10天线上A/B（10%流量）报告广告收入+1.77%、ROI+2.90%、GMV+4.64%且无额外推理延迟。",
+          "reason": "对做生成式重排/语义ID的工程师有直接价值：无需额外推理开销即可把协同与属性高阶关系注入离散码空间；但线上仅单一广告平台10天A/B，且分词器训练时间约增至3.85倍。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 6,
+            "finding": "离线对比显示TopoSID在PSRQ骨干上把Amazon-M2的Recall@10从15.65提升到21.33、NDCG@10从9.71提升到16.10，在MMQ骨干上工业数据集Recall@10从20.23提升到21.44，但CAT-ID2在Amazon-M2的Recall@10（10.15）仍高于TopoSID（9.64）。"
+          },
+          "tags": [
+            "语义ID",
+            "生成式推荐",
+            "图拓扑对齐",
+            "向量量化",
+            "线上A/B"
+          ],
+          "institutions": [
+            "Zhejiang University",
+            "Alibaba Group",
+            "State Key Laboratory of Blockchain and Data Security, Zhejiang University",
+            "College of Computer Science and Technology, Zhejiang University",
+            "Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security, Zhejiang University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 15
+        },
+        {
+          "id": "2612.19625",
+          "title": "Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising",
+          "abstract": "Large language models (LLMs) can tailor Product Listing Ad (PLA) titles to surface catalog attributes relevant to a shopper's query, yet running an LLM inside a live ad auction violates strict latency and compute budgets. We present AI Retail Ads (AIRA), a deployed system that generates candidate titles offline, validates factual and brand integrity, indexes compact query-cohort shortlists via PLA Asset-Centric Storage and Selection (PASS), and selects the final title online against the exact query. The original merchant title competes directly in final selection so a generated title is served only when it outscores the catalog baseline. Across five English-speaking markets, millions of products, and billions of impressions, AIRA wins over half of eligible competitions with statistically significant gains in clicks and long clicks (exact magnitudes and traffic shares withheld). Scaling AIRA required solving four coupled problems. Multi-Agent Debate (MAD) optimizes one static prompt on a smaller generator, reaching 2.00x the offline predicted click-through-rate (pCTR) lift of a four-path larger-model baseline with 97.5% fewer accelerator-hours. Oracle distillation compresses a multi-call Teacher into an autorater achieving 95% overall in-distribution recall and 100% observed severe-error recall (in- and out-of-distribution) at 146x the initial judge's throughput. PASS clusters historical queries into intent cohorts offline and resolves shortlists for 93.5% of eligible traffic within latency limits. Finally, live serving exposes an Optimizer's Curse: maximizing pCTR over generated titles concentrates overprediction in winners (2.9x observational; 2.0x under randomized inventory expansion) and raises short clicks, which AIRA mitigates by pairing pCTR with predicted Landing Page Experience (pLPE) in a pool-relative selector validated in a randomized online experiment.",
+          "authors": [
+            "Pradyumna Narayana",
+            "Raghav Lagisetty",
+            "Nathakorn Nophakunvijai",
+            "Sarvjeet Singh",
+            "Avani Devarasetty"
+          ],
+          "published": "2026-12-12T04:09:54Z",
+          "url": "https://arxiv.org/abs/2612.19625v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.19625v1",
+          "explanation": {
+            "problem": "商家标题太笼统，无法针对每次搜索突出不同卖点，但实时调用大模型生成标题又太慢太贵。",
+            "method": "离线让多个角色互相批评辩论，把结论压缩成一条固定提示词，用较小模型为每个商品生成约30条候选标题；再用多轮投票的大模型教师蒸馏出快速校验器过滤事实错误；按历史查询聚类成意图簇，预先存好每个商品在各簇下的候选短名单；线上按当前查询取短名单，与商家原标题一起用点击率加落地页体验打分，只让胜者进入竞价。",
+            "application": "推测：电商搜索/推荐可借鉴“离线生成候选+意图簇预筛+在线精确重排”的分层架构，并把点击率与后点击满意度联合用于候选选择，避免只追点击。",
+            "caveat": "线上收益来自非随机全局部署且效应量与流量分配未公开，离线提升基于冻结的pCTR打分器，仅覆盖五个英语市场。"
+          },
+          "title_zh": "辩论、蒸馏、部署：网页级电商广告中的LLM生成商品标题",
+          "summary": "AIRA离线用多智能体辩论生成并蒸馏校验约30条候选标题，在线按意图簇取短名单并与商家原标题竞争，以点击率与落地页体验联合选择。五市场数十亿曝光中生成标题胜出过半且点击与长点击显著提升，但幅度与流量分配未公开，全局部署非随机对照。",
+          "reason": "离线生成+意图簇短名单+在线精确重排的架构可直接借鉴，且揭示最大化pCTR的赢家诅咒；但线上收益非随机holdout、关键数值被隐去。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 4,
+            "finding": "离线冻结样本上，单路径小模型MAD相对四路径大模型基线的pCTR提升比为2.00×，去掉同伴反驳降至1.78×、去掉停滞熔断降至1.63×，且候选池规模相当。"
+          },
+          "tags": [
+            "LLM生成标题",
+            "多智能体辩论",
+            "知识蒸馏",
+            "意图簇检索",
+            "赢家诅咒"
+          ],
+          "institutions": [
+            "Google"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 9
+        },
+        {
+          "id": "2612.21451",
+          "title": "Latent Readouts for LLM-Based Recommendation",
+          "abstract": "Language-model recommenders form latent states by feeding back hidden states or generating preliminary recommendations. Can the title decoder form these states as it reads the interaction history? ReadRec appends learned readouts to the history prompt. Causal attention lets each readout gather evidence from the history. Next-title prediction trains the readouts and decoder jointly. We derive how the readouts depend on historical tokens and how title supervision updates their queries. On three product domains, ReadRec improves all four metrics over the corresponding decoder baseline under both decoding settings. It leads IntuRec in 11 of 12 comparisons under B decoding and all 12 under D. Four readouts add 6,144 parameters to a 1.5B decoder. ReadRec reaches 2.65--2.68 times IntuRec's online throughput on an A800 and uses 50.2% fewer parameters in its online recommendation pipeline. The code is available at https://github.com/LIZESHENG13/ReadRec.",
+          "authors": [
+            "Zesheng Li",
+            "Shan Chen",
+            "Chengchang Pan",
+            "Honggang Qi"
+          ],
+          "published": "2026-12-14T04:07:41Z",
+          "url": "https://arxiv.org/abs/2612.21451v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.21451v1",
+          "explanation": {
+            "problem": "让大模型在读取用户历史时顺手形成中间状态，而不是先额外生成一轮再推荐。",
+            "method": "在历史标题后追加几个可训练的位置标记，与历史一起送入因果解码器；每个标记通过注意力汇总历史证据，后续标记还能看到前面的标记。标题解码同时关注原始历史与这些标记状态，用下一标题预测损失联合训练标记和解码器。推理时一次前向缓存前缀，再用目录约束的束搜索打分候选标题。",
+            "application": "推测可用于生成式重排：在候选标题打分前插入少量读出位置，复用前缀缓存降低多阶段推理开销。",
+            "caveat": "仅三个亚马逊品类离线全目录评测，无线上A/B，且增益幅度较小（相对IntuRec-D约2–4%）。"
+          },
+          "title_zh": "面向LLM推荐的潜在读出",
+          "summary": "在历史标题后追加少量可训练“读出”位置，让因果解码器在同一前向中形成潜在状态并生成下一标题，联合训练。三个亚马逊品类上四项指标均优于对应解码基线，且单解码器在线吞吐为IntuRec的2.65–2.68倍。",
+          "reason": "以6,144个参数换取生成式重排的排序提升与单阶段推理，但仅离线全目录评测、无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 5,
+            "finding": "离线全目录评测中，ReadRec-D在三个品类四项指标均超过D3与IntuRec-D，Recall@5相对IntuRec-D提升约2.4–3.7%，但无线上A/B。"
+          },
+          "tags": [
+            "LLM4Rec",
+            "生成式推荐",
+            "潜在推理",
+            "序列推荐",
+            "推理效率"
+          ],
+          "institutions": [
+            "中国科学院大学计算机科学与技术学院"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 10
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 13,
+          "prompt_tokens": 233346,
+          "completion_tokens": 7231,
+          "total_tokens": 240577,
+          "prompt_cache_hit_tokens": 83328,
+          "prompt_cache_miss_tokens": 150018,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.45"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.45"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 13,
+        "prompt_tokens": 233346,
+        "completion_tokens": 7231,
+        "total_tokens": 240577,
+        "prompt_cache_hit_tokens": 83328,
+        "prompt_cache_miss_tokens": 150018,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.45"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.45"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -5184,7 +5395,10 @@
     "2612.15929",
     "2612.16098",
     "2612.16498",
-    "2612.16518"
+    "2612.16518",
+    "2612.19625",
+    "2612.20909",
+    "2612.21451"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -5200,6 +5414,7 @@
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
     "cupadirectupliftlearningwithllmcounterfactualprofilesforadvertiserrebateallocation",
     "curecoupledusergroupedreinforcementlearningforcrossdomainrecommendationwithnonoverlappingusers",
+    "debatedistilldeployllmgeneratedproducttitlesinwebscaleecommerceadvertising",
     "deepcrossdivisionnetworkforproductandratiofeatureinteractionsinindustrialranking",
     "directedupstreamlearningsteeringauxiliarymodelsforfrozenrecommenders",
     "dnaunlockingdepthscalinginctrmodels",
@@ -5219,6 +5434,7 @@
     "jevgrautoregressivesemanticidpredictionwithadecisionllmforgenerativerecommendation",
     "knacksampleefficientonthejoblearningforfixedoptionandrankingtasks",
     "lamplanguagealignedmultiintentparalleldecodingofsemanticidsforgenerativerecommendation",
+    "latentreadoutsforllmbasedrecommendation",
     "lazunirecunifyingretrievalandrankinginmultiscenarioindustrialrecommendation",
     "learningfreeattributehypergraphsforrelationalretrieval",
     "learninggenerativerankingpoliciesforwholepageoptimization",
@@ -5253,6 +5469,7 @@
     "semanticidsareinterfacesstabilityconstrainedevolutionforcontinualgenerativerecommendation",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
     "structurediffusionquantizationlearningstablecoarsetofinesemanticidsforgenerativerecommendation",
+    "toposidtopologicalpairwisealignmentforsemanticidingenerativerecommendation",
     "trustmattersunbiasedinterleavingforrankerselectionunderusertrustbias",
     "unifiedslateandtopkusermodelingunderthemixedmultinomiallogitmodel",
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
