@@ -4173,5 +4173,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 9
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.17611v1": {
+    "id": "2612.17611",
+    "title": "Factorizing Sequences for Generative Recommendation",
+    "abstract": "A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such purchases can still recommend other stoves. The recommender fails because the semantic ID (SID) it generates for each item is fixed from that item's content before training, so items that could substitute for each other share an SID prefix. To change which items share a prefix, interaction sequences must shape the SID of the generated item, and even then a shared prefix is symmetric and cannot record which item comes next. We therefore introduce PAIR, which factorizes the sequence. Which items are used together shapes the SID, and which item comes next shapes the ranking. The tokenizer of PAIR, PairCode, gives items used together the same first token, learned from consecutive pairs counted in either order. PAIR then re-ranks the decoded candidates with the direction of those pairs. Because the first token pools evidence across the items that share it, older history items can be represented by their first token alone, which further improves accuracy. On three datasets, PAIR improves NDCG@10 by 5.0% to 15.1% over the strongest baseline, with the largest gains on rare items.",
+    "authors": [
+      "Ahmad Bin Rabiah",
+      "Xiangyi Chen",
+      "Julian McAuley"
+    ],
+    "published": "2026-12-10T20:00:08Z",
+    "url": "https://arxiv.org/abs/2612.17611v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.17611v1",
+    "explanation": {
+      "problem": "生成式推荐给每个物品预先固定语义ID，导致常被连续购买的物品被分到不同前缀分支，beam搜索提前剪掉目标。",
+      "method": "先统计训练序列中相邻物品对（不分先后）并结合文本近邻学习关系嵌入，聚类得到首token；固定首token后用残差量化生成中间token，末token按物品索引取模去重。训练时把较旧历史物品截断为首token，推理时多视图beam搜索合并候选，再用有向转移计数对候选重排。",
+      "application": "推测可迁移到电商生成式重排：用共现对构建前缀树首层、用有向转移做候选重排，并尝试历史截断与多视图解码。",
+      "caveat": "仅在三个Amazon离线数据集上验证，无线上A/B或工业规模实验。"
+    },
+    "title_zh": "为生成式推荐分解序列",
+    "summary": "提出PAIR框架：用双向共现计数构建语义ID首token，再用有向转移计数对beam搜索候选重排。在三个Amazon数据集上NDCG@10较最强基线提升5.0%–15.1%，稀有物品收益最大；证据限于离线全量排序评测，无线上A/B。",
+    "reason": "对生成式重排的语义ID前缀设计与推理期重排有直接可借鉴性，但仅离线基准验证，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 6,
+      "finding": "表2显示PAIR在Beauty/Sports/CDs上NDCG@10较最强基线提升6.1%/5.0%/15.1%，但为离线全量排序评测，无线上A/B。"
+    },
+    "tags": [
+      "生成式推荐",
+      "语义ID",
+      "重排",
+      "beam搜索",
+      "长尾物品"
+    ],
+    "institutions": [
+      "University of California, San Diego",
+      "University of Minnesota, Twin Cities"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 15
   }
 }
