@@ -4403,5 +4403,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 8
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.22932v1": {
+    "id": "2612.22932",
+    "title": "FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search",
+    "abstract": "Short-video search pre-ranking must score thousands of candidate videos per query under strict latency constraints. The prevailing two-tower architecture, though efficient, lacks early cross-side interaction and struggles to capture query-conditioned matching signals. Existing interaction-enhanced methods mostly follow a discriminative alignment paradigm that fits one tower toward averaged representations, which weakens fine-grained supervision and obscures the inherent semantic diversity among relevant videos. We propose FiGen, a Fine-grained Generative alignment framework that reformulates cross-tower alignment as conditional generation. FiGen employs bidirectional Q2V and V2Q generators to synthesize fine-grained candidate-level representations with Inter-Level semantics and Intra-Level variations, together with target-aware cross-attention to aggregate the most informative generated semantics for late interaction, injecting rich cross-side information without compromising two-tower efficiency. Experiments on public and industry benchmarks, as well as online A/B testing on Kuaishou Search, show that FiGen significantly outperforms strong baselines. It consistently improves user satisfaction and has been deployed to serve hundreds of millions of active users daily.",
+    "authors": [
+      "Xiaohua Qi",
+      "Zan Li",
+      "Xiaoze Jiang",
+      "Jingwei Zhuo",
+      "Kaiqiao Zhan",
+      "Xuanping Li"
+    ],
+    "published": "2026-12-14T18:57:03Z",
+    "url": "https://arxiv.org/abs/2612.22932v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.22932v1",
+    "explanation": {
+      "problem": "双塔预排序为了效率把查询和视频分开编码，导致看不到对方的细粒度信息，而把相关视频压成一个平均向量又会抹掉同一查询下多种意图的差异。",
+      "method": "训练时用两个对称的条件变分自编码器，以查询（或视频）表征加相关度等级嵌入为条件，从后验采样隐变量并重建对侧表征；推理时冻结解码器，枚举所有等级并每级从先验采样若干隐变量，拼成等级×样本的生成网格，再用当前侧表征做注意力加权聚合，残差注入塔内，最后仍走轻量后期交互。",
+      "application": "电商搜索预排序可借鉴：把点击、加购、下单等行为分档作为等级条件，用生成式对齐替代平均向量对齐，并保留离线预计算视频侧表征的部署方式（推测）。",
+      "caveat": "线上A/B只对比了整体替换生产基线，未单独验证生成器、等级条件、注意力各模块的线上贡献，且仅7天20%流量。"
+    },
+    "title_zh": "FiGen：面向短视频搜索交互增强预排序的细粒度生成式对齐",
+    "summary": "FiGen用双向条件变分自编码器生成器按相关度等级和隐变量生成对侧细粒度表征，再用目标感知注意力聚合，在保持双塔离线预计算效率的同时注入跨侧交互；在快手LVS工业数据、三个公开基准和线上A/B中均优于DSSM、DAT、HIT等基线，线上AQRR降0.151%、VPD升0.232%，查询塔延迟仅增0.17ms。",
+    "reason": "把“平均表征对齐”换成“按等级+隐变量生成多表征再注意力聚合”，对双塔预排序的跨侧交互建模有直接借鉴价值，但线上收益仅来自整体模块替换、未单独验证各子模块。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 7,
+      "finding": "线上A/B（5天A/A后7天A/B，20%流量）显示AQRR降0.151%、VPD升0.232%、Top-4 SR-PVR升0.143%，查询塔延迟从12.43ms升至12.60ms，但仅对比整体替换生产基线。"
+    },
+    "tags": [
+      "预排序",
+      "双塔模型",
+      "生成式对齐",
+      "跨侧交互",
+      "短视频搜索"
+    ],
+    "institutions": [
+      "快手科技（Kuaishou Technology）",
+      "Unaffiliated（原文未说明具体机构）"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 15
   }
 }
