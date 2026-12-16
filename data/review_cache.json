@@ -4452,5 +4452,58 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 15
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.20940v1": {
+    "id": "2612.20940",
+    "title": "CRAFT: Correcting Credit Misattribution through Structure-Guided Reallocation for Feature Selection in Recommender Systems",
+    "abstract": "Feature selection is a critical step for optimizing large-scale deep recommendation systems. Most existing methods follow a score-only paradigm that assigns an independent scalar importance score to each feature field. However, such methods are prone to an early-score lock-in phenomenon: features favored during early optimization become entrenched through representation co-adaptation, preventing informative but initially underestimated features from recovering their utility. Furthermore, they fail to eliminate structural redundancy among highly correlated features. Consequently, the model inevitably converges on a suboptimal feature subset. To address these issues, we propose CRAFT, a structure-aware feature selection framework that explicitly models inter-feature dependencies to rectify credit misallocation. Specifically, CRAFT parameterizes feature dependencies in a differentiable manner and propagates feature representations over the learned graph, enabling the dependency structure to be jointly optimized with the recommendation objective. Additionally, we introduce causally-inspired counterfactual interventions over multiple features to estimate their joint effects, such as synergy and interference, which guide hierarchical credit reallocation along the learned dependency paths. Extensive experiments on four public datasets and five backbones demonstrate that CRAFT significantly outperforms existing methods. The learned dependency graph not only improves performance but also provides transparent insights into feature relationships, offering actionable guidance for subsequent feature engineering.",
+    "authors": [
+      "Huishi Luo",
+      "Suixin Zhang",
+      "Wei Chen",
+      "Yiqing Wu",
+      "Longrui Chen",
+      "Fuzhen Zhuang",
+      "Hao Geng"
+    ],
+    "published": "2026-12-13T16:32:43Z",
+    "url": "https://arxiv.org/abs/2612.20940v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.20940v1",
+    "explanation": {
+      "problem": "现有特征选择只给每个特征打独立分数，早期占优的特征会锁死，且难以剔除高度冗余的特征。",
+      "method": "把每个特征当作节点，用可微的三选一（i指向j、j指向i、无边）学习有向无环依赖图，并让特征表示沿图传播后送入推荐模型联合训练。再用反事实干预（替换特征嵌入并切断其入边）估计单特征与多特征子集的损失变化，得到信用分。最后沿依赖路径把信用向下游再分配，并用均方误差把选择门控权重对齐到再分配后的信用，按权重取前K个特征重训。",
+      "application": "推测可用于电商精排特征字段筛选：先离线学特征依赖图，识别如用户画像经历史行为到点击的传导路径，避免把下游有效特征（如品牌/店铺历史）的贡献错记到上游画像，并据此剔除与主特征近似一一映射的冗余字段。",
+      "caveat": "证据仅来自四个公开数据集的离线CTR实验，无线上A/B或仿真，且依赖图是任务耦合的统计结构而非真实因果。"
+    },
+    "title_zh": "CRAFT：通过结构引导的信用再分配纠正信用错配，用于推荐系统特征选择",
+    "summary": "CRAFT用可微方式学习特征间有向依赖图，沿图传播特征表示，并用反事实干预估计单特征与多特征联合效应，再沿依赖路径分层再分配信用以指导特征选择。在四个公开CTR数据集、五个骨干模型上AUC优于AutoField等基线，消融显示信用对齐模块贡献最大；但全部为离线实验，无线上A/B或仿真验证。",
+    "reason": "对做特征选择与特征工程的推荐工程师有直接参考价值，可借鉴依赖图加信用再分配思路；但仅离线CTR实验，无线上验证，且依赖图并非真实因果结构。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "causal",
+    "evidence": {
+      "page": 7,
+      "finding": "表2显示在DeepFM与CAGED两个骨干、四个数据集上CRAFT的AUC均为最高且标注显著优于最佳基线（配对t检验p≤0.05，五次运行平均），属离线对比实验。"
+    },
+    "tags": [
+      "特征选择",
+      "推荐系统",
+      "因果干预",
+      "依赖图",
+      "CTR预测"
+    ],
+    "institutions": [
+      "School of Artificial Intelligence, Beihang University",
+      "School of Information and Software Engineering, University of Electronic Science and Technology of China",
+      "Institute of Computing Technology, Chinese Academy of Sciences",
+      "School of Computer Science, University of Leeds",
+      "SKLSDE, School of Computer Science, Beihang University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 18
   }
 }
