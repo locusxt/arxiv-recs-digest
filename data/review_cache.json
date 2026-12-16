@@ -4557,5 +4557,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 24
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.18101v1": {
+    "id": "2612.18101",
+    "title": "CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP",
+    "abstract": "On mobility and local-service platforms such as AMAP, user-generated photo-and-text notes, physical points of interest, or POIs, and in-store products reflect coupled facets of the same local-life intent. Yet existing retrieval routes separate multimodal content matching from geographic and collaborative signals, leaving these entities disconnected and failing to capture shared experiences across distinct venues or bridge note-to-note and POI-to-note queries. We present CEMA, short for Cross-Entity Multimodal Alignment, a two-stage framework that unifies notes, POIs, and auxiliary product semantics in a shared embedding space. Stage 1 adapts a vision-language backbone through six generative tasks linking note content, venue attributes, spatial cues, and product semantics. Stage 2 trains an independent shared encoder via weighted contrastive alignment over session note clicks, product clicks, and POI navigation paired with structured geographic and category negatives. Daily incremental offline encoding and precomputed neighbor lists enable millisecond identifier-based online retrieval over tens of millions of notes and POIs. Offline experiments across multiple model scales show that CEMA consistently outperforms lexical and pretrained multimodal baselines on both retrieval directions. In an AMAP production A/B test, CEMA delivers statistically significant lifts of 2.94% in card PV_CTR, 2.25% in card UV_CTR, and 2.51% in card clicks per user while improving feed novelty, and has served full production traffic across AMAP homepage discovery feeds for the past three months.",
+    "authors": [
+      "Yi Zou",
+      "Siyuan Wang",
+      "Zhuang Yan",
+      "Pengjie Wang"
+    ],
+    "published": "2026-12-11T07:42:42Z",
+    "url": "https://arxiv.org/abs/2612.18101v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.18101v1",
+    "explanation": {
+      "problem": "用户看完一篇本地生活笔记或到访一个地点后，如何找到其他店铺里体验相近的笔记，而现有方法只看图文相似或同店共现。",
+      "method": "先把笔记、地点和商品统一序列化成含位置码、图片和文字的提示，用六项生成任务（预测地点属性、商品类别、位置码、匹配店内服务等）微调视觉语言模型；再用独立编码器，以同一会话内先后点击的笔记、商品和导航记录为正样本，配合同城同类和随机负样本做加权对比学习，输出统一向量；线上按最近笔记或地点ID查预计算邻居列表。",
+      "application": "推测可借鉴到电商：把商品、店铺和用户图文笔记放进同一向量空间，用会话内跨实体行为做对比对齐，离线预计算邻居以规避在线大模型推理。",
+      "caveat": "线上A/B只验证了新增召回通道的整体增量，未拆分两阶段及各监督来源的线上贡献，且仅在高德本地生活场景验证。"
+    },
+    "title_zh": "CEMA：面向高德本地生活笔记检索的跨实体多模态对齐",
+    "summary": "CEMA用六项跨实体生成任务适配视觉语言模型，再以会话内笔记点击、商品点击和POI导航做加权对比对齐，把笔记、POI和商品映射到同一向量空间；离线实验在3.03M笔记目录上大幅超过词法和预训练多模态基线，线上五天A/B中卡片PV CTR提升2.94%、UV CTR提升2.25%。",
+    "reason": "两阶段“生成式语义适配+行为对比对齐”加离线预计算邻居的召回范式可直接迁移到电商图文笔记/商品召回，但线上收益是整条新召回通道的增量，未单独验证各模块贡献。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 5,
+      "finding": "离线全目录检索中CEMA-2B笔记触发Recall@10达57.09%，远超Qwen3-VL-Embedding-8B的18.93%和字符TF-IDF的11.71%，但这是离线相关性评估而非线上效果。"
+    },
+    "tags": [
+      "多模态召回",
+      "对比学习",
+      "跨实体对齐",
+      "本地生活",
+      "离线预计算索引"
+    ],
+    "institutions": [
+      "AMAP, Alibaba Group"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 7
   }
 }
