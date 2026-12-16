@@ -5319,6 +5319,207 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-16",
+      "candidates": 304,
+      "papers": [
+        {
+          "id": "2612.22527",
+          "title": "Evaluating and Improving Search Relevance in Two-sided Marketplaces with Human-Aligned Multimodal LLMs",
+          "abstract": "Search relevance in large e-commerce marketplaces is difficult to optimize using engagement signals alone: clicks and purchases are sparse, delayed, and biased toward popular or highly exposed items, while semantic relevance is often subjective and multimodal. We present an end-to-end, production-deployed system for improving search relevance in Etsy's two-sided marketplace using human-aligned multimodal large language models (LLMs). We first align an LLM annotator to expert relevance judgments with curated examples, reasoning-based prompting, and self-consistent inference, enabling scalable relevance labeling in a subjective domain. We then train a multimodal offline teacher on LLM-annotated data and distill its semantic knowledge into a low-latency three-tower student model for online retrieval-stage filtering. Across offline experiments, multimodal signals and rationale supervision consistently improve relevance classification, with gains concentrated on partially relevant and irrelevant cases. In online A/B tests on live production traffic, the deployed student model significantly reduces candidate irrelevance at the retrieval stage and enhances downstream search conversion when leveraged in ranking. These results demonstrate a practical, end-to-end path for integrating aligned multimodal LLMs into industrial search systems under strict real-time serving constraints.",
+          "authors": [
+            "David Blincoe",
+            "Oriane Cavrois",
+            "Yuqing Zhang",
+            "Orson Adams",
+            "Susan Liu",
+            "Congzhe Su"
+          ],
+          "published": "2026-12-14T15:42:08Z",
+          "url": "https://arxiv.org/abs/2612.22527v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.22527v1",
+          "explanation": {
+            "problem": "电商搜索里点击和购买信号稀疏且有偏，难以直接衡量商品与用户真实意图的语义相关性。",
+            "method": "先用少量专家示例、分步推理和多次投票让大语言模型标注器对齐专家判断，并输入图片和扩展文本生成标签与理由；再用这些标注训练一个能看图的多模态教师模型，把理由作为辅助监督；最后把教师的知识蒸馏进由查询、商品文本、图片三个编码器组成的学生模型，商品侧表示离线预计算缓存，线上只跑查询编码和轻量交互，输出相关、部分相关、不相关三类概率。",
+            "application": "电商推荐可借鉴其“LLM标注对齐—多模态教师—离线预计算商品表示的低延迟学生”链路，用于召回后过滤和排序特征；推测可迁移到商品图文理解与长尾查询场景。",
+            "caveat": "线上相关性指标由同一教师模型判定而非人工盲评，且黄金评测集参与了标注器提示调优，非完全独立测试集。"
+          },
+          "title_zh": "用与人类对齐的多模态大语言模型评估并改进双边市场中的搜索相关性",
+          "summary": "论文在Etsy搜索中构建了端到端相关性系统：先用专家示例、思维链和自一致性投票把大语言模型标注器对齐到专家判断，再用其标注数据训练多模态教师模型，并蒸馏为三塔低延迟学生模型用于在线检索过滤。离线实验显示图像与理由监督提升相关性分类（教师宏F1 0.714、学生0.691），线上A/B中过滤使美国自然搜索无关结果相对下降7.2%、国际11%、广告首页17%，广告转化率提升0.67%，学生分数作为排序特征带来GMS +0.45%。",
+          "reason": "提供了LLM标注对齐、多模态教师蒸馏到低延迟三塔学生的完整工业落地路径，但线上相关性指标由同一教师判定，缺乏人工盲评。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "search",
+          "evidence": {
+            "page": 9,
+            "finding": "线上A/B（浏览器级50/50随机）显示学生模型过滤使美国自然搜索无关结果相对下降7.2%、国际11%、广告首页17%，广告转化率提升0.67%，但相关性指标由同一教师模型判定而非人工评估。"
+          },
+          "tags": [
+            "搜索相关性",
+            "多模态大模型",
+            "知识蒸馏",
+            "LLM标注",
+            "在线A/B"
+          ],
+          "institutions": [
+            "Etsy, Inc."
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 11
+        },
+        {
+          "id": "2612.21696",
+          "title": "Return of the Graph: Cost-Effective Large-k ANNS for Production Search and Recommendation",
+          "abstract": "Production search and recommendation return hundreds to thousands of results for downstream reranking. Existing disk-based ANNS systems then spend most I/Os fetching on-disk full-precision vectors of candidates already discovered, which lowers throughput and raises latency. Under typical search and recommendation settings, adjacency lists take most of a graph index's space. RevANN keeps vectors in DRAM and packs the adjacency lists of nearby vectors into shared SSD pages. At 90% recall it serves 4.8 to 10x the QPS per dollar of Helmsman and PipeANN, and matches in-memory HNSW's (0.7 to 1.1x) with 4 to 10x less DRAM.",
+          "authors": [
+            "Qiao Liang",
+            "Zhiguang Chen",
+            "Yue Yu",
+            "Nong Xiao"
+          ],
+          "published": "2026-12-14T07:55:16Z",
+          "url": "https://arxiv.org/abs/2612.21696v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.21696v1",
+          "explanation": {
+            "problem": "大k召回时，磁盘索引把大量I/O花在取回已经找到的候选向量上，吞吐被拖垮。",
+            "method": "把全精度向量放进内存，SSD只存邻接表；用两级聚类把空间上相近节点的邻接表打包进同一页，一次读页就带回多条邻接表，候选一出现即用内存向量精确打分，不再需要乘积量化码和二次取向量。查询从内存导航图出发，按页并发读取并维护候选池，最终从已精确打分的集合里取前k。",
+            "application": "推测：电商召回层若需一次返回数百至数千候选供精排，可借鉴“向量常驻内存、拓扑放SSD并按邻近打包”的分层思路，尤其适合64–128维int8向量、索引频繁重建的场景。",
+            "caveat": "证据来自单机离线基准与生产分布数据集，无线上A/B，且方法假设向量小于邻接表（约384维int8以内）。"
+          },
+          "title_zh": "图索引归来：面向生产搜索与推荐的高性价比大k近似最近邻检索",
+          "summary": "RevANN把全精度向量常驻内存、仅把按向量邻近打包的邻接表放SSD，使大k检索的I/O随图遍历而非随k增长。在RedNote生产分布数据集与SIFT100M上，90%召回时每美元QPS为Helmsman的4.8–10倍、PipeANN的6.7–8.2倍，并以4–10倍更少内存达到内存HNSW的0.7–1.1倍。",
+          "reason": "对做亿级向量召回、需一次返回上千候选的电商推荐团队，它给出大k场景下内存/SSD分层与页内打包的具体设计；但仅限低维int8向量且为单机离线基准，无线上A/B。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 4,
+            "finding": "离线基准显示，k≥100、90%召回时RevANN峰值吞吐为PipeANN的5.0–41倍、Helmsman的3.3–17倍，每查询I/O少6–44倍；但这是单机离线测量，非线上A/B。"
+          },
+          "tags": [
+            "向量检索",
+            "大k召回",
+            "磁盘图索引",
+            "内存分层",
+            "搜索推荐系统"
+          ],
+          "institutions": [
+            "Sun Yat-sen University",
+            "Pengcheng Laboratory"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 8
+        },
+        {
+          "id": "2612.19841",
+          "title": "Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation",
+          "abstract": "Generative recommendation has become an important direction in recommender systems. During reinforcement learning (RL) alignment of end-to-end generative recommenders, however, low signal-to-noise ratios and sparse rewards limit the gains from RL. The prevailing view is that these difficulties can be addressed by improving RL algorithms or by using a ranking model to provide additional supervision. Our main theorem shows that, for a range of RL algorithms including GRPO, supervised fine-tuning can fully reproduce their effects in no-thinking generative recommenders at substantially lower cost. Its weights are given by a function that depends solely on the probabilities of trajectories with nonzero reward. We call this family of methods Lim-PO. Our experiments demonstrate significant gains in both training performance and efficiency. These results suggest a new approach to designing post-training algorithms for generative recommendation.",
+          "authors": [
+            "Ziyun Huang"
+          ],
+          "published": "2026-12-12T10:35:35Z",
+          "url": "https://arxiv.org/abs/2612.19841v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.19841v1",
+          "explanation": {
+            "problem": "生成式推荐用强化学习对齐时奖励太稀疏，大量采样都拿不到正反馈，训练又慢又难涨。",
+            "method": "输入是用户历史和已知正样本物品的语义ID路径。方法先用当前模型算出每条正样本路径的概率，再按奖励和概率算出权重，对正样本路径做加权交叉熵微调，权重在反向传播时固定，每步更新后重算。理论上证明采样次数趋于无穷时，GRPO等算法的更新正好收敛到这个加权微调，因此无需采样即可直接算出极限更新。",
+            "application": "推测：电商生成式重排或召回模型在SFT后做偏好对齐时，可用已知点击/购买正样本的SID路径直接做加权微调替代GRPO，权重按当前策略概率和奖励统计量计算，并可用用户批量控制精度与速度。",
+            "caveat": "仅在Amazon三个数据集和RecIF上做离线对比，无线上A/B，且理论依赖无思考模式、固定长度SID和已知非零奖励路径等假设。"
+          },
+          "title_zh": "Lim-PO：用微调替代强化学习实现生成式推荐",
+          "summary": "论文证明在无思考模式的生成式推荐中，GRPO、RLOO、HCGRec等强化学习算法的无限采样极限等价于按当前策略概率加权的监督微调（Lim-PO），可直接用已知正样本SID路径计算权重而无需采样。在三个Amazon数据集上Lim变体平均提升Hit@1 6.9%、Recall@5 7.7%、NDCG@5 8.0%，达到相同验证分数的时间几何平均快1.54倍。",
+          "reason": "对做生成式重排/推荐的工程师有直接价值：可把稀疏奖励的RL对齐换成加权SFT，省去rollout；但证据仅限离线Amazon与RecIF实验，无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 6,
+            "finding": "Table 1显示在Beauty、Sports、Toys三个Amazon数据集上，Lim变体相对原方法平均提升Hit@1 6.9%、Recall@5 7.7%、NDCG@5 8.0%，Lim-GRPO在每个数据集上Recall@5和NDCG@5最高；这是离线测试集对比，无线上验证。"
+          },
+          "tags": [
+            "生成式推荐",
+            "强化学习对齐",
+            "加权监督微调",
+            "语义ID",
+            "GRPO"
+          ],
+          "institutions": [
+            "复旦大学"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 18
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 8,
+          "prompt_tokens": 128376,
+          "completion_tokens": 4670,
+          "total_tokens": 133046,
+          "prompt_cache_hit_tokens": 59648,
+          "prompt_cache_miss_tokens": 68728,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.27"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.27"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 128376,
+        "completion_tokens": 4670,
+        "total_tokens": 133046,
+        "prompt_cache_hit_tokens": 59648,
+        "prompt_cache_miss_tokens": 68728,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.27"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.27"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -5397,8 +5598,11 @@
     "2612.16498",
     "2612.16518",
     "2612.19625",
+    "2612.19841",
     "2612.20909",
-    "2612.21451"
+    "2612.21451",
+    "2612.21696",
+    "2612.22527"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -5421,6 +5625,7 @@
     "dorerankingweightsselectedoninteractionlogsrespectanaccuracybudgetevidencefromkuairec",
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "efficientbusinesscontrollableautoregressivererankingforindustrialrecommendation",
+    "evaluatingandimprovingsearchrelevanceintwosidedmarketplaceswithhumanalignedmultimodalllms",
     "fillintheblanksefficientclozebaseduserprofilingforpersonalizedrecommendation",
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
@@ -5440,6 +5645,7 @@
     "learninggenerativerankingpoliciesforwholepageoptimization",
     "learningsemanticandcoengagementawareembeddingforitemtoitemrecommendation",
     "learningtheplatformnotthelearnersequencingshortcutsintheofflineevaluationofeducationalrecommendersystemsandllmrankers",
+    "limporeplacingreinforcementlearningwithfinetuningforgenerativerecommendation",
     "lorentzprefixentailmentconesforhyperbolicgenerativeproductretrieval",
     "lostinthefunnelselectioninducedmiscalibrationinrankinganddecisionsystems",
     "lqreclatequantizationforsequentialrecommendation",
@@ -5462,6 +5668,7 @@
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
     "prosperllmsassparseretrieversforfirststageproductsearch",
     "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
+    "returnofthegraphcosteffectivelargekannsforproductionsearchandrecommendation",
     "rlefreinforcementlearningfromecosystemfeedbackforllmpoweredindustrialretrieval",
     "roblockwideanddeepscalingofrecommendersystemsviaembeddingcollapsemitigation",
     "rolgalrobustlearningforcvrpredictionviaguardrailguidedlabeling",
