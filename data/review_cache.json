@@ -4308,5 +4308,53 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.22527v1": {
+    "id": "2612.22527",
+    "title": "Evaluating and Improving Search Relevance in Two-sided Marketplaces with Human-Aligned Multimodal LLMs",
+    "abstract": "Search relevance in large e-commerce marketplaces is difficult to optimize using engagement signals alone: clicks and purchases are sparse, delayed, and biased toward popular or highly exposed items, while semantic relevance is often subjective and multimodal. We present an end-to-end, production-deployed system for improving search relevance in Etsy's two-sided marketplace using human-aligned multimodal large language models (LLMs). We first align an LLM annotator to expert relevance judgments with curated examples, reasoning-based prompting, and self-consistent inference, enabling scalable relevance labeling in a subjective domain. We then train a multimodal offline teacher on LLM-annotated data and distill its semantic knowledge into a low-latency three-tower student model for online retrieval-stage filtering. Across offline experiments, multimodal signals and rationale supervision consistently improve relevance classification, with gains concentrated on partially relevant and irrelevant cases. In online A/B tests on live production traffic, the deployed student model significantly reduces candidate irrelevance at the retrieval stage and enhances downstream search conversion when leveraged in ranking. These results demonstrate a practical, end-to-end path for integrating aligned multimodal LLMs into industrial search systems under strict real-time serving constraints.",
+    "authors": [
+      "David Blincoe",
+      "Oriane Cavrois",
+      "Yuqing Zhang",
+      "Orson Adams",
+      "Susan Liu",
+      "Congzhe Su"
+    ],
+    "published": "2026-12-14T15:42:08Z",
+    "url": "https://arxiv.org/abs/2612.22527v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.22527v1",
+    "explanation": {
+      "problem": "电商搜索里点击和购买信号稀疏且有偏，难以直接衡量商品与用户真实意图的语义相关性。",
+      "method": "先用少量专家示例、分步推理和多次投票让大语言模型标注器对齐专家判断，并输入图片和扩展文本生成标签与理由；再用这些标注训练一个能看图的多模态教师模型，把理由作为辅助监督；最后把教师的知识蒸馏进由查询、商品文本、图片三个编码器组成的学生模型，商品侧表示离线预计算缓存，线上只跑查询编码和轻量交互，输出相关、部分相关、不相关三类概率。",
+      "application": "电商推荐可借鉴其“LLM标注对齐—多模态教师—离线预计算商品表示的低延迟学生”链路，用于召回后过滤和排序特征；推测可迁移到商品图文理解与长尾查询场景。",
+      "caveat": "线上相关性指标由同一教师模型判定而非人工盲评，且黄金评测集参与了标注器提示调优，非完全独立测试集。"
+    },
+    "title_zh": "用与人类对齐的多模态大语言模型评估并改进双边市场中的搜索相关性",
+    "summary": "论文在Etsy搜索中构建了端到端相关性系统：先用专家示例、思维链和自一致性投票把大语言模型标注器对齐到专家判断，再用其标注数据训练多模态教师模型，并蒸馏为三塔低延迟学生模型用于在线检索过滤。离线实验显示图像与理由监督提升相关性分类（教师宏F1 0.714、学生0.691），线上A/B中过滤使美国自然搜索无关结果相对下降7.2%、国际11%、广告首页17%，广告转化率提升0.67%，学生分数作为排序特征带来GMS +0.45%。",
+    "reason": "提供了LLM标注对齐、多模态教师蒸馏到低延迟三塔学生的完整工业落地路径，但线上相关性指标由同一教师判定，缺乏人工盲评。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "search",
+    "evidence": {
+      "page": 9,
+      "finding": "线上A/B（浏览器级50/50随机）显示学生模型过滤使美国自然搜索无关结果相对下降7.2%、国际11%、广告首页17%，广告转化率提升0.67%，但相关性指标由同一教师模型判定而非人工评估。"
+    },
+    "tags": [
+      "搜索相关性",
+      "多模态大模型",
+      "知识蒸馏",
+      "LLM标注",
+      "在线A/B"
+    ],
+    "institutions": [
+      "Etsy, Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
