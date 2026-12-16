@@ -5520,6 +5520,217 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-17",
+      "candidates": 308,
+      "papers": [
+        {
+          "id": "2612.22932",
+          "title": "FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search",
+          "abstract": "Short-video search pre-ranking must score thousands of candidate videos per query under strict latency constraints. The prevailing two-tower architecture, though efficient, lacks early cross-side interaction and struggles to capture query-conditioned matching signals. Existing interaction-enhanced methods mostly follow a discriminative alignment paradigm that fits one tower toward averaged representations, which weakens fine-grained supervision and obscures the inherent semantic diversity among relevant videos. We propose FiGen, a Fine-grained Generative alignment framework that reformulates cross-tower alignment as conditional generation. FiGen employs bidirectional Q2V and V2Q generators to synthesize fine-grained candidate-level representations with Inter-Level semantics and Intra-Level variations, together with target-aware cross-attention to aggregate the most informative generated semantics for late interaction, injecting rich cross-side information without compromising two-tower efficiency. Experiments on public and industry benchmarks, as well as online A/B testing on Kuaishou Search, show that FiGen significantly outperforms strong baselines. It consistently improves user satisfaction and has been deployed to serve hundreds of millions of active users daily.",
+          "authors": [
+            "Xiaohua Qi",
+            "Zan Li",
+            "Xiaoze Jiang",
+            "Jingwei Zhuo",
+            "Kaiqiao Zhan",
+            "Xuanping Li"
+          ],
+          "published": "2026-12-14T18:57:03Z",
+          "url": "https://arxiv.org/abs/2612.22932v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.22932v1",
+          "explanation": {
+            "problem": "双塔预排序为了效率把查询和视频分开编码，导致看不到对方的细粒度信息，而把相关视频压成一个平均向量又会抹掉同一查询下多种意图的差异。",
+            "method": "训练时用两个对称的条件变分自编码器，以查询（或视频）表征加相关度等级嵌入为条件，从后验采样隐变量并重建对侧表征；推理时冻结解码器，枚举所有等级并每级从先验采样若干隐变量，拼成等级×样本的生成网格，再用当前侧表征做注意力加权聚合，残差注入塔内，最后仍走轻量后期交互。",
+            "application": "电商搜索预排序可借鉴：把点击、加购、下单等行为分档作为等级条件，用生成式对齐替代平均向量对齐，并保留离线预计算视频侧表征的部署方式（推测）。",
+            "caveat": "线上A/B只对比了整体替换生产基线，未单独验证生成器、等级条件、注意力各模块的线上贡献，且仅7天20%流量。"
+          },
+          "title_zh": "FiGen：面向短视频搜索交互增强预排序的细粒度生成式对齐",
+          "summary": "FiGen用双向条件变分自编码器生成器按相关度等级和隐变量生成对侧细粒度表征，再用目标感知注意力聚合，在保持双塔离线预计算效率的同时注入跨侧交互；在快手LVS工业数据、三个公开基准和线上A/B中均优于DSSM、DAT、HIT等基线，线上AQRR降0.151%、VPD升0.232%，查询塔延迟仅增0.17ms。",
+          "reason": "把“平均表征对齐”换成“按等级+隐变量生成多表征再注意力聚合”，对双塔预排序的跨侧交互建模有直接借鉴价值，但线上收益仅来自整体模块替换、未单独验证各子模块。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 7,
+            "finding": "线上A/B（5天A/A后7天A/B，20%流量）显示AQRR降0.151%、VPD升0.232%、Top-4 SR-PVR升0.143%，查询塔延迟从12.43ms升至12.60ms，但仅对比整体替换生产基线。"
+          },
+          "tags": [
+            "预排序",
+            "双塔模型",
+            "生成式对齐",
+            "跨侧交互",
+            "短视频搜索"
+          ],
+          "institutions": [
+            "快手科技（Kuaishou Technology）",
+            "Unaffiliated（原文未说明具体机构）"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 15
+        },
+        {
+          "id": "2612.18101",
+          "title": "CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP",
+          "abstract": "On mobility and local-service platforms such as AMAP, user-generated photo-and-text notes, physical points of interest, or POIs, and in-store products reflect coupled facets of the same local-life intent. Yet existing retrieval routes separate multimodal content matching from geographic and collaborative signals, leaving these entities disconnected and failing to capture shared experiences across distinct venues or bridge note-to-note and POI-to-note queries. We present CEMA, short for Cross-Entity Multimodal Alignment, a two-stage framework that unifies notes, POIs, and auxiliary product semantics in a shared embedding space. Stage 1 adapts a vision-language backbone through six generative tasks linking note content, venue attributes, spatial cues, and product semantics. Stage 2 trains an independent shared encoder via weighted contrastive alignment over session note clicks, product clicks, and POI navigation paired with structured geographic and category negatives. Daily incremental offline encoding and precomputed neighbor lists enable millisecond identifier-based online retrieval over tens of millions of notes and POIs. Offline experiments across multiple model scales show that CEMA consistently outperforms lexical and pretrained multimodal baselines on both retrieval directions. In an AMAP production A/B test, CEMA delivers statistically significant lifts of 2.94% in card PV_CTR, 2.25% in card UV_CTR, and 2.51% in card clicks per user while improving feed novelty, and has served full production traffic across AMAP homepage discovery feeds for the past three months.",
+          "authors": [
+            "Yi Zou",
+            "Siyuan Wang",
+            "Zhuang Yan",
+            "Pengjie Wang"
+          ],
+          "published": "2026-12-11T07:42:42Z",
+          "url": "https://arxiv.org/abs/2612.18101v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.18101v1",
+          "explanation": {
+            "problem": "用户看完一篇本地生活笔记或到访一个地点后，如何找到其他店铺里体验相近的笔记，而现有方法只看图文相似或同店共现。",
+            "method": "先把笔记、地点和商品统一序列化成含位置码、图片和文字的提示，用六项生成任务（预测地点属性、商品类别、位置码、匹配店内服务等）微调视觉语言模型；再用独立编码器，以同一会话内先后点击的笔记、商品和导航记录为正样本，配合同城同类和随机负样本做加权对比学习，输出统一向量；线上按最近笔记或地点ID查预计算邻居列表。",
+            "application": "推测可借鉴到电商：把商品、店铺和用户图文笔记放进同一向量空间，用会话内跨实体行为做对比对齐，离线预计算邻居以规避在线大模型推理。",
+            "caveat": "线上A/B只验证了新增召回通道的整体增量，未拆分两阶段及各监督来源的线上贡献，且仅在高德本地生活场景验证。"
+          },
+          "title_zh": "CEMA：面向高德本地生活笔记检索的跨实体多模态对齐",
+          "summary": "CEMA用六项跨实体生成任务适配视觉语言模型，再以会话内笔记点击、商品点击和POI导航做加权对比对齐，把笔记、POI和商品映射到同一向量空间；离线实验在3.03M笔记目录上大幅超过词法和预训练多模态基线，线上五天A/B中卡片PV CTR提升2.94%、UV CTR提升2.25%。",
+          "reason": "两阶段“生成式语义适配+行为对比对齐”加离线预计算邻居的召回范式可直接迁移到电商图文笔记/商品召回，但线上收益是整条新召回通道的增量，未单独验证各模块贡献。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 5,
+            "finding": "离线全目录检索中CEMA-2B笔记触发Recall@10达57.09%，远超Qwen3-VL-Embedding-8B的18.93%和字符TF-IDF的11.71%，但这是离线相关性评估而非线上效果。"
+          },
+          "tags": [
+            "多模态召回",
+            "对比学习",
+            "跨实体对齐",
+            "本地生活",
+            "离线预计算索引"
+          ],
+          "institutions": [
+            "AMAP, Alibaba Group"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 7
+        },
+        {
+          "id": "2612.20940",
+          "title": "CRAFT: Correcting Credit Misattribution through Structure-Guided Reallocation for Feature Selection in Recommender Systems",
+          "abstract": "Feature selection is a critical step for optimizing large-scale deep recommendation systems. Most existing methods follow a score-only paradigm that assigns an independent scalar importance score to each feature field. However, such methods are prone to an early-score lock-in phenomenon: features favored during early optimization become entrenched through representation co-adaptation, preventing informative but initially underestimated features from recovering their utility. Furthermore, they fail to eliminate structural redundancy among highly correlated features. Consequently, the model inevitably converges on a suboptimal feature subset. To address these issues, we propose CRAFT, a structure-aware feature selection framework that explicitly models inter-feature dependencies to rectify credit misallocation. Specifically, CRAFT parameterizes feature dependencies in a differentiable manner and propagates feature representations over the learned graph, enabling the dependency structure to be jointly optimized with the recommendation objective. Additionally, we introduce causally-inspired counterfactual interventions over multiple features to estimate their joint effects, such as synergy and interference, which guide hierarchical credit reallocation along the learned dependency paths. Extensive experiments on four public datasets and five backbones demonstrate that CRAFT significantly outperforms existing methods. The learned dependency graph not only improves performance but also provides transparent insights into feature relationships, offering actionable guidance for subsequent feature engineering.",
+          "authors": [
+            "Huishi Luo",
+            "Suixin Zhang",
+            "Wei Chen",
+            "Yiqing Wu",
+            "Longrui Chen",
+            "Fuzhen Zhuang",
+            "Hao Geng"
+          ],
+          "published": "2026-12-13T16:32:43Z",
+          "url": "https://arxiv.org/abs/2612.20940v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.20940v1",
+          "explanation": {
+            "problem": "现有特征选择只给每个特征打独立分数，早期占优的特征会锁死，且难以剔除高度冗余的特征。",
+            "method": "把每个特征当作节点，用可微的三选一（i指向j、j指向i、无边）学习有向无环依赖图，并让特征表示沿图传播后送入推荐模型联合训练。再用反事实干预（替换特征嵌入并切断其入边）估计单特征与多特征子集的损失变化，得到信用分。最后沿依赖路径把信用向下游再分配，并用均方误差把选择门控权重对齐到再分配后的信用，按权重取前K个特征重训。",
+            "application": "推测可用于电商精排特征字段筛选：先离线学特征依赖图，识别如用户画像经历史行为到点击的传导路径，避免把下游有效特征（如品牌/店铺历史）的贡献错记到上游画像，并据此剔除与主特征近似一一映射的冗余字段。",
+            "caveat": "证据仅来自四个公开数据集的离线CTR实验，无线上A/B或仿真，且依赖图是任务耦合的统计结构而非真实因果。"
+          },
+          "title_zh": "CRAFT：通过结构引导的信用再分配纠正信用错配，用于推荐系统特征选择",
+          "summary": "CRAFT用可微方式学习特征间有向依赖图，沿图传播特征表示，并用反事实干预估计单特征与多特征联合效应，再沿依赖路径分层再分配信用以指导特征选择。在四个公开CTR数据集、五个骨干模型上AUC优于AutoField等基线，消融显示信用对齐模块贡献最大；但全部为离线实验，无线上A/B或仿真验证。",
+          "reason": "对做特征选择与特征工程的推荐工程师有直接参考价值，可借鉴依赖图加信用再分配思路；但仅离线CTR实验，无线上验证，且依赖图并非真实因果结构。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "causal",
+          "evidence": {
+            "page": 7,
+            "finding": "表2显示在DeepFM与CAGED两个骨干、四个数据集上CRAFT的AUC均为最高且标注显著优于最佳基线（配对t检验p≤0.05，五次运行平均），属离线对比实验。"
+          },
+          "tags": [
+            "特征选择",
+            "推荐系统",
+            "因果干预",
+            "依赖图",
+            "CTR预测"
+          ],
+          "institutions": [
+            "School of Artificial Intelligence, Beihang University",
+            "School of Information and Software Engineering, University of Electronic Science and Technology of China",
+            "Institute of Computing Technology, Chinese Academy of Sciences",
+            "School of Computer Science, University of Leeds",
+            "SKLSDE, School of Computer Science, Beihang University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 18
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 11,
+          "prompt_tokens": 216928,
+          "completion_tokens": 6671,
+          "total_tokens": 223599,
+          "prompt_cache_hit_tokens": 162944,
+          "prompt_cache_miss_tokens": 53984,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.09"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.09"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 11,
+        "prompt_tokens": 216928,
+        "completion_tokens": 6671,
+        "total_tokens": 223599,
+        "prompt_cache_hit_tokens": 162944,
+        "prompt_cache_miss_tokens": 53984,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.09"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.09"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -5597,12 +5808,15 @@
     "2612.16098",
     "2612.16498",
     "2612.16518",
+    "2612.18101",
     "2612.19625",
     "2612.19841",
     "2612.20909",
+    "2612.20940",
     "2612.21451",
     "2612.21696",
-    "2612.22527"
+    "2612.22527",
+    "2612.22932"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -5615,7 +5829,9 @@
     "bragbayesianretrievalaugmentedgeneration",
     "breakingthetiepersonalizedrerankingforrelevancesaturatededucationalusergeneratedcontentsearch",
     "ccrankmixerviewcenteredtrainingofpertokenffnsforindustrialranking",
+    "cemacrossentitymultimodalalignmentforlocallifenoteretrievalatamap",
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
+    "craftcorrectingcreditmisattributionthroughstructureguidedreallocationforfeatureselectioninrecommendersystems",
     "cupadirectupliftlearningwithllmcounterfactualprofilesforadvertiserrebateallocation",
     "curecoupledusergroupedreinforcementlearningforcrossdomainrecommendationwithnonoverlappingusers",
     "debatedistilldeployllmgeneratedproducttitlesinwebscaleecommerceadvertising",
@@ -5626,6 +5842,7 @@
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "efficientbusinesscontrollableautoregressivererankingforindustrialrecommendation",
     "evaluatingandimprovingsearchrelevanceintwosidedmarketplaceswithhumanalignedmultimodalllms",
+    "figenfinegrainedgenerationforinteractionenhancedprerankinginshortvideosearch",
     "fillintheblanksefficientclozebaseduserprofilingforpersonalizedrecommendation",
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
