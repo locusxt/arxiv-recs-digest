@@ -4356,5 +4356,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.21696v1": {
+    "id": "2612.21696",
+    "title": "Return of the Graph: Cost-Effective Large-k ANNS for Production Search and Recommendation",
+    "abstract": "Production search and recommendation return hundreds to thousands of results for downstream reranking. Existing disk-based ANNS systems then spend most I/Os fetching on-disk full-precision vectors of candidates already discovered, which lowers throughput and raises latency. Under typical search and recommendation settings, adjacency lists take most of a graph index's space. RevANN keeps vectors in DRAM and packs the adjacency lists of nearby vectors into shared SSD pages. At 90% recall it serves 4.8 to 10x the QPS per dollar of Helmsman and PipeANN, and matches in-memory HNSW's (0.7 to 1.1x) with 4 to 10x less DRAM.",
+    "authors": [
+      "Qiao Liang",
+      "Zhiguang Chen",
+      "Yue Yu",
+      "Nong Xiao"
+    ],
+    "published": "2026-12-14T07:55:16Z",
+    "url": "https://arxiv.org/abs/2612.21696v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.21696v1",
+    "explanation": {
+      "problem": "大k召回时，磁盘索引把大量I/O花在取回已经找到的候选向量上，吞吐被拖垮。",
+      "method": "把全精度向量放进内存，SSD只存邻接表；用两级聚类把空间上相近节点的邻接表打包进同一页，一次读页就带回多条邻接表，候选一出现即用内存向量精确打分，不再需要乘积量化码和二次取向量。查询从内存导航图出发，按页并发读取并维护候选池，最终从已精确打分的集合里取前k。",
+      "application": "推测：电商召回层若需一次返回数百至数千候选供精排，可借鉴“向量常驻内存、拓扑放SSD并按邻近打包”的分层思路，尤其适合64–128维int8向量、索引频繁重建的场景。",
+      "caveat": "证据来自单机离线基准与生产分布数据集，无线上A/B，且方法假设向量小于邻接表（约384维int8以内）。"
+    },
+    "title_zh": "图索引归来：面向生产搜索与推荐的高性价比大k近似最近邻检索",
+    "summary": "RevANN把全精度向量常驻内存、仅把按向量邻近打包的邻接表放SSD，使大k检索的I/O随图遍历而非随k增长。在RedNote生产分布数据集与SIFT100M上，90%召回时每美元QPS为Helmsman的4.8–10倍、PipeANN的6.7–8.2倍，并以4–10倍更少内存达到内存HNSW的0.7–1.1倍。",
+    "reason": "对做亿级向量召回、需一次返回上千候选的电商推荐团队，它给出大k场景下内存/SSD分层与页内打包的具体设计；但仅限低维int8向量且为单机离线基准，无线上A/B。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 4,
+      "finding": "离线基准显示，k≥100、90%召回时RevANN峰值吞吐为PipeANN的5.0–41倍、Helmsman的3.3–17倍，每查询I/O少6–44倍；但这是单机离线测量，非线上A/B。"
+    },
+    "tags": [
+      "向量检索",
+      "大k召回",
+      "磁盘图索引",
+      "内存分层",
+      "搜索推荐系统"
+    ],
+    "institutions": [
+      "Sun Yat-sen University",
+      "Pengcheng Laboratory"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 8
   }
 }
