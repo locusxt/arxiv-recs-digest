@@ -4505,5 +4505,57 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 18
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.21573v1": {
+    "id": "2612.21573",
+    "title": "HabitSim: Habit-Aware LLMs for User Simulation in Short-Video Recommendation",
+    "abstract": "The emergence of Large Language Models (LLMs) has made user simulation a promising paradigm for evaluating recommendation strategies without costly online experiments. Short-video recommendation is especially challenging because users watch continuous video sequences within each visit while exhibiting persistent consumption patterns across sessions. Existing LLM-based simulators rely on prompting or token-level fine-tuning to model item-level or single-session responses, leaving cross-session behavioral consistency unmodeled in the training objective. Through an empirical analysis of longitudinal short-video logs, we observe substantial cross-session persistence in user consumption intensity. Grounded in economic habit-formation theory, where past consumption accumulates into a habit stock that shapes current utility, we propose HabitSim, a habit-aware LLM user simulator. HabitSim formulates a surrogate reward that integrates concave intra-session gratification utility with a session-level habit bonus governed by the user's historical habit stock. To make parameter estimation reliable on real-world interaction logs, we introduce a multi-task denoising module that extracts a calibrated engagement target from noisy click and completion feedback, and design a reliability-weighted hybrid reward that interpolates between population-level and personalized utility parameters according to user-level data support. Initialized via supervised fine-tuning, HabitSim optimizes session-level watch-time trajectories with Group Relative Policy Optimization (GRPO). Extensive experiments on two real-world datasets demonstrate that HabitSim outperforms traditional watch-time predictors and representative LLM-based simulators across video-level, session-level, and distributional metrics, while providing informative signals for downstream policy analysis and cold-start recommendation.",
+    "authors": [
+      "Zhipeng Yi",
+      "Ruizi Wang",
+      "Chen Xu",
+      "Chuyuan Wang",
+      "Xiaoshuang Chen",
+      "Kaiqiao Zhan",
+      "Yongqi Liu",
+      "Wenjie Wang"
+    ],
+    "published": "2026-12-14T06:29:52Z",
+    "url": "https://arxiv.org/abs/2612.21573v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.21573v1",
+    "explanation": {
+      "problem": "如何让大模型模拟的用户在连续刷短视频时，既符合单次会话内的观看规律，又保持跨会话的消费强度一致性，从而替代昂贵的线上实验来评估推荐策略。",
+      "method": "先用多任务模型对点击和完播反馈去噪，得到平滑的参与度目标；再按经济学习惯理论拟合奖励，包含视频内递减满足度和对会话平均观看强度偏离历史习惯水平的平方惩罚，并分别拟合全局与个性化参数，按验证集拟合度和历史长度加权融合；最后用监督微调初始化大模型，再用组相对策略优化按会话级奖励训练其生成观看时长序列。",
+      "application": "推测可借鉴其习惯奖励与去噪目标设计，用于短视频或电商推荐中的离线策略评估、多样性重排分析和冷启动数据增强；但需自行验证模拟器保真度与真实线上效果的一致性。",
+      "caveat": "证据全部来自两个数据集的离线评估与仿真实验，未做线上A/B，且模拟器仅生成观看时长，未覆盖点赞、分享、退出等离散行为。"
+    },
+    "title_zh": "HabitSim：面向短视频推荐用户模拟的习惯感知大语言模型",
+    "summary": "提出HabitSim，用经济学习惯形成理论构造会话级奖励（视频满足度均值加跨会话习惯偏离惩罚），经多任务去噪与全局/个性化混合奖励，以SFT加GRPO训练LLM模拟短视频观看时长轨迹。在THU和KuaiRec两个真实数据集上，视频级、会话级和分布指标均优于传统观看时长模型与代表性LLM模拟器，并用于离线多样性分析和冷启动数据增强。",
+    "reason": "对做短视频/推荐用户模拟与离线策略评估的工程师有直接参考价值：习惯奖励、去噪目标与可靠性加权个性化可迁移；但全部为离线评估，无线上A/B，且模拟器保真度仅以观看时长轨迹衡量。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 16,
+      "finding": "表2显示在THU和KuaiRec上，HabitSim在视频级MAE/RMSE、会话级MAE/RMSE和Wasserstein距离上均优于传统观看时长模型及RecAgent、DyTa4Rec、Agent4Rec、UserMirrorer、SFT等LLM基线，例如THU会话级MAE为1.7571对比SFT的2.6475；但这是离线轨迹预测评估，非线上A/B。"
+    },
+    "tags": [
+      "用户模拟",
+      "LLM4Rec",
+      "短视频推荐",
+      "强化学习后训练",
+      "习惯形成"
+    ],
+    "institutions": [
+      "University of Science and Technology of China",
+      "Renmin University of China",
+      "Kuaishou Technology"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 24
   }
 }
