@@ -4832,5 +4832,50 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 5
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.23681v1": {
+    "id": "2612.23681",
+    "title": "Are LLM Rankers Worth It? Compact Fine-Tuned Rankers on Two Financial Retrieval Tasks",
+    "abstract": "Large language models (LLMs) offer flexible relevance ranking but impose substantial inference costs. Is this cost justified, or can supervised learning offer a more economical alternative? We study two financial retrieval settings. On FiQA, an open-corpus benchmark, fine-tuning a compact MiniLM reranker yields limited gains over its pretrained starting point (at most 0.351 versus 0.347 nDCG@10), consistent with limits on both evidence accessibility and supervision: a quarter of test queries have no labeled relevant passage among their BM25 top-100 candidates, and 98.7% of those candidates are unlabeled. PRISM, a published LLM pipeline, derives most of its FiQA gain from a stronger retriever (OpenAI text embeddings) rather than GPT-5 reranking. On FinAgentBench, where the search is confined to a single filing and experts label every passage, our three-model MiniLM pipeline placed second among 50 teams (0.723 nDCG@5), above PRISM (0.712), with deterministic rankings and without its $0.146 per-query API cost. These findings suggest that the value of LLM-based ranking depends on evidence accessibility and supervision quality: when reliable labels are obtainable, learning relevance offline can offer a competitive alternative to costly query-time reasoning. Code for our FinAgentBench pipeline is available at https://github.com/hutuhehe/icaif25-agentic-retrieval-pipeline",
+    "authors": [
+      "Yuzhen Hu",
+      "Duy Tuong Phuoc Pham",
+      "Kikwang Kim"
+    ],
+    "published": "2026-12-15T04:01:00Z",
+    "url": "https://arxiv.org/abs/2612.23681v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.23681v1",
+    "explanation": {
+      "problem": "在金融检索里，花大价钱用大模型做重排到底值不值，还是用便宜的小模型微调就够了。",
+      "method": "在两个金融检索基准上做对照实验。开放语料场景用BM25取候选，微调小型交叉编码器重排器，并改变训练数据量、全量微调与低秩适配，同时分析候选覆盖率和标注完整度。单文件场景用三个小型编码器分别做文档类型排序、混合检索和两阶段重排，重排器先在局部段落上训练，再用模型自己打高分的无关段落做难负例精修。最后与已发表的LLM管线比较效果和单次查询成本。",
+      "application": "电商推荐可借鉴其“先量化召回覆盖与标注完整度，再决定是否投入LLM重排”的决策流程，以及用模型自挖难负例做轻量精修的训练策略（推测）。",
+      "caveat": "仅两个基准、种子少、单一微调配方，且LLM基线取自已发表结果而非同环境复现，两基准差异多因素混杂无法单独归因。"
+    },
+    "title_zh": "LLM重排器值得吗？两个金融检索任务上的紧凑微调重排器",
+    "summary": "论文在两个金融检索基准上比较紧凑微调重排器与LLM重排管线：开放语料FiQA上微调MiniLM几乎无增益（0.351对0.347），增益主要来自更强检索器；单文件FinAgentBench上三模型MiniLM管线以0.723 nDCG@5位列50队第二，超过PRISM的0.712且无按查询API成本。",
+    "reason": "对精排工程师有直接价值：给出“先查召回覆盖与标注质量，再决定是否上LLM重排”的决策框架，但结论仅基于两个差异很大的基准，且LLM基线为已发表结果而非同环境复现。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 3,
+      "finding": "FiQA上微调MiniLM最高仅0.351 nDCG@10，与预训练0.347的配对bootstrap区间含零，且PRISM消融显示换更强检索器带来0.347到0.550的提升而GPT-5重排无增益。"
+    },
+    "tags": [
+      "重排",
+      "LLM重排",
+      "微调",
+      "标注不完整",
+      "成本效益"
+    ],
+    "institutions": [
+      "University of Houston"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 8
   }
 }
