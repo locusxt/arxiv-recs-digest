@@ -4651,5 +4651,65 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 8
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.25623v1": {
+    "id": "2612.25623",
+    "title": "Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates",
+    "abstract": "Modern recommender systems typically score user-item pairs independently, even though users consume recommendations as ordered slates. This mismatch prevents rankers from modeling how an item's utility depends on earlier recommendations and can place redundant content close together, reducing diversity and degrading user experience. To solve this problem, we propose Generative Contextual Ranking (GCR), which replaces independent scoring with autoregressive, request-level slate construction. At each step, GCR selects an item conditioned on the user's history and the items already placed, capturing inter-item effects such as topical redundancy, complementarity and position dependence. GCR is a lightweight architectural change that can be inserted at any ranking stage without a full-stack rewrite. Its principal cost is the serving overhead of autoregressive decoding, which we offset with a set of serving optimizations that improve throughput by approximately 10x. Experiments on a large-scale short-form video platform and on a public benchmark demonstrate GCR can improve offline prediction quality and deliver statistically significant online gains.",
+    "authors": [
+      "Lawrence Liu",
+      "Wenjie Hu",
+      "Renjie Jiang",
+      "Bin Kuang",
+      "Xuezhu Tian",
+      "Li Yu",
+      "Bin Ren",
+      "Maggie Wu",
+      "Songbin Liu",
+      "Peng Wu",
+      "Linna Du",
+      "Tianqi Lu",
+      "Ziliang Zhao",
+      "Xuhang He",
+      "Yuting Zhang",
+      "Rui Li",
+      "Qunshu Zhang",
+      "Ji Liu"
+    ],
+    "published": "2026-12-15T23:31:12Z",
+    "url": "https://arxiv.org/abs/2612.25623v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.25623v1",
+    "explanation": {
+      "problem": "现有排序把每个候选单独打分，无法感知同一请求里已经排在前面的内容，导致相似内容扎堆、列表整体体验变差。",
+      "method": "输入用户历史、用户特征和候选集，编码器先汇总用户上下文；解码器让每个候选既关注用户历史，又因果地关注本请求已选出的前缀，从而随前缀变化更新各候选的互动预测。每步用价值模型把多任务预测压成单一分数，再叠加配置化的多样性与业务约束，贪心选出下一个物品并加入前缀，直到列表填满。训练时用日志中真实展示序列做教师强制并行计算，推理时逐步自回归解码。",
+      "application": "推测：电商推荐可在精排后或重排阶段接入类似的前缀条件化打分，把多样性、同品类去重等规则从后置修补改为解码内约束，并复用KV缓存与图编译控制延迟。",
+      "caveat": "线上A/B只对比了完整GCR系统与生成-评估基线，未单独消融策略层或上下文条件化的贡献，且内部数据指标经过轻度扰动。"
+    },
+    "title_zh": "生成式上下文排序：推荐列表的请求级全局优化",
+    "summary": "提出GCR，在请求级按已选前缀自回归地逐个挑选真实候选物品，并把多样性/业务策略层放进解码循环内执行，从而建模物品间冗余与互补效应。离线NE在靠后位置收益更大，线上A/B在观看时长、转发、关注等指标上显著提升，且通过KV缓存、批处理、动态分页与图编译把吞吐提升约10倍。",
+    "reason": "可直接借鉴其“前缀条件化打分+策略层内嵌解码”的请求级重排思路与GPU原生服务优化，但线上收益是整套系统对生成-评估基线的对比，未单独验证策略层或各模块贡献。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 9,
+      "finding": "线上A/B中GCR作为后精排重排器对比生成-评估基线，观看时长+0.60%、播放+0.23%、转发+2.84%、关注+4.85%，但这是整套系统对比，未单独验证策略层或上下文模块。"
+    },
+    "tags": [
+      "生成式重排",
+      "请求级列表优化",
+      "自回归解码",
+      "多样性约束",
+      "推理吞吐优化"
+    ],
+    "institutions": [
+      "Meta AI"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 15
   }
 }
