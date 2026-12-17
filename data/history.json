@@ -5731,6 +5731,251 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-18",
+      "candidates": 309,
+      "papers": [
+        {
+          "id": "2612.26106",
+          "title": "RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving",
+          "abstract": "Industrial ranking models increasingly unify feature interaction and sequence modeling to scale dense capacity and sequence length. Yet most existing unified backbones struggle to handle heterogeneous fields and multi-domain histories while balancing efficiency with bidirectional information flow, often incurring high complexity or behavioral noise. We propose RecFormer, a unified Encoder--Decoder architecture designed for dense--sequence co-scaling and industrial serving. A Domain-Aware SeqEncoder (DASE) applies domain-specific attention to each behavior domain without candidate conditioning for efficient encoding, while a Target-Aware SeqEncoder (TASE) updates compact Seq Memory Tokens condensed from long histories with candidate feedback. A SeqDecoder then reads both encoded sequences and Seq Memory Tokens into heterogeneous non-sequential tokens for scalable feature interaction. We co-design this architecture with training and serving optimizations such as ragged operators, agentic kernel fusion, user-shared precomputation, and mixed-precision inference. Experiments on public benchmarks and an industrial advertising dataset show that RecFormer outperforms prior baselines and scales steadily with dense capacity and sequence length. In production, multi-channel distillation transfers knowledge from an 11.5B offline teacher to a 3.5BA1.9B student with 12K sequences for online serving. Deployed to full traffic in Weixin Video Accounts Ads pCVR without increasing serving cost, RecFormer-1.1B achieves a +2.16% GMV lift over MixFormer-1.1B, and scaling further to RecFormer-3.5BA1.9B adds another +3.12% GMV lift with higher serving throughput.",
+          "authors": [
+            "Tingyu Jiang",
+            "Yuan Le",
+            "Jianyang Zhai",
+            "Yang Feng",
+            "Xiongwen Yang",
+            "Chunwen Pan",
+            "Xin Xiong",
+            "Bin Hu",
+            "Kai Fu",
+            "Yunxing Xin",
+            "Chenhao Qiu",
+            "Tianxing Bu",
+            "Chengrui Zhang",
+            "Ling Chen",
+            "Zikai Xu",
+            "Zidong Gao",
+            "Chen Cai",
+            "Yufan Bai",
+            "Wei Wei",
+            "Xinyu Lv",
+            "Jianan Wang",
+            "Zexuan Cheng",
+            "Yuan Wang",
+            "Yue Liu",
+            "Xiangyu Zhang",
+            "Luxin Zhang",
+            "Anan Liu",
+            "Jiulong You",
+            "Jun Zhang",
+            "Lifeng Wang",
+            "Zhaoren Wu",
+            "Jie Jiang"
+          ],
+          "published": "2026-12-16T08:03:42Z",
+          "url": "https://arxiv.org/abs/2612.26106v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.26106v1",
+          "explanation": {
+            "problem": "如何让特征交互和长行为序列在同一个模型里一起做大，同时还能在线上低延迟地服务几百个候选。",
+            "method": "先把用户、候选、上下文等非序列字段切成令牌，把多域行为序列按域分别编码：主域用全注意力，辅助域用局部稀疏注意力，且不依赖候选，便于跨候选复用。再用候选信息把长序列分段压缩成少量记忆令牌，让这些记忆令牌读取非序列令牌并跨域交互，最后由非序列令牌读取原始序列与记忆令牌做特征交互。训练侧用变长算子、掩码注意力与算子融合，推理侧把用户侧计算前移复用，并用大教师模型多通道蒸馏到小模型。",
+            "application": "电商精排可借鉴“用户侧序列编码与候选解耦、候选侧只读压缩记忆”的拆分，把用户侧计算前移到召回或预计算并跨候选复用；也可借鉴按域区分注意力范围与多通道蒸馏。以上为推测。",
+            "caveat": "线上GMV提升是骨干替换与蒸馏的联合结果，第二次升级未拆分更大模型与多通道蒸馏各自贡献，且部分推理硬件不同导致MFU不可直接比较。"
+          },
+          "title_zh": "RecFormer：从协同扩展走向工业级服务的统一特征交互与序列建模",
+          "summary": "提出编码器-解码器统一骨干：按行为域分别编码原始序列（与候选无关、可跨候选复用），用候选引导的压缩记忆令牌承载跨域与目标信息，再在非序列令牌上做特征交互，并配套训练/推理优化与多通道蒸馏。公开基准与工业广告数据上优于LONGER+RankMixer、OneTrans、HyFormer、MixFormer等基线，微信视频号广告pCVR全量A/B中相对MixFormer-1.1B取得+2.16% GMV，再扩到蒸馏后的3.5B学生模型另增+3.12% GMV且吞吐更高。",
+          "reason": "对精排统一建模、长序列与多候选复用有直接参考价值，但线上收益是架构升级与蒸馏的联合效果，未单独拆分。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 12,
+            "finding": "线上用户级随机A/B显示：RecFormer-1.1B相对MixFormer-1.1B提升AUC +0.37pp、GMV +2.16%，p99延迟由63ms降至56ms；升级到3.5B学生模型并改用多通道蒸馏后，相对前者再提升AUC +0.38pp、GMV +3.12%，但论文明确该测试未拆分更大模型与蒸馏各自的贡献。"
+          },
+          "tags": [
+            "统一排序模型",
+            "长序列建模",
+            "特征交互",
+            "知识蒸馏",
+            "工业部署"
+          ],
+          "institutions": [
+            "Tencent Inc."
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 17
+        },
+        {
+          "id": "2612.25623",
+          "title": "Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates",
+          "abstract": "Modern recommender systems typically score user-item pairs independently, even though users consume recommendations as ordered slates. This mismatch prevents rankers from modeling how an item's utility depends on earlier recommendations and can place redundant content close together, reducing diversity and degrading user experience. To solve this problem, we propose Generative Contextual Ranking (GCR), which replaces independent scoring with autoregressive, request-level slate construction. At each step, GCR selects an item conditioned on the user's history and the items already placed, capturing inter-item effects such as topical redundancy, complementarity and position dependence. GCR is a lightweight architectural change that can be inserted at any ranking stage without a full-stack rewrite. Its principal cost is the serving overhead of autoregressive decoding, which we offset with a set of serving optimizations that improve throughput by approximately 10x. Experiments on a large-scale short-form video platform and on a public benchmark demonstrate GCR can improve offline prediction quality and deliver statistically significant online gains.",
+          "authors": [
+            "Lawrence Liu",
+            "Wenjie Hu",
+            "Renjie Jiang",
+            "Bin Kuang",
+            "Xuezhu Tian",
+            "Li Yu",
+            "Bin Ren",
+            "Maggie Wu",
+            "Songbin Liu",
+            "Peng Wu",
+            "Linna Du",
+            "Tianqi Lu",
+            "Ziliang Zhao",
+            "Xuhang He",
+            "Yuting Zhang",
+            "Rui Li",
+            "Qunshu Zhang",
+            "Ji Liu"
+          ],
+          "published": "2026-12-15T23:31:12Z",
+          "url": "https://arxiv.org/abs/2612.25623v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.25623v1",
+          "explanation": {
+            "problem": "现有排序把每个候选单独打分，无法感知同一请求里已经排在前面的内容，导致相似内容扎堆、列表整体体验变差。",
+            "method": "输入用户历史、用户特征和候选集，编码器先汇总用户上下文；解码器让每个候选既关注用户历史，又因果地关注本请求已选出的前缀，从而随前缀变化更新各候选的互动预测。每步用价值模型把多任务预测压成单一分数，再叠加配置化的多样性与业务约束，贪心选出下一个物品并加入前缀，直到列表填满。训练时用日志中真实展示序列做教师强制并行计算，推理时逐步自回归解码。",
+            "application": "推测：电商推荐可在精排后或重排阶段接入类似的前缀条件化打分，把多样性、同品类去重等规则从后置修补改为解码内约束，并复用KV缓存与图编译控制延迟。",
+            "caveat": "线上A/B只对比了完整GCR系统与生成-评估基线，未单独消融策略层或上下文条件化的贡献，且内部数据指标经过轻度扰动。"
+          },
+          "title_zh": "生成式上下文排序：推荐列表的请求级全局优化",
+          "summary": "提出GCR，在请求级按已选前缀自回归地逐个挑选真实候选物品，并把多样性/业务策略层放进解码循环内执行，从而建模物品间冗余与互补效应。离线NE在靠后位置收益更大，线上A/B在观看时长、转发、关注等指标上显著提升，且通过KV缓存、批处理、动态分页与图编译把吞吐提升约10倍。",
+          "reason": "可直接借鉴其“前缀条件化打分+策略层内嵌解码”的请求级重排思路与GPU原生服务优化，但线上收益是整套系统对生成-评估基线的对比，未单独验证策略层或各模块贡献。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 9,
+            "finding": "线上A/B中GCR作为后精排重排器对比生成-评估基线，观看时长+0.60%、播放+0.23%、转发+2.84%、关注+4.85%，但这是整套系统对比，未单独验证策略层或上下文模块。"
+          },
+          "tags": [
+            "生成式重排",
+            "请求级列表优化",
+            "自回归解码",
+            "多样性约束",
+            "推理吞吐优化"
+          ],
+          "institutions": [
+            "Meta AI"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 15
+        },
+        {
+          "id": "2612.25649",
+          "title": "CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions",
+          "abstract": "A promotional slot often has to pick one action among unlike conversions: signing up for a subscription or credit product (binary), taking a delivery or completing transactions (counts), or redeeming cash rewards (continuous dollars). These labels do not share a relevance scale, and they are not worth the same. Standard learning-to-rank assumes they do, so richer label spaces produce more dispersed pairwise label differences and a shared optimizer can allocate capacity by label resolution rather than user affinity. Scalar per-type reweighting cannot compress that within-type dispersion. We formalize this as heterogeneous entity ranking and present CaVE, a comparable-value mixture-of-experts that makes expected-value ranking well-defined across types. CaVE maps each raw label to a common conversion event so per-type probabilities are comparable, pairs them with an externally estimated causal value term, and routes a shared expert pool with a type-conditioned gate so representations do not collapse. Two heads on the same representation give a controllable value-coverage choice. CaVE-M keeps value out of training, ranks by p*V at scoring, attains the highest value-weighted NDCG (0.762) and expected-value capture (0.870), and can retarget without retraining, but concentrates (coverage 0.332). CaVE-V folds value into training; it trades a little value quality (vNDCG 0.691) for broader coverage (0.622) and is what we deploy. In a large-scale online A/B test against a conversion-optimized production ranker, CaVE-V lifted 30-day customer lifetime revenue by 0.48%. High-value conversions rose, the low-value binary type fell, and click-through per user rose 16%, without collapsing onto a single type.",
+          "authors": [
+            "Keerthi Gopalakrishnan",
+            "Aysenur Inan",
+            "Abhinav Prakash",
+            "Yokila Arora",
+            "Sushant Kumar",
+            "Kannan Achan"
+          ],
+          "published": "2026-12-15T23:56:16Z",
+          "url": "https://arxiv.org/abs/2612.25649v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.25649v1",
+          "explanation": {
+            "problem": "同一个推荐坑位要在订阅、配送、返现等标签尺度完全不同的转化之间排出先后，而常规排序模型默认这些标签可以直接比较。",
+            "method": "先把每种转化的原始标签统一映射为“是否发生转化”这一共同事件，用各自的分类型预测头输出可跨类型比较的概率；再用带类型嵌入的门控从共享专家池中为每种类型生成专属表示，避免所有类型塌缩成同一表示。价值项由外部因果估计给出，有两种用法：一种只在打分时用概率乘价值，另一种在训练时用价值加权效用头、线上直接按效用排序。",
+            "application": "推测：电商精排若需在同一坑位比较加购、下单、订阅、返现等异构目标，可借鉴“共同事件概率×增量价值”的分解与类型条件门控，并保留覆盖度指标防止集中到单一高价值类型。",
+            "caveat": "价值项依赖无混淆假设的外部估计，离线结果为无置信区间的单次点估计，且未做价值替换的线上A/B。"
+          },
+          "title_zh": "CaVE：用于异构转化排序的可比价值混合专家模型",
+          "summary": "论文提出异构实体排序问题：同一坑位需在标签空间不可比的多种转化（二值、计数、连续金额）间排序，并指出标量重加权无法压缩类型内标签差异离散度。CaVE将各类型标签映射到共同转化事件得到可比概率，再与外部估计的增量价值项结合，用类型条件门控的混合专家避免路由坍缩；离线CaVE-M的vNDCG最高但覆盖集中，部署的CaVE-V在覆盖与价值间折中，线上A/B相对转化优化生产排序器提升30天客户终身收入0.48%。",
+          "reason": "把“可比概率×因果价值”的分解与类型条件门控用于异构转化排序，可直接借鉴到多目标精排；但价值项为外部估计、离线为单次点估计且未做价值替换的线上A/B。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 5,
+            "finding": "离线单次点估计显示CaVE-M的vNDCG最高（0.762）但覆盖仅0.332，部署的CaVE-V以vNDCG 0.691换取覆盖0.622；共享门控变体覆盖与门控分歧均为0，说明EV需与vNDCG、覆盖度一起读。"
+          },
+          "tags": [
+            "异构转化排序",
+            "混合专家",
+            "因果价值",
+            "学习排序",
+            "多目标精排"
+          ],
+          "institutions": [
+            "Walmart Global Tech"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 8
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 10,
+          "prompt_tokens": 141455,
+          "completion_tokens": 6132,
+          "total_tokens": 147587,
+          "prompt_cache_hit_tokens": 22656,
+          "prompt_cache_miss_tokens": 118799,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.00"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "353.00"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 141455,
+        "completion_tokens": 6132,
+        "total_tokens": 147587,
+        "prompt_cache_hit_tokens": 22656,
+        "prompt_cache_miss_tokens": 118799,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.00"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "353.00"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -5816,7 +6061,10 @@
     "2612.21451",
     "2612.21696",
     "2612.22527",
-    "2612.22932"
+    "2612.22932",
+    "2612.25623",
+    "2612.25649",
+    "2612.26106"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -5828,6 +6076,7 @@
     "bidirectionalacrossitemssequentialwithinidshierarchypreservingmaskeddiscretediffusionforgenerativerecommendation",
     "bragbayesianretrievalaugmentedgeneration",
     "breakingthetiepersonalizedrerankingforrelevancesaturatededucationalusergeneratedcontentsearch",
+    "cavecomparablevaluemixtureofexpertsforrankingheterogeneousconversions",
     "ccrankmixerviewcenteredtrainingofpertokenffnsforindustrialranking",
     "cemacrossentitymultimodalalignmentforlocallifenoteretrievalatamap",
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
@@ -5848,6 +6097,7 @@
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
     "fromstablesemanticstofinegrainedsignalshierarchicalsemanticresiduallearningforscalablerobustandpredictablerecommendation",
+    "generativecontextualrankingrequestlevelglobaloptimizationofrecommendationslates",
     "gramrrgenerativerationalealignmentformultiintentretrievalandrankinginecommercesearch",
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
     "hierarchicalconditionaltransitionmemoryforgenerativerecommendation",
@@ -5885,6 +6135,7 @@
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
     "prosperllmsassparseretrieversforfirststageproductsearch",
     "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
+    "recformerunifiedfeatureinteractionandsequencemodelingfromcoscalingtoindustrialserving",
     "returnofthegraphcosteffectivelargekannsforproductionsearchandrecommendation",
     "rlefreinforcementlearningfromecosystemfeedbackforllmpoweredindustrialretrieval",
     "roblockwideanddeepscalingofrecommendersystemsviaembeddingcollapsemitigation",
