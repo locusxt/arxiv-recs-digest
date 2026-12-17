@@ -4711,5 +4711,79 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 15
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.26106v1": {
+    "id": "2612.26106",
+    "title": "RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving",
+    "abstract": "Industrial ranking models increasingly unify feature interaction and sequence modeling to scale dense capacity and sequence length. Yet most existing unified backbones struggle to handle heterogeneous fields and multi-domain histories while balancing efficiency with bidirectional information flow, often incurring high complexity or behavioral noise. We propose RecFormer, a unified Encoder--Decoder architecture designed for dense--sequence co-scaling and industrial serving. A Domain-Aware SeqEncoder (DASE) applies domain-specific attention to each behavior domain without candidate conditioning for efficient encoding, while a Target-Aware SeqEncoder (TASE) updates compact Seq Memory Tokens condensed from long histories with candidate feedback. A SeqDecoder then reads both encoded sequences and Seq Memory Tokens into heterogeneous non-sequential tokens for scalable feature interaction. We co-design this architecture with training and serving optimizations such as ragged operators, agentic kernel fusion, user-shared precomputation, and mixed-precision inference. Experiments on public benchmarks and an industrial advertising dataset show that RecFormer outperforms prior baselines and scales steadily with dense capacity and sequence length. In production, multi-channel distillation transfers knowledge from an 11.5B offline teacher to a 3.5BA1.9B student with 12K sequences for online serving. Deployed to full traffic in Weixin Video Accounts Ads pCVR without increasing serving cost, RecFormer-1.1B achieves a +2.16% GMV lift over MixFormer-1.1B, and scaling further to RecFormer-3.5BA1.9B adds another +3.12% GMV lift with higher serving throughput.",
+    "authors": [
+      "Tingyu Jiang",
+      "Yuan Le",
+      "Jianyang Zhai",
+      "Yang Feng",
+      "Xiongwen Yang",
+      "Chunwen Pan",
+      "Xin Xiong",
+      "Bin Hu",
+      "Kai Fu",
+      "Yunxing Xin",
+      "Chenhao Qiu",
+      "Tianxing Bu",
+      "Chengrui Zhang",
+      "Ling Chen",
+      "Zikai Xu",
+      "Zidong Gao",
+      "Chen Cai",
+      "Yufan Bai",
+      "Wei Wei",
+      "Xinyu Lv",
+      "Jianan Wang",
+      "Zexuan Cheng",
+      "Yuan Wang",
+      "Yue Liu",
+      "Xiangyu Zhang",
+      "Luxin Zhang",
+      "Anan Liu",
+      "Jiulong You",
+      "Jun Zhang",
+      "Lifeng Wang",
+      "Zhaoren Wu",
+      "Jie Jiang"
+    ],
+    "published": "2026-12-16T08:03:42Z",
+    "url": "https://arxiv.org/abs/2612.26106v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.26106v1",
+    "explanation": {
+      "problem": "如何让特征交互和长行为序列在同一个模型里一起做大，同时还能在线上低延迟地服务几百个候选。",
+      "method": "先把用户、候选、上下文等非序列字段切成令牌，把多域行为序列按域分别编码：主域用全注意力，辅助域用局部稀疏注意力，且不依赖候选，便于跨候选复用。再用候选信息把长序列分段压缩成少量记忆令牌，让这些记忆令牌读取非序列令牌并跨域交互，最后由非序列令牌读取原始序列与记忆令牌做特征交互。训练侧用变长算子、掩码注意力与算子融合，推理侧把用户侧计算前移复用，并用大教师模型多通道蒸馏到小模型。",
+      "application": "电商精排可借鉴“用户侧序列编码与候选解耦、候选侧只读压缩记忆”的拆分，把用户侧计算前移到召回或预计算并跨候选复用；也可借鉴按域区分注意力范围与多通道蒸馏。以上为推测。",
+      "caveat": "线上GMV提升是骨干替换与蒸馏的联合结果，第二次升级未拆分更大模型与多通道蒸馏各自贡献，且部分推理硬件不同导致MFU不可直接比较。"
+    },
+    "title_zh": "RecFormer：从协同扩展走向工业级服务的统一特征交互与序列建模",
+    "summary": "提出编码器-解码器统一骨干：按行为域分别编码原始序列（与候选无关、可跨候选复用），用候选引导的压缩记忆令牌承载跨域与目标信息，再在非序列令牌上做特征交互，并配套训练/推理优化与多通道蒸馏。公开基准与工业广告数据上优于LONGER+RankMixer、OneTrans、HyFormer、MixFormer等基线，微信视频号广告pCVR全量A/B中相对MixFormer-1.1B取得+2.16% GMV，再扩到蒸馏后的3.5B学生模型另增+3.12% GMV且吞吐更高。",
+    "reason": "对精排统一建模、长序列与多候选复用有直接参考价值，但线上收益是架构升级与蒸馏的联合效果，未单独拆分。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 12,
+      "finding": "线上用户级随机A/B显示：RecFormer-1.1B相对MixFormer-1.1B提升AUC +0.37pp、GMV +2.16%，p99延迟由63ms降至56ms；升级到3.5B学生模型并改用多通道蒸馏后，相对前者再提升AUC +0.38pp、GMV +3.12%，但论文明确该测试未拆分更大模型与蒸馏各自的贡献。"
+    },
+    "tags": [
+      "统一排序模型",
+      "长序列建模",
+      "特征交互",
+      "知识蒸馏",
+      "工业部署"
+    ],
+    "institutions": [
+      "Tencent Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 17
   }
 }
