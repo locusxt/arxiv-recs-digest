@@ -4785,5 +4785,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 17
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.26242v1": {
+    "id": "2612.26242",
+    "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
+    "abstract": "Music search queries are often ambiguous: \"red\" could be a song, an album, or an artist, depending on the user's intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user's history, requires no separate user tower or additional training. A relevance-gated score combines user features with the base ranker and prevents filter bubbles. The personalization term pairs a discovery signal (taste similarity) with a historical-match signal (play-count affinity), and the mechanism degrades gracefully when no history is available. Online A/B testing on the US storefront yields +0.26% overall conversion and +0.56% on affected sessions, and the mechanism now runs worldwide.",
+    "authors": [
+      "Vishalaksh Aggarwal",
+      "Suriya Venkatesan",
+      "Jagan Varadarajan",
+      "Nick Tucey",
+      "Santosh Shankar"
+    ],
+    "published": "2026-12-16T09:47:33Z",
+    "url": "https://arxiv.org/abs/2612.26242v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.26242v1",
+    "explanation": {
+      "problem": "音乐搜索词短且歧义大，同一查询可能指向歌曲、专辑或歌手，需要在不违背用户查询意图的前提下用个人品味重排结果。",
+      "method": "先用双塔嵌入模型把查询和条目映射到同一向量空间，条目向量融合文本、音频与统计特征；用户向量取最近收听历史条目向量的均值，无需单独训练用户塔。重排时在基础排序分上叠加个性化分，但用文本匹配度和热度构造门控系数：强匹配时完全放行，中等匹配时按热度缩放，低于相关性下限时置零，从而阻止低相关但高亲和度的条目被推上来。个性化分由品味相似度（发现新内容）和播放次数亲和度（历史偏好）两部分组成，无历史时回退到门店级粗粒度个性化。",
+      "application": "推测：电商搜索可在精排阶段复用该思路，用用户近期行为条目嵌入均值构造轻量用户向量，并以查询-商品文本匹配分作为门控，限制个性化加成只作用于相关商品，避免历史偏好把不相关商品顶到前面。",
+      "caveat": "证据仅为美国区14天线上A/B，缺少离线消融与各模块单独归因，门控阈值与权重为手工调参。"
+    },
+    "title_zh": "当品味遇上意图：Apple Music 搜索中的相关性门控个性化",
+    "summary": "论文提出一种相关性门控个性化机制：用用户历史条目嵌入的均值作为轻量用户向量，并以基础排序器的文本匹配与热度信号构造门控，把个性化加成限制在查询相关条目上，同时结合品味相似度与播放次数亲和度两个信号。美国区14天线上A/B显示整体转化+0.26%、受影响会话+0.56%，平均点击位置下降，端到端P95延迟增加约20ms。",
+    "reason": "门控式个性化可直接迁移到电商搜索精排，防止历史偏好压过查询意图，但仅有线上A/B、无离线消融，且门控为手工规则。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "search",
+    "evidence": {
+      "page": 4,
+      "finding": "美国区14天三臂20%流量线上A/B显示，胜出实验组整体转化+0.259%、受影响会话+0.565%，平均点击位置分别下降0.606%和1.60%，双侧t检验α=0.05显著；但未报告离线消融或各模块单独归因。"
+    },
+    "tags": [
+      "搜索个性化",
+      "相关性门控",
+      "精排重排",
+      "线上A/B",
+      "冷启动"
+    ],
+    "institutions": [
+      "Apple"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 5
   }
 }
