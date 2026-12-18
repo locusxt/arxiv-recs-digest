@@ -4930,5 +4930,68 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.27628v1": {
+    "id": "2612.27628",
+    "title": "Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations",
+    "abstract": "Recent successes of large language models (LLMs) and reasoning models have inspired LLM-native generative retrieval, leveraging their language and reasoning capabilities. Such a model first tokenizes items and users as semantic IDs (SIDs), grounds them in language, then learns the recommendation system itself: what items and users are, and why they interact. As the backbone remains a LLM, it can also emit a rationale before the SIDs it recommends. Reasoning recommendation models have therefore attracted attention. We report on this approach for large-scale In-Feed Recommendations (IFR), describing three challenges and solutions. First, inference-time reasoning narrows exploration: a single rationale conditions the entire beam and collapses retrieval diversity, costly on IFR where user interests are highly diffuse. We show reasoning data retains its meaning when used as recommendation foundation rather than emitted at inference. Second, because the model is trained on logged sequences, serving reproduces the training data's temporal distribution, biasing toward old items for returning users with older histories. We solve this by conditioning SID generation on a recency token, guiding the model toward current items. Third, the SID corpus is not fixed. New items arrive continuously, leaving a trained model biased toward SIDs seen in training and weak on new items; we address this with incremental training via rolling-window masked sequence updates.",
+    "authors": [
+      "Wenhan Gao",
+      "Sourabh Kulkarni",
+      "Shubhanshu Mishra",
+      "Wenjun Zhao",
+      "Alvin Chen",
+      "Jiarui Feng",
+      "Xiyuan Wang",
+      "Wenyu Wang",
+      "Luoshu Wang",
+      "Yao Wu",
+      "Zheng Wu",
+      "Nazanin Khosravani",
+      "Li Yu",
+      "Ke Pan",
+      "Haomin Yu",
+      "Chenglin Wei",
+      "Tao Jia",
+      "Dongqi Fu",
+      "Jerry Fu",
+      "Sri Reddy",
+      "Hong Li"
+    ],
+    "published": "2026-12-16T23:02:36Z",
+    "url": "https://arxiv.org/abs/2612.27628v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.27628v1",
+    "explanation": {
+      "problem": "把大模型直接当推荐检索器上线时，推理会压缩多样性、老用户被推旧内容、新物品学不到。",
+      "method": "先把物品和用户编码成语义ID并用自然语言解释数据打底训练；推理时不输出推理文本，只保留其学到的知识；在序列中插入距上次互动的时间分桶标记，让模型区分活跃与久未回访用户；新物品到来时按滚动窗口重建历史，只对新增互动计算损失，旧前缀仅作上下文。",
+      "application": "推测：电商可用时间分桶标记缓解老用户推旧品，用滚动窗口掩码增量训练应对新品冷启动，并避免推理时生成解释文本以保召回多样性。",
+      "caveat": "仅2页短文，实验为离线Recall指标，无线上A/B、无完整基线对照，端到端收益未验证。"
+    },
+    "title_zh": "挑战与解决方案：将LLM原生生成式检索扩展到大规模信息流推荐",
+    "summary": "本文报告将LLM原生生成式检索用于大规模信息流推荐的三项工程挑战与对策：把推理数据用作推荐基础而非推理时输出、用时间新鲜度标记条件化生成、以及滚动窗口掩码序列增量更新。离线实验显示新鲜度标记提升召回、增量更新在约1/20新数据上接近全量训练效果，但全文仅2页、无线上A/B与完整对照。",
+    "reason": "对做生成式召回/重排的工程师有直接参考价值：新鲜度条件化与增量更新思路可迁移，但证据仅为离线召回指标且篇幅极短。",
+    "score": 66,
+    "rubric": {
+      "fit": 4,
+      "evidence": 2,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 2,
+      "finding": "离线Recall@400显示加入新鲜度标记后，久未回访用户（最近互动≥3天）的图片点赞召回从3.69%升至16.12%，但仅为离线指标、无线上验证。"
+    },
+    "tags": [
+      "生成式检索",
+      "语义ID",
+      "新鲜度条件化",
+      "增量训练",
+      "信息流推荐"
+    ],
+    "institutions": [
+      "Meta"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 2
   }
 }
