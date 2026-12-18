@@ -5140,5 +5140,68 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 16
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.27648v1": {
+    "id": "2612.27648",
+    "title": "Structure Before Scale? Exploratory Evidence on Formatting User Interaction Histories for LLM-based Generative Retrieval",
+    "abstract": "Large language models (LLMs) can be adapted to recommendation by fine-tuning directly on user interaction histories (UIHs), yet UIH serialization is usually treated as incidental. On Feed Recommendations, keeping the model, semantic IDs (SIDs), and training recipe fixed and changing only the UIH format lifts exact Recall@400 by up to 69.6% on photo and 32.7% on video posts. Five takeaways emerge: recency tokens help; media type is the largest single improvement; tagging every action gives the best semantic recall at slightly lower exact video recall; removing apparently weak events hurts; and longer or broader histories add little. In a matched comparison, supervising only new interactions further improves exact Recall@400 by 34.3%. These results motivate a structure-before-scale hypothesis: fix what the model sees before scaling what it sees.",
+    "authors": [
+      "Shubhanshu Mishra",
+      "Sourabh Kulkarni",
+      "Wenhan Gao",
+      "Wenjun Zhao",
+      "Alvin Chen",
+      "Jiarui Feng",
+      "Xiyuan Wang",
+      "Wenyu Wang",
+      "Luoshu Wang",
+      "Yao Wu",
+      "Zheng Wu",
+      "Nazanin Khosravani",
+      "Li Yu",
+      "Ke Pan",
+      "Haomin Yu",
+      "Chenglin Wei",
+      "Tao Jia",
+      "Dongqi Fu",
+      "Jerry Fu",
+      "Sri Reddy",
+      "Hong Li"
+    ],
+    "published": "2026-12-16T23:27:33Z",
+    "url": "https://arxiv.org/abs/2612.27648v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.27648v1",
+    "explanation": {
+      "problem": "在扩大数据和历史长度之前，用户行为历史该怎么写成文本喂给大模型，才能让生成式推荐更准。",
+      "method": "把用户历史中的每条交互序列化成带时间、媒体类型、动作和语义ID的文本，固定模型与训练配方，只改格式做对照。比较了加时间标签、加媒体类型、加全部动作、删弱事件、加长历史等变体，用约束解码生成候选并计算精确与语义召回。另试了只对新交互计算损失。",
+      "application": "推测：电商推荐可把浏览、加购、下单等行为按时间与品类显式标注后序列化，并尝试只对新交互计算损失，作为生成式重排或召回模型的输入格式基线。",
+      "caveat": "全部为单次运行的离线点估计，无线上A/B，且仅覆盖Feed图片与视频两类媒体。"
+    },
+    "title_zh": "结构先于规模？关于为基于LLM的生成式检索格式化用户交互历史的探索性证据",
+    "summary": "在固定模型、语义ID和训练配方的前提下，仅改变用户交互历史的序列化格式，在Feed推荐上使精确Recall@400最高提升69.6%（图片）和32.7%（视频）；另发现仅对新交互计算损失可再提升34.3%。",
+    "reason": "可直接借鉴其交互历史序列化设计（时间、媒体类型、动作标签）与聚焦监督思路，但证据仅为单次运行的离线点估计，无线上A/B。",
+    "score": 66,
+    "rubric": {
+      "fit": 4,
+      "evidence": 2,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 1,
+      "finding": "摘要报告在固定模型、语义ID和训练配方下仅改UIH格式，精确Recall@400在图片上最高提升69.6%、视频上32.7%，并称所有数字为单次运行点估计。"
+    },
+    "tags": [
+      "生成式检索",
+      "用户历史序列化",
+      "LLM4Rec",
+      "语义ID",
+      "召回评估"
+    ],
+    "institutions": [
+      "Meta"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 2
   }
 }
