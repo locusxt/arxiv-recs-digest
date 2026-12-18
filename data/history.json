@@ -5976,6 +5976,216 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-19",
+      "candidates": 316,
+      "papers": [
+        {
+          "id": "2612.27569",
+          "title": "Distinct Semantic IDs for Generative Retrieval via Collision Separation with Stage-Aware Quantized Residuals",
+          "abstract": "Generative retrieval and recommendation models decode semantic IDs (SIDs), short code sequences produced by a residual-quantized autoencoder (RQ-VAE). An RQ-VAE can assign the same SID to several items, including items unseen during training. These collisions can substantially hurt retrieval, because even a correctly generated SID cannot identify the intended item. We propose Direct SID Collision Separation (DSCS), an RQ-VAE training objective that pushes apart the encodings of items sharing an SID. At high strength on the original path, DSCS reduces collisions but lowers reconstruction quality and retrieval on most catalogs. Where retrieval falls, the right SID is generated less often. One possible explanation is that the collision loss moves item encodings while the codebooks stay fixed between refits. We therefore propose Stage-Aware Quantized Residuals (SAQR), where each codebook learns by gradient from its own residual and so moves with the encodings. With SAQR, DSCS at low strength reduces collisions while preserving much of SAQR's reconstruction gain. Across five public datasets spanning four retrieval task types, DSCS+SAQR yields an average relative improvement of 20% in strict retrieval recall@10 over the original RQ-VAE.",
+          "authors": [
+            "Anjie Fang",
+            "Alexandros Karatzoglou",
+            "Bhoomit Vasani",
+            "Shiv Vitaladevuni",
+            "David Buchaca Prats",
+            "Fernando Morales",
+            "Eva Mohedano Robles"
+          ],
+          "published": "2026-12-14T17:23:01Z",
+          "url": "https://arxiv.org/abs/2612.27569v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27569v1",
+          "explanation": {
+            "problem": "生成式检索中多个商品可能被分到同一个语义ID，导致模型即使生成正确ID也无法定位到目标商品。",
+            "method": "先用残差量化自编码器把商品向量逐层量化成短码序列作为语义ID；对共享同一完整ID的不同商品，在连续编码空间施加排斥损失把它们推开；同时让每一层码本从自身残差获得梯度，随编码一起更新，避免只移动编码而码本不动。",
+            "application": "推测可用于电商生成式召回/重排的语义ID分词器训练，在保持ID长度和推理成本不变的前提下降低同款变体碰撞，并需按目录监控碰撞率与严格召回。",
+            "caveat": "仅五个公开目录的离线实验，生成器固定为Qwen3-0.6B，无线上A/B，且SAQR各梯度改动未单独消融。"
+          },
+          "title_zh": "通过碰撞分离与阶段感知量化残差实现生成式检索的独特语义ID",
+          "summary": "论文针对RQ-VAE语义ID碰撞问题，提出碰撞分离损失DSCS与阶段感知量化残差训练路径SAQR，并在五个公开目录、四类检索任务上评估。低强度DSCS+SAQR相对原始RQ-VAE平均提升严格recall@10约20%，但增益主要来自SAQR，且仅限离线tokenizer与生成器实验。",
+          "reason": "对做生成式重排/语义ID的工程师有直接价值：给出碰撞率、重建与下游检索的联合评估框架，但仅离线公开数据、单一生成器，无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 7,
+            "finding": "表4显示低强度DSCS+SAQR相对原始RQ-VAE在五个公开目录上平均recall@10提升20.3%，但SAQR单独已提升15.7%，且高强度组合降至10.3%，说明增益主要来自SAQR而非碰撞分离。"
+          },
+          "tags": [
+            "语义ID",
+            "生成式检索",
+            "RQ-VAE",
+            "碰撞分离",
+            "量化训练"
+          ],
+          "institutions": [
+            "Amazon"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 16
+        },
+        {
+          "id": "2612.27439",
+          "title": "STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation",
+          "abstract": "Multi-task recommenders share parameters so that sparse tasks can borrow strength from dense ones. Progressive Layered Extraction (PLE) and its single-level form, Customized Gate Control (CGC), are widely used in industrial recommenders but leave two routes of interference uncontrolled. Every task reads the embeddings through unconstrained maps, so task gradients can conflict anywhere on them. Softmax gates give every shared expert a strictly positive weight, so every task, including the dense ones with their large gradients, keeps training all shared experts. STEM controls the first route with per-task embedding tables, which multiply the parameters, and leaves the second open. We propose STOP (Sparse Task-Orthogonal Projections), a variant of CGC that controls both routes with one embedding table and 0.1-0.7% more parameters. A single learned orthonormal basis splits each task input into a shared and a private subspace, and a stop-gradient lets the shared experts write only to the shared subspace, so per-sample gradients on the embeddings can conflict only within this subspace of tunable rank. We show that, through the task branches, this holds for all gradients the tasks send back if and only if their views are orthogonal outside the shared subspace. Sparsemax gates let a task opt out of the shared experts exactly. On KuaiRand-1K, STOP improves the mean AUC of CGC by 0.89 points, mostly on the two rarest tasks, whereas a second PLE level gains 0.55 points with 18% more parameters. There, sparse gating lets the dense tasks leave the shared experts to the sparse ones and raises the AUC of the three rarest tasks by 0.40-1.78 points. STOP also improves on CGC on QK-Video, where a second level does not help, matches it on an industrial dataset, and matches or exceeds STEM in mean AUC on all three datasets with 15-34% of its parameters.",
+          "authors": [
+            "Yiming Che",
+            "Rajdeep Arora",
+            "Omid Memarrast",
+            "Ali Yaqoob",
+            "Sinduja Subramaniam",
+            "Evren Korpeoglu"
+          ],
+          "published": "2026-12-16T19:23:54Z",
+          "url": "https://arxiv.org/abs/2612.27439v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27439v1",
+          "explanation": {
+            "problem": "多任务推荐里稀疏任务想借稠密任务的力，但共享参数上任务梯度互相打架，导致此消彼长。",
+            "method": "把嵌入输入用一次联合正交化拆成共享子空间和各任务私有子空间，任务门与任务专家只读自己的共享加私有方向；共享专家前向仍读全部输入，但反向只把梯度写回共享子空间；任务门改用稀疏归一化，可对共享专家给出精确零权重。",
+            "application": "推测：可在现有CGC/PLE精排模型上替换任务门与输入投影，用验证集调共享秩，重点观察稀疏任务指标与共享专家梯度冲突。",
+            "caveat": "仅离线AUC/AP对比，无线上A/B；增益主要来自两个极稀疏任务且种子方差大，工业数据仅与CGC持平。"
+          },
+          "title_zh": "STOP：面向多任务推荐中受控共享的稀疏任务正交投影",
+          "summary": "STOP在CGC单层内用一次联合正交化把任务输入拆成共享与私有子空间，并对共享专家输入加stop-gradient，使嵌入上的任务梯度冲突只发生在可调秩的共享子空间；再用sparsemax门让任务可精确退出共享专家。在KuaiRand-1K上平均AUC比CGC高0.89点、参数仅多0.4%，以STEM约15%的参数超过其平均AUC，但增益主要来自两个极稀疏任务，且工业数据集上仅与CGC持平。",
+          "reason": "给多任务精排提供一种几乎零参数成本、可控制任务间梯度冲突的CGC改造方案，但增益集中在极稀疏任务、工业数据仅持平，且未做线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 11,
+            "finding": "KuaiRand-1K上STOP平均AUC 85.13±0.24，比CGC高0.89点、参数仅多0.4%，但增益主要来自hate与forward两个极稀疏任务，且为离线测试集结果。"
+          },
+          "tags": [
+            "多任务推荐",
+            "梯度冲突",
+            "正交投影",
+            "稀疏门控",
+            "嵌入共享"
+          ],
+          "institutions": [
+            "Walmart Global Tech"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 21
+        },
+        {
+          "id": "2612.28748",
+          "title": "Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective",
+          "abstract": "Modern generative recommendation (GR) is largely built around generalization: semantic IDs (SIDs) allow related items to share discrete tokens and transfer knowledge across items. Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important. This raises a key question: when should a generative recommender generalize, and when should it remember? We revisit GR from a data-centric perspective by distinguishing interaction instances according to whether their target transitions are supported by recurring cross-user behaviors, yielding memory and generalization subsets. Our analysis shows that memory specialization improves performance on the memory subset at the cost of generalization and overall performance, while gradients from the two subsets frequently conflict. To address this trade-off, we propose MemOPSD, a memory-driven on-policy self-distillation framework. MemOPSD trains a memory-specialized teacher on recurring interactions and selectively transfers its knowledge only to memory samples while retaining the original GR objective on all training instances, strengthening memory without indiscriminately imposing memory-oriented supervision on generalization data. Since conventional distillation relies on fixed prefixes that differ from student-generated states at inference time, MemOPSD further performs on-policy distillation along student-generated SID trajectories, transferring memory knowledge at the states actually visited by the student. Extensive experiments on three benchmark datasets and four GR backbones demonstrate consistent improvements in overall and memory recommendation performance. The code is available at https://github.com/wangyu0627/MemOPSD.",
+          "authors": [
+            "Yu Wang",
+            "Yonghui Yang",
+            "Le Wu",
+            "Pengyang Shao",
+            "Yunshan Ma",
+            "Richang Hong"
+          ],
+          "published": "2026-12-17T14:13:29Z",
+          "url": "https://arxiv.org/abs/2612.28748v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.28748v1",
+          "explanation": {
+            "problem": "生成式推荐模型该在什么时候复用跨用户反复出现的交互规律，什么时候该靠语义泛化，两者如何不互相干扰。",
+            "method": "先按目标转移是否出现在其他用户训练历史中，把样本分为记忆与泛化两类。用同一架构在记忆数据上训练一个教师模型，学生仍在全量数据上训练原目标；后训练时只对记忆样本，在学生自己采样生成的语义ID前缀上，用教师分布做逐token蒸馏，泛化样本只保留原监督。推理时只用学生模型，不需要记忆标签。",
+            "application": "推测：电商生成式召回/重排可先按跨用户转移重复度切分训练样本，用记忆子集训练同架构教师，仅对重复转移样本做在线蒸馏，并单独监控泛化子集指标防止退化。",
+            "caveat": "证据仅来自三个Amazon离线数据集与离线指标，无线上A/B，且泛化子集定义不保证是分布外泛化。"
+          },
+          "title_zh": "泛化还是记忆？从数据中心视角重新审视生成式推荐",
+          "summary": "论文按目标转移是否在其他用户训练历史中重复出现，把交互实例分为记忆与泛化子集，并提出MemOPSD：用仅在记忆数据上训练的同架构教师，只对记忆样本做学生自生成前缀上的在线蒸馏，同时保留全部样本的原目标。在三个Amazon Reviews 2023数据集和四个生成式推荐骨干上，整体与记忆子集NDCG@10均提升，但泛化子集表现因数据集和骨干而异，部分场景下降。",
+          "reason": "对生成式重排/召回工程师有直接价值：给出按跨用户转移重复度切分数据、用同架构教师做选择性在线蒸馏的可复现训练配方；限制是仅离线Amazon数据、无线上A/B，且泛化子集并非严格OOD。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 7,
+            "finding": "表1显示MemOPSD在三个Amazon数据集、四个生成式骨干上整体Recall/NDCG@10相对提升1.39%–9.07%，为离线评测且标注统计显著性，无线上A/B。"
+          },
+          "tags": [
+            "生成式推荐",
+            "语义ID",
+            "知识蒸馏",
+            "记忆与泛化",
+            "数据中心"
+          ],
+          "institutions": [
+            "合肥工业大学",
+            "新加坡国立大学",
+            "新加坡管理大学"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 21
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 9,
+          "prompt_tokens": 137548,
+          "completion_tokens": 5091,
+          "total_tokens": 142639,
+          "prompt_cache_hit_tokens": 20864,
+          "prompt_cache_miss_tokens": 116684,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "352.86"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "352.86"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 137548,
+        "completion_tokens": 5091,
+        "total_tokens": 142639,
+        "prompt_cache_hit_tokens": 20864,
+        "prompt_cache_miss_tokens": 116684,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "352.86"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "352.86"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -6064,7 +6274,10 @@
     "2612.22932",
     "2612.25623",
     "2612.25649",
-    "2612.26106"
+    "2612.26106",
+    "2612.27439",
+    "2612.27569",
+    "2612.28748"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -6086,6 +6299,7 @@
     "debatedistilldeployllmgeneratedproducttitlesinwebscaleecommerceadvertising",
     "deepcrossdivisionnetworkforproductandratiofeatureinteractionsinindustrialranking",
     "directedupstreamlearningsteeringauxiliarymodelsforfrozenrecommenders",
+    "distinctsemanticidsforgenerativeretrievalviacollisionseparationwithstageawarequantizedresiduals",
     "dnaunlockingdepthscalinginctrmodels",
     "dorerankingweightsselectedoninteractionlogsrespectanaccuracybudgetevidencefromkuairec",
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
@@ -6097,6 +6311,7 @@
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
     "fromstablesemanticstofinegrainedsignalshierarchicalsemanticresiduallearningforscalablerobustandpredictablerecommendation",
+    "generalizeorrememberrethinkinggenerativerecommendationfromadatacentricperspective",
     "generativecontextualrankingrequestlevelglobaloptimizationofrecommendationslates",
     "gramrrgenerativerationalealignmentformultiintentretrievalandrankinginecommercesearch",
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
@@ -6143,6 +6358,7 @@
     "scenarioandvalueawaremodelscalingforadrankingonheterogeneoustraffic",
     "semanticidsareinterfacesstabilityconstrainedevolutionforcontinualgenerativerecommendation",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
+    "stopsparsetaskorthogonalprojectionsforcontrolledsharinginmultitaskrecommendation",
     "structurediffusionquantizationlearningstablecoarsetofinesemanticidsforgenerativerecommendation",
     "toposidtopologicalpairwisealignmentforsemanticidingenerativerecommendation",
     "trustmattersunbiasedinterleavingforrankerselectionunderusertrustbias",
