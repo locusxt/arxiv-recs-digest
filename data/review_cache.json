@@ -4993,5 +4993,53 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 2
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.27439v1": {
+    "id": "2612.27439",
+    "title": "STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation",
+    "abstract": "Multi-task recommenders share parameters so that sparse tasks can borrow strength from dense ones. Progressive Layered Extraction (PLE) and its single-level form, Customized Gate Control (CGC), are widely used in industrial recommenders but leave two routes of interference uncontrolled. Every task reads the embeddings through unconstrained maps, so task gradients can conflict anywhere on them. Softmax gates give every shared expert a strictly positive weight, so every task, including the dense ones with their large gradients, keeps training all shared experts. STEM controls the first route with per-task embedding tables, which multiply the parameters, and leaves the second open. We propose STOP (Sparse Task-Orthogonal Projections), a variant of CGC that controls both routes with one embedding table and 0.1-0.7% more parameters. A single learned orthonormal basis splits each task input into a shared and a private subspace, and a stop-gradient lets the shared experts write only to the shared subspace, so per-sample gradients on the embeddings can conflict only within this subspace of tunable rank. We show that, through the task branches, this holds for all gradients the tasks send back if and only if their views are orthogonal outside the shared subspace. Sparsemax gates let a task opt out of the shared experts exactly. On KuaiRand-1K, STOP improves the mean AUC of CGC by 0.89 points, mostly on the two rarest tasks, whereas a second PLE level gains 0.55 points with 18% more parameters. There, sparse gating lets the dense tasks leave the shared experts to the sparse ones and raises the AUC of the three rarest tasks by 0.40-1.78 points. STOP also improves on CGC on QK-Video, where a second level does not help, matches it on an industrial dataset, and matches or exceeds STEM in mean AUC on all three datasets with 15-34% of its parameters.",
+    "authors": [
+      "Yiming Che",
+      "Rajdeep Arora",
+      "Omid Memarrast",
+      "Ali Yaqoob",
+      "Sinduja Subramaniam",
+      "Evren Korpeoglu"
+    ],
+    "published": "2026-12-16T19:23:54Z",
+    "url": "https://arxiv.org/abs/2612.27439v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.27439v1",
+    "explanation": {
+      "problem": "多任务推荐里稀疏任务想借稠密任务的力，但共享参数上任务梯度互相打架，导致此消彼长。",
+      "method": "把嵌入输入用一次联合正交化拆成共享子空间和各任务私有子空间，任务门与任务专家只读自己的共享加私有方向；共享专家前向仍读全部输入，但反向只把梯度写回共享子空间；任务门改用稀疏归一化，可对共享专家给出精确零权重。",
+      "application": "推测：可在现有CGC/PLE精排模型上替换任务门与输入投影，用验证集调共享秩，重点观察稀疏任务指标与共享专家梯度冲突。",
+      "caveat": "仅离线AUC/AP对比，无线上A/B；增益主要来自两个极稀疏任务且种子方差大，工业数据仅与CGC持平。"
+    },
+    "title_zh": "STOP：面向多任务推荐中受控共享的稀疏任务正交投影",
+    "summary": "STOP在CGC单层内用一次联合正交化把任务输入拆成共享与私有子空间，并对共享专家输入加stop-gradient，使嵌入上的任务梯度冲突只发生在可调秩的共享子空间；再用sparsemax门让任务可精确退出共享专家。在KuaiRand-1K上平均AUC比CGC高0.89点、参数仅多0.4%，以STEM约15%的参数超过其平均AUC，但增益主要来自两个极稀疏任务，且工业数据集上仅与CGC持平。",
+    "reason": "给多任务精排提供一种几乎零参数成本、可控制任务间梯度冲突的CGC改造方案，但增益集中在极稀疏任务、工业数据仅持平，且未做线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 11,
+      "finding": "KuaiRand-1K上STOP平均AUC 85.13±0.24，比CGC高0.89点、参数仅多0.4%，但增益主要来自hate与forward两个极稀疏任务，且为离线测试集结果。"
+    },
+    "tags": [
+      "多任务推荐",
+      "梯度冲突",
+      "正交投影",
+      "稀疏门控",
+      "嵌入共享"
+    ],
+    "institutions": [
+      "Walmart Global Tech"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 21
   }
 }
