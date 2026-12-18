@@ -5091,5 +5091,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 21
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.27569v1": {
+    "id": "2612.27569",
+    "title": "Distinct Semantic IDs for Generative Retrieval via Collision Separation with Stage-Aware Quantized Residuals",
+    "abstract": "Generative retrieval and recommendation models decode semantic IDs (SIDs), short code sequences produced by a residual-quantized autoencoder (RQ-VAE). An RQ-VAE can assign the same SID to several items, including items unseen during training. These collisions can substantially hurt retrieval, because even a correctly generated SID cannot identify the intended item. We propose Direct SID Collision Separation (DSCS), an RQ-VAE training objective that pushes apart the encodings of items sharing an SID. At high strength on the original path, DSCS reduces collisions but lowers reconstruction quality and retrieval on most catalogs. Where retrieval falls, the right SID is generated less often. One possible explanation is that the collision loss moves item encodings while the codebooks stay fixed between refits. We therefore propose Stage-Aware Quantized Residuals (SAQR), where each codebook learns by gradient from its own residual and so moves with the encodings. With SAQR, DSCS at low strength reduces collisions while preserving much of SAQR's reconstruction gain. Across five public datasets spanning four retrieval task types, DSCS+SAQR yields an average relative improvement of 20% in strict retrieval recall@10 over the original RQ-VAE.",
+    "authors": [
+      "Anjie Fang",
+      "Alexandros Karatzoglou",
+      "Bhoomit Vasani",
+      "Shiv Vitaladevuni",
+      "David Buchaca Prats",
+      "Fernando Morales",
+      "Eva Mohedano Robles"
+    ],
+    "published": "2026-12-14T17:23:01Z",
+    "url": "https://arxiv.org/abs/2612.27569v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.27569v1",
+    "explanation": {
+      "problem": "生成式检索中多个商品可能被分到同一个语义ID，导致模型即使生成正确ID也无法定位到目标商品。",
+      "method": "先用残差量化自编码器把商品向量逐层量化成短码序列作为语义ID；对共享同一完整ID的不同商品，在连续编码空间施加排斥损失把它们推开；同时让每一层码本从自身残差获得梯度，随编码一起更新，避免只移动编码而码本不动。",
+      "application": "推测可用于电商生成式召回/重排的语义ID分词器训练，在保持ID长度和推理成本不变的前提下降低同款变体碰撞，并需按目录监控碰撞率与严格召回。",
+      "caveat": "仅五个公开目录的离线实验，生成器固定为Qwen3-0.6B，无线上A/B，且SAQR各梯度改动未单独消融。"
+    },
+    "title_zh": "通过碰撞分离与阶段感知量化残差实现生成式检索的独特语义ID",
+    "summary": "论文针对RQ-VAE语义ID碰撞问题，提出碰撞分离损失DSCS与阶段感知量化残差训练路径SAQR，并在五个公开目录、四类检索任务上评估。低强度DSCS+SAQR相对原始RQ-VAE平均提升严格recall@10约20%，但增益主要来自SAQR，且仅限离线tokenizer与生成器实验。",
+    "reason": "对做生成式重排/语义ID的工程师有直接价值：给出碰撞率、重建与下游检索的联合评估框架，但仅离线公开数据、单一生成器，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 7,
+      "finding": "表4显示低强度DSCS+SAQR相对原始RQ-VAE在五个公开目录上平均recall@10提升20.3%，但SAQR单独已提升15.7%，且高强度组合降至10.3%，说明增益主要来自SAQR而非碰撞分离。"
+    },
+    "tags": [
+      "语义ID",
+      "生成式检索",
+      "RQ-VAE",
+      "碰撞分离",
+      "量化训练"
+    ],
+    "institutions": [
+      "Amazon"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 16
   }
 }
