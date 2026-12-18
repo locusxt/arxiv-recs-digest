@@ -5041,5 +5041,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 21
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.28748v1": {
+    "id": "2612.28748",
+    "title": "Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective",
+    "abstract": "Modern generative recommendation (GR) is largely built around generalization: semantic IDs (SIDs) allow related items to share discrete tokens and transfer knowledge across items. Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important. This raises a key question: when should a generative recommender generalize, and when should it remember? We revisit GR from a data-centric perspective by distinguishing interaction instances according to whether their target transitions are supported by recurring cross-user behaviors, yielding memory and generalization subsets. Our analysis shows that memory specialization improves performance on the memory subset at the cost of generalization and overall performance, while gradients from the two subsets frequently conflict. To address this trade-off, we propose MemOPSD, a memory-driven on-policy self-distillation framework. MemOPSD trains a memory-specialized teacher on recurring interactions and selectively transfers its knowledge only to memory samples while retaining the original GR objective on all training instances, strengthening memory without indiscriminately imposing memory-oriented supervision on generalization data. Since conventional distillation relies on fixed prefixes that differ from student-generated states at inference time, MemOPSD further performs on-policy distillation along student-generated SID trajectories, transferring memory knowledge at the states actually visited by the student. Extensive experiments on three benchmark datasets and four GR backbones demonstrate consistent improvements in overall and memory recommendation performance. The code is available at https://github.com/wangyu0627/MemOPSD.",
+    "authors": [
+      "Yu Wang",
+      "Yonghui Yang",
+      "Le Wu",
+      "Pengyang Shao",
+      "Yunshan Ma",
+      "Richang Hong"
+    ],
+    "published": "2026-12-17T14:13:29Z",
+    "url": "https://arxiv.org/abs/2612.28748v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.28748v1",
+    "explanation": {
+      "problem": "生成式推荐模型该在什么时候复用跨用户反复出现的交互规律，什么时候该靠语义泛化，两者如何不互相干扰。",
+      "method": "先按目标转移是否出现在其他用户训练历史中，把样本分为记忆与泛化两类。用同一架构在记忆数据上训练一个教师模型，学生仍在全量数据上训练原目标；后训练时只对记忆样本，在学生自己采样生成的语义ID前缀上，用教师分布做逐token蒸馏，泛化样本只保留原监督。推理时只用学生模型，不需要记忆标签。",
+      "application": "推测：电商生成式召回/重排可先按跨用户转移重复度切分训练样本，用记忆子集训练同架构教师，仅对重复转移样本做在线蒸馏，并单独监控泛化子集指标防止退化。",
+      "caveat": "证据仅来自三个Amazon离线数据集与离线指标，无线上A/B，且泛化子集定义不保证是分布外泛化。"
+    },
+    "title_zh": "泛化还是记忆？从数据中心视角重新审视生成式推荐",
+    "summary": "论文按目标转移是否在其他用户训练历史中重复出现，把交互实例分为记忆与泛化子集，并提出MemOPSD：用仅在记忆数据上训练的同架构教师，只对记忆样本做学生自生成前缀上的在线蒸馏，同时保留全部样本的原目标。在三个Amazon Reviews 2023数据集和四个生成式推荐骨干上，整体与记忆子集NDCG@10均提升，但泛化子集表现因数据集和骨干而异，部分场景下降。",
+    "reason": "对生成式重排/召回工程师有直接价值：给出按跨用户转移重复度切分数据、用同架构教师做选择性在线蒸馏的可复现训练配方；限制是仅离线Amazon数据、无线上A/B，且泛化子集并非严格OOD。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 7,
+      "finding": "表1显示MemOPSD在三个Amazon数据集、四个生成式骨干上整体Recall/NDCG@10相对提升1.39%–9.07%，为离线评测且标注统计显著性，无线上A/B。"
+    },
+    "tags": [
+      "生成式推荐",
+      "语义ID",
+      "知识蒸馏",
+      "记忆与泛化",
+      "数据中心"
+    ],
+    "institutions": [
+      "合肥工业大学",
+      "新加坡国立大学",
+      "新加坡管理大学"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 21
   }
 }
