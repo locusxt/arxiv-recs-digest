@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "candidates": [
     {
       "id": "2612.28814",
@@ -71,36 +71,6 @@
       ]
     },
     {
-      "id": "2612.19947",
-      "title": "Knowing When to Stop: Risk-Controlled Internal Stopping for Vision-Language-Action Policies",
-      "abstract": "A robot policy can solve a task and then undo its own work. Standard manipulation benchmarks hide this failure by ending an episode as soon as the simulator detects success. We disable this automatic termination and evaluate four pretrained vision-language-action (VLA) policies across 90 tasks. On Meta-World MT50, SmolVLA reaches the goal in 52.6% of episodes but retains it in only 26.8% at the standard horizon. On LIBERO, the gap between goal attainment and retention reaches 12.0-15.1 percentage points (pp) for pi0.5, pi0, and OpenVLA-OFT at twice the standard horizon. Success lasting fewer than 10 consecutive steps accounts for only 1-6% of these regressions. We introduce risk-controlled internal stopping for frozen VLAs. A lightweight head reuses hidden states computed during action generation to predict whether the goal will remain satisfied after a 30-step physical hold. It requires no extra Transformer forward pass and runs in under 0.1 ms on CPU. We calibrate the stopping rule with Learn-then-Test at a 5% risk budget. In live closed-loop trials at the standard Meta-World horizon, conservative calibration raises post-hold success from 26.5% to 35.6%, rescuing 92 episodes at the cost of one premature-stop failure and reducing rollout time by 20.3%. Calibrating for counterfactual harm raises success to 39.8% and reduces rollout time by 32.2%. On LIBERO, stopping improves retention by 0.9-3.5 pp and cuts rollout time by 29.9-35.8% across all three policies at the standard horizon. Under conservative calibration on Meta-World, training on hold outcomes outperforms an otherwise identical instantaneous-success classifier by 2.9-4.9 pp. On unseen tasks, retention improves by 3.9-5.1 pp across all four policy-benchmark pairs. On seen LIBERO tasks, 28 paired comparisons detect no significant retention difference between frozen-policy stopping and LoRA stop fine-tuning.",
-      "published": "2026-12-12T13:13:41Z",
-      "keyword_score": 4,
-      "topics": [
-        "causal"
-      ]
-    },
-    {
-      "id": "2612.19718",
-      "title": "SARA: Stepwise Advisory Agent with Counterfactual Repair Augmentation",
-      "abstract": "We introduce SARA (Stepwise Advisory Agent with Counterfactual Repair Augmentation), a dual-agent framework where an advisory agent repairs a failed trajectory from the base agent. Given a failed trajectory, unlike existing work identifying a failed action, SARA identifies a failed hypothesis and experiments with a repaired hypothesis. Experiment with a counterfactual rollout is successful if task succeeds, and successful experiments are stored into memory. At inference time, an advisory agent retrieves these verified experiences and provides step-level verbal feedback, requiring neither model parameters nor additional rollouts during live execution. This structure allows online learning, which is critical for training from accumulating real-world user requests. Experiments on agentic coding (AppWorld) show that SARA consistently improves task performance, while its hypothesis-based reasoning framework also transfers to spatial decision making (ALFWorld).",
-      "published": "2026-12-12T07:06:40Z",
-      "keyword_score": 12,
-      "topics": [
-        "causal"
-      ]
-    },
-    {
-      "id": "2612.19570",
-      "title": "Evidence-Gated Lifecycle Decision Framework for LoRA Adapter Ecosystems",
-      "abstract": "Enterprise deployments of large language models accumulate LoRA adapters across domains, tasks, and clients. Without lifecycle management, these ecosystems become redundant, costly to serve and evaluate, and mismatched to changing workloads. We propose an Evidence-Gated Lifecycle Decision Framework that recommends CREATE, MERGE, RETIRE, SPLIT, or KEEP. Usage, capability overlap, and drift nominate actions; changes are authorized only if the counterfactual configuration passes per-capability quality-retention gates. Operational cost is considered afterward. Overlap is measured by evaluating every adapter on every capability. Drift is separated into input, output, and quality signals and calibrated against resampling variability. We evaluate four LoRA adapters on Qwen3.5-0.8B across seven capabilities, using a 1,640-example reference workload and an independently curated 500-example comparison workload (8,560 predictions). Cross-evaluation reveals complementary specialists in math (accuracy 0.5160), SynQA (F1 0.6948), and tool calling (AST accuracy 0.8040); three capabilities fall below the quality floors for every adapter. Input and output shifts in paraphrase QA and output shifts in SynQA exceed resampling variability (p = 0.0002). A fixed-threshold SQL alert is driven by one sparse bin (p = 0.035), and no quality score declines significantly. Low usage nominates one adapter for retirement, but it fails replacement gates; the framework returns KEEP despite retirement's lower modeled cost. Cosine similarity of effective weight updates identifies the pair sharing training data but does not reflect functional closeness or replaceability. Results demonstrate an auditable decision layer that blocks cost-attractive, quality-harmful changes. Usage and timing are simulated; production logs, drift attribution, SPLIT candidates, and automated execution with rollback remain future work.",
-      "published": "2026-12-12T02:29:47Z",
-      "keyword_score": 4,
-      "topics": [
-        "causal"
-      ]
-    },
-    {
       "id": "2612.29450",
       "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
       "abstract": "Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale. In this work, we present a systematic study of post-hoc dimensionality reduction methods across multiple modern embedding backbones, compression ratios, and downstream tasks. As an additional contribution, we introduce GeoPres, a simple and flexible dimensionality reduction method that explicitly preserves spatial geometry in the form of a linear map directly trained to preserve pairwise distances. Our experiments yield both coarse and fine-grained empirical profiles of different post-hoc dimensionality reductions, highlighting their tradeoffs, and shedding light on which tasks are overall more favorable to compressed embeddings. Specifically, we find that our simple method statistically significantly outperforms the others, on average, including in comparisons against more costly and complex non-post-hoc methods. Overall, our study allows to derive practical recommendations for selecting efficient post-hoc dimensionality reduction techniques in text embedding models.",
@@ -141,19 +111,6 @@
       "published": "2026-12-17T16:39:46Z",
       "keyword_score": 0,
       "topics": []
-    },
-    {
-      "id": "2612.28748",
-      "title": "Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective",
-      "abstract": "Modern generative recommendation (GR) is largely built around generalization: semantic IDs (SIDs) allow related items to share discrete tokens and transfer knowledge across items. Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important. This raises a key question: when should a generative recommender generalize, and when should it remember? We revisit GR from a data-centric perspective by distinguishing interaction instances according to whether their target transitions are supported by recurring cross-user behaviors, yielding memory and generalization subsets. Our analysis shows that memory specialization improves performance on the memory subset at the cost of generalization and overall performance, while gradients from the two subsets frequently conflict. To address this trade-off, we propose MemOPSD, a memory-driven on-policy self-distillation framework. MemOPSD trains a memory-specialized teacher on recurring interactions and selectively transfers its knowledge only to memory samples while retaining the original GR objective on all training instances, strengthening memory without indiscriminately imposing memory-oriented supervision on generalization data. Since conventional distillation relies on fixed prefixes that differ from student-generated states at inference time, MemOPSD further performs on-policy distillation along student-generated SID trajectories, transferring memory knowledge at the states actually visited by the student. Extensive experiments on three benchmark datasets and four GR backbones demonstrate consistent improvements in overall and memory recommendation performance. The code is available at https://github.com/wangyu0627/MemOPSD.",
-      "published": "2026-12-17T14:13:29Z",
-      "keyword_score": 26,
-      "topics": [
-        "llm4rec",
-        "recommendation",
-        "retrieval",
-        "systems"
-      ]
     },
     {
       "id": "2612.28653",
@@ -249,18 +206,6 @@
       "topics": [
         "recommendation",
         "retrieval"
-      ]
-    },
-    {
-      "id": "2612.27439",
-      "title": "STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation",
-      "abstract": "Multi-task recommenders share parameters so that sparse tasks can borrow strength from dense ones. Progressive Layered Extraction (PLE) and its single-level form, Customized Gate Control (CGC), are widely used in industrial recommenders but leave two routes of interference uncontrolled. Every task reads the embeddings through unconstrained maps, so task gradients can conflict anywhere on them. Softmax gates give every shared expert a strictly positive weight, so every task, including the dense ones with their large gradients, keeps training all shared experts. STEM controls the first route with per-task embedding tables, which multiply the parameters, and leaves the second open. We propose STOP (Sparse Task-Orthogonal Projections), a variant of CGC that controls both routes with one embedding table and 0.1-0.7% more parameters. A single learned orthonormal basis splits each task input into a shared and a private subspace, and a stop-gradient lets the shared experts write only to the shared subspace, so per-sample gradients on the embeddings can conflict only within this subspace of tunable rank. We show that, through the task branches, this holds for all gradients the tasks send back if and only if their views are orthogonal outside the shared subspace. Sparsemax gates let a task opt out of the shared experts exactly. On KuaiRand-1K, STOP improves the mean AUC of CGC by 0.89 points, mostly on the two rarest tasks, whereas a second PLE level gains 0.55 points with 18% more parameters. There, sparse gating lets the dense tasks leave the shared experts to the sparse ones and raises the AUC of the three rarest tasks by 0.40-1.78 points. STOP also improves on CGC on QK-Video, where a second level does not help, matches it on an industrial dataset, and matches or exceeds STEM in mean AUC on all three datasets with 15-34% of its parameters.",
-      "published": "2026-12-16T19:23:54Z",
-      "keyword_score": 28,
-      "topics": [
-        "ranking",
-        "recommendation",
-        "value"
       ]
     },
     {
@@ -459,18 +404,6 @@
       ]
     },
     {
-      "id": "2612.27569",
-      "title": "Distinct Semantic IDs for Generative Retrieval via Collision Separation with Stage-Aware Quantized Residuals",
-      "abstract": "Generative retrieval and recommendation models decode semantic IDs (SIDs), short code sequences produced by a residual-quantized autoencoder (RQ-VAE). An RQ-VAE can assign the same SID to several items, including items unseen during training. These collisions can substantially hurt retrieval, because even a correctly generated SID cannot identify the intended item. We propose Direct SID Collision Separation (DSCS), an RQ-VAE training objective that pushes apart the encodings of items sharing an SID. At high strength on the original path, DSCS reduces collisions but lowers reconstruction quality and retrieval on most catalogs. Where retrieval falls, the right SID is generated less often. One possible explanation is that the collision loss moves item encodings while the codebooks stay fixed between refits. We therefore propose Stage-Aware Quantized Residuals (SAQR), where each codebook learns by gradient from its own residual and so moves with the encodings. With SAQR, DSCS at low strength reduces collisions while preserving much of SAQR's reconstruction gain. Across five public datasets spanning four retrieval task types, DSCS+SAQR yields an average relative improvement of 20% in strict retrieval recall@10 over the original RQ-VAE.",
-      "published": "2026-12-14T17:23:01Z",
-      "keyword_score": 36,
-      "topics": [
-        "llm4rec",
-        "recommendation",
-        "retrieval"
-      ]
-    },
-    {
       "id": "2612.22542",
       "title": "Hierarchical LLM-as-a-Judge for Enterprise Model Governance: Risk-Aware ML Release Decisions through Context Engineering",
       "abstract": "Enterprise machine learning (ML) governance requires interpreting thousands of monitoring signals to assess release readiness. Although metric generation is increasingly automated, evidence interpretation, diagnosis, and release decisions remain largely dependent on human expertise. We present a hierarchical LLM-as-a-Judge framework for risk-aware ML release governance, representing, to our knowledge, one of the first reported industrial deployments of this approach across a portfolio of predictive ML models. A deterministic context-engineering layer calibrates approximately 1,000 signals per model against historical behavior and prioritizes them into structured scorecards. Three LLM stages perform model-level evidence synthesis, cross-model portfolio reasoning, and diagnostic assessment, incorporating portfolio-level findings into individual Go, Conditional-Go, or No-Go recommendations. Human reviewers retain final release authority. Across the same approximately 200 release decisions evaluated under three configurations, the full framework improves Go precision from 57% to 96% and Go recall from 17% to 80%, while reducing deferrals from 65% to 11% relative to naive prompting, with only one incorrect Go recommendation where the relevant evidence was available to the agent. In an enterprise deployment spanning approximately 40 models, committed portfolio review turnaround decreased from weeks to days with the same review team. We provide a statistical formulation, a hierarchical governance algorithm, an evaluation protocol, and safeguards designed to mitigate automation bias and preserve localized exceptions. The framework extends LLM-as-a-Judge to quantitative ML lifecycle management and demonstrates the potential of context engineering for scalable, human-supervised model governance.",
@@ -607,124 +540,6 @@
       "keyword_score": 9,
       "topics": [
         "recommendation"
-      ]
-    },
-    {
-      "id": "2612.20045",
-      "title": "Casual Queries, Formal Documents: Register Mismatch and Query-Centred Hubs in Dense Retrieval",
-      "abstract": "Dense retrievers increasingly search formal text written by language models, while people search in their own casual words. Asked whether to keep a Parmesan rind, a person answers \"Save it!\" and an LLM-written index \"It is recommended to save it\": the same answer in two registers. We measure what this register mismatch does to retrieval. We rewrite four collections (SciFact, NFCorpus, FiQA, LoTTE) into an expository and a personal register with content held fixed, and retrieve with eleven embedding models. Casual queries against formal documents lower nDCG@10, the quality of the top ten results, in 40 of 44 collection-model pairs, and concentrate results on a few hub documents in 36; the reverse mismatch does neither. The hubs lie closest to the centre of the queries, not of the corpus as the standard account predicts, in all 44 pairs. Real queries pay too: on LoTTE, forum questions lose more than search queries on the same answers in all 11 models, up to 119k answers, and in 32 of 44 pairs in four other domains. Hubness reduction removes hubs but not the cost; rewriting the query into the documents' register removes both.",
-      "published": "2026-12-12T15:28:38Z",
-      "keyword_score": 21,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19988",
-      "title": "Which User Preferences Survive an Agent Migration? A Small Calibration Controller Between the Harness and a Frozen Foundation Model",
-      "abstract": "An analyst asks an agent to lead a presentation with recommendations. Should the next presentation use the same ordering? The answer depends on the intended audience, the duration of the change and the permissions attached to its evidence. Even a correct answer can produce the wrong file if a replacement tool gives an old parameter a new meaning. We propose an external, compact policy that decides when a preference applies. A harness holds the evidence and enforces authority. A versioned adapter translates the policy's decision into instructions and tool calls for a frozen host. We define transfer by independently changing the host, the tool implementation and the user requirement. We measure the semantic decision, its realization in the trace and the delivered outcome separately. In an exhaustive eight-state construction, a policy with every decision correct delivers the expected response in only two states under a stale adapter. A different policy obtains four correct responses with only two fully correct traces. The construction exposes observational ambiguity and establishes no advantage over rules. We specify a paired evaluation that can reject the need for a learned controller when full-history replanning or rules achieve the same outcomes at lower cost.",
-      "published": "2026-12-12T14:19:57Z",
-      "keyword_score": 3,
-      "topics": [
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.19766",
-      "title": "FacetRec: Composing Preference Facets for Sequential Recommendation",
-      "abstract": "A user's history supports different next items through different combinations of observations. A single scoring vector ties every candidate to the same preference summary. We introduce FacetRec, which carries complementary preference facets from historical evidence to candidate ranking. Queries anchored in the latest contextual state and history mean allocate evidence competitively within the final encoder layer. Log-sum-exp composition lets each candidate draw support from the facets that match it. Next-item cross-entropy trains the entire model jointly. We characterize evidence allocation and show that composition induces a catalog mixture whose gradients distribute target support across facets. Experiments on Amazon Beauty, Toys, Sports, and Yelp achieve state-of-the-art performance, improving Hit@20 by up to 17.93% and NDCG@20 by up to 18.47% over the strongest baselines. The facet readout adds 132 stored parameters and reduces measured matrix and attention FLOPs by 15.18% on Beauty. These results establish complementary preference composition as a compact architecture for accurate sequential recommendation.",
-      "published": "2026-12-12T08:49:38Z",
-      "keyword_score": 25,
-      "topics": [
-        "ranking",
-        "recommendation",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19667",
-      "title": "Narratives as Guidance Paths: Interest Elicitation for Proactive Recommendation",
-      "abstract": "Proactive recommendation aims to guide users beyond their existing preferences and cultivate interest in target items. Existing approaches typically achieve this goal through sequences of intermediate item recommendations that progressively bridge users' current preferences to target items. However, such item-centric guidance requires repeated interactions and offers limited flexibility in shaping personalized guidance. We therefore introduce a new paradigm for proactive recommendation that guides users toward target items through a single personalized narrative, termed Narrative-Guided Interest Elicitation (NGIE). However, direct LLM generation often produces repetitive preference justifications or static item descriptions, failing to effectively stimulate further exploration. To address this challenge, NGIE introduces a narrative-guidance harness that enhances LLMs' persuasive effectiveness along three complementary dimensions. Preference-grounded content selection establishes connections between user preferences and target items. Interest-oriented narrative planning orchestrates a progressive persuasion process. Conversational style realization transforms the planned content into natural and engaging narratives. Moreover, we develop an evaluation framework to assess the quality and guiding effectiveness of the narratives. Extensive experiments across three datasets demonstrate that NGIE improves both content quality and guidance effectiveness. Our anonymized code repository is available at https://anonymous.4open.science/r/NGIE-DB5B/ngie_code.",
-      "published": "2026-12-12T05:32:28Z",
-      "keyword_score": 14,
-      "topics": [
-        "recommendation",
-        "training"
-      ]
-    },
-    {
-      "id": "2612.19580",
-      "title": "A Constraint-Aware Decision Framework for Resource-Efficient SLM Fine-Tuning",
-      "abstract": "Organisations increasingly specialise small language models (SLMs) for domain tasks, but before any training they must decide whether to fine-tune at all, which adaptation method to use, which base model to adapt and which hyperparameters to train with. Existing work answers these questions separately, often needs to train or evaluate every candidate, and checks GPU memory only after the choices are made, so infeasible recommendations surface as out-of-memory failures. We formulate SLM specialisation as one constrained decision and solve it with a knowledge-based procedure in four stages that follow the order of the decisions. A need analysis derives a task profile from the task description and the data and decides whether fine-tuning is warranted; ordered rules over the label signal, data volume, number of tasks and infrastructure choose the method; a recommender over an automatically built model catalogue removes infeasible bases with hard constraints and a method-conditioned memory check, and ranks the rest with an interpretable fitness score; and a memory-aware procedure checks a rule-based configuration against a per-term memory model and repairs it in order of increasing effect on learning, backtracking when nothing fits. The procedure trains no candidate and runs on a CPU in seconds. On an enterprise question-answering task with a 38-model catalogue and a 10~GB GPU, our base-model ranking reaches a Spearman correlation of 0.929 and an NDCG@7 of 0.976 with an oracle obtained by fine-tuning, ahead of a public leaderboard index, model size and pre-fine-tuning loss, and its first choice is within 0.5\\% of the best model.",
-      "published": "2026-12-12T02:44:36Z",
-      "keyword_score": 7,
-      "topics": [
-        "ranking",
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.19560",
-      "title": "SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation",
-      "abstract": "Multimodal recommender systems enhance collaborative recommendation by exploiting visual and textual content signals, yet item modalities are frequently incomplete in real-world scenarios due to sensor failures, limited annotations and privacy constraints. Existing incomplete-modality methods mitigate performance degradation mainly via feature completion or invariant representation learning. However, they typically operate on holistic modality embeddings and fail to characterize the uneven reliability of fine-grained spectral components under missing conditions, leaving semantic misalignment and cross-modal noise largely underexplored. To address these limitations, we propose SAFIB, a spectral adaptive fusion framework regularized by a frequency-domain information bottleneck. SAFIB decomposes graph-enhanced multimodal representations into modality-wise spectral bands, where frequency components of different orders capture semantic signals at distinct granularities. To improve robustness, we introduce spectral band masking with consistency regularization to reduce the model's sensitivity to unstable frequency components. We further design an adaptive fusion module coupled with frequency-domain information bottleneck regularization, which adaptively emphasizes informative bands while suppressing excessive amplification of redundant and noisy signals. A cross-modal spectral alignment objective is also employed to enforce frequency-wise semantic consistency across modalities. Extensive experiments on three real-world datasets under both missing-modality and cold-start settings demonstrate that SAFIB consistently outperforms state-of-the-art multimodal and incomplete-modality baselines.",
-      "published": "2026-12-12T02:09:16Z",
-      "keyword_score": 11,
-      "topics": [
-        "recommendation",
-        "training"
-      ]
-    },
-    {
-      "id": "2612.19525",
-      "title": "DIGEST: Personalized Counterfactual Diet Recommendation with a Gut-Brain Explainable Structural Twin",
-      "abstract": "Gastrointestinal (GI) and mental-health (MH) symptoms are closely linked, and diet affects both, yet patients respond differently to the same food. Choosing a patient's next food requires predicting both outcomes for foods the patient has not eaten. We propose DIGEST (DIet recommendation with a Gut-brain Explainable Structural Twin), an interpretable model that scores every food on a menu for both outcomes. A shared ridge model over named nutrient and FODMAP (fermentable oligo-, di- and monosaccharides and polyols) features predicts next-step symptoms, and an online ridge layer adapts it to each patient over the same food properties, using only earlier outcomes. Because real records lack outcomes for uneaten foods, we evaluate DIGEST on a synthetic benchmark with a sourced 36-food catalog, nutrient and FODMAP-component measurements where available, randomized logging, and oracle outcomes for every candidate. On 6,750 held-out patients in 45 cohorts, DIGEST matched the oracle-best food in 39.5% of decisions, against 30.0-31.5% for adapted DoFlow, G-Net, G-Transformer and Causal Transformer, and lowered expected regret by 37-43% with 390 shared parameters instead of 27,000-81,000. The property-level patient layer drives the gain: a per-food patient layer was 9.2 points worse, and adding DIGEST's layer to the neural baselines brought them within 0.6-1.6 points. A GI/MH weight learned from a few preference questions lowered regret further, and exact contrastive explanations show why one food is recommended instead of another. These simulation results show how the design behaves when its assumptions hold, not clinical effectiveness.",
-      "published": "2026-12-12T00:55:50Z",
-      "keyword_score": 23,
-      "topics": [
-        "causal",
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.19434",
-      "title": "Leveraging Joint Subject-Preheader-Sender Encoding for Transformer based Email Open Rate Prediction",
-      "abstract": "Open rate prediction is a foundational component of content recommendation in email marketing automation platforms. Subject line, pre-header text and sender details, together constitute the inbox-visible content a recipient sees before deciding whether to open an email. Prior work has relied mainly upon hand-crafted features extracted from subject line alone, leaving pre-header text and sender information entirely unexploited. We present a BERT based regression model that jointly encodes subject line, pre-header text, sender email domain, and industry vertical, all within a single sequence, enabling the model to capture semantic, syntactic, and structural signals. To the best of our knowledge, this is the first attempt to incorporate such a comprehensive representation of signals for open rate estimation. Signals that required hand-crafting earlier, such as, presence of emojis, currency tokens, punctuation patterns, and personalization markers, are all encoded implicitly and learned from data. The model is trained on more than 3.4 million campaigns from more than 43,000 companies spanning across 15 industry verticals with sanitized open signal obtained after removing any bot activity. Our model achieves RMSE of 0.091 and R-squared of 0.63 on the held-out test set, outperforming strong baseline models including XGBoost, Bi-LSTM and SVM trained with TF-IDF, bag of words, word2vec embeddings. Ablation experiments were performed to establish the relative contribution of different input signals. Further, attribution analysis was performed using Integrated Gradients to surface the most influential per-field tokens, providing interpretable, field-level content signals for campaign optimization.",
-      "published": "2026-12-11T21:58:08Z",
-      "keyword_score": 6,
-      "topics": [
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.19407",
-      "title": "When Do Redundancy Diagnostics for Frozen Representations Agree? A Preregistered, Cross-Domain Evaluation and a Shared Failure Mode",
-      "abstract": "Practitioners often combine frozen pretrained embeddings with classical descriptor features, yet naive concatenation can fail to improve or even reduce downstream performance. We formalize two complementary diagnostics, motivated by separate unpublished pilot analyses. The residualization score removes the component of an embedding linearly predictable from a classical descriptor, then tests whether the residual improves downstream prediction. The bidirectional-probing asymmetry score measures, without using downstream labels, whether more descriptor information can be recovered from the embedding than vice versa. We identify a small-sample failure in residualization: its principal-component step can retain enough capacity to memorize its regression target, collapsing the diagnostic to a degenerate value. We also identify a related boundary condition in the asymmetry score. We evaluate both diagnostics on 16 preregistered task-encoder configurations, disjoint from the pilot tasks, spanning protein property prediction, natural language understanding, four encoder families, and two label types. The diagnostics agree above chance (Spearman correlation 0.890, p<1e-5), while the residualization score predicts the sign of held-out outcomes correctly in 12 of 16 cases (p=0.038), matching pilot results on new data. Permutation calibration, intended to guard against dimensionality-driven inflation, is reliable only when descriptor dimensionality is small relative to the training sample. We diagnose its failure otherwise and trace it to the mechanism underlying two additional small-sample failures. Finally, although the diagnostics predict whether pretrained representations are useful, residualized fusion does not reliably outperform naive concatenation on held-out data (7 of 16 cases, not above chance). This limits the practical recommendation supported by either diagnostic alone.",
-      "published": "2026-12-11T21:25:41Z",
-      "keyword_score": 3,
-      "topics": [
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.19281",
-      "title": "SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It)",
-      "abstract": "Red teaming analysis of large language models by developing and trying jailbreak attacks for harvesting unsafe or harmful content has been a rapidly growing research direction in recent years. Many published papers utilize existing collections of forbidden queries and evaluation methods for benchmarking new attacks and provide success rates or similar scores. In this work, we examine the jailbreaking literature, focusing on the evaluation part of the studies and revealing several drawbacks. We observe that the popular datasets used in most of the studies suffer from serious limitations such as poor lexical and stylistic diversity, distorted semantic structure of the adversary queries, and non-optimal organization of those queries into violation categories. We also report other flawed practices such as overlooking the severity diversity of the forbidden queries, not covering languages other than English, and using coarse schemes for assessing the success or failure of the attacks. These issues invalidate frequent claims in the studies that their resulting jailbreaking risks are aligned with human perception. For each of those problems, we provide suggestions on how to overcome them based on literature observations and novel methods that we propose. We hope that future research will consider our recommendations for more accurate and cross-interpretable jailbreaking evaluations.",
-      "published": "2026-12-11T19:09:04Z",
-      "keyword_score": 6,
-      "topics": [
-        "recommendation",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19276",
-      "title": "Continual evolution of TCR-pMHC binding prediction with a multi-agent virtual dry-wet loop",
-      "abstract": "Predicting T-cell receptor (TCR) recognition of peptide-major histocompatibility complex (pMHC) targets facilitates antigen discovery, vaccine design and immunotherapy. Progress comes from advances in computational modeling and wet-lab experiments, yet the two communities remain poorly connected, leaving predictors slow to incorporate new experimental data and predictions struggling to reach wet-lab researchers. To bridge this divide, we present Agentic-TPH, a multi-agent framework establishing a virtual dry-wet loop across distributed laboratories. Specialized agents continuously curate binding data from new studies, retrain predictors and recommend candidate pMHCs and TCRs to researchers. Agentic-TPH assembled a cross-species paired TCR-pMHC dataset 3.15 times the largest published, achieved relative AUROC gains from continual updates of 13.2% on an external benchmark and 22%-29% on closely related unseen peptides, and reached 44.3% mean top-100 target recall on researchers' subsequent studies. By continually linking predictor development and wet-lab research, Agentic-TPH supports community-scale TCR-pMHC discovery.",
-      "published": "2026-12-11T19:05:25Z",
-      "keyword_score": 3,
-      "topics": [
-        "retrieval"
       ]
     },
     {
@@ -3152,111 +2967,6 @@
       ]
     },
     {
-      "id": "2612.20088",
-      "title": "Let the Request Read the Memory: Affordable Joint Computation for Implicit Memory Retrieval",
-      "abstract": "LLM assistants retrieve a few lines from a growing conversation history for each reply, but the memory a request needs is often relevant through an implication rather than through shared content, so retrievers that rank by similarity miss it. On the data side, current benchmarks insert LLM-written cues into human chat, so a cue can be found by its style without reading the request. On the method side, retrievers that encode the request and each memory apart miss links that appear only when both are read together, while rerankers run a full LLM pass per memory. We build ImpliMem, 9.4K synthetic requests whose memories share one style and whose hard negatives are facts of the same kind, so the needed memory can only be found through the request. We also propose ImpliRead, which writes each memory once as the per-layer KV states of a frozen LLM and lets the request read them twice: a list read screens many memories in one pass, and a joint read asks whether each surviving candidate should change the reply, so joint reading is paid only for screened candidates. On 927 implicit test cases from LoCoMo-Plus and InMind, the reader answers 70.66% correctly with ImpliRead, against 44.34% with the strongest off-the-shelf model and 68.39% with Qwen3-Reranker-8B fine-tuned on ImpliMem, at 0.36x that reranker's latency and 0.10x its FLOPs, and ImpliRead is slightly more accurate on LoCoMo QA (70.58% vs. 70.25%).",
-      "published": "2026-12-12T16:11:32Z",
-      "keyword_score": 22,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "systems"
-      ]
-    },
-    {
-      "id": "2612.20086",
-      "title": "HighSchoolBench: Is Your Multimodal LLM Smarter Than a High Schooler?",
-      "abstract": "We introduce HighSchoolBench, a multimodal benchmark of 9,856 authentic multiple-choice and open-ended questions from 24 Grades 9--12 assessments and competitions across 11 subjects. It preserves required passages, equations, diagrams, charts, maps, and tables; 30.0\\% are open-ended and 26.7\\% require images. A reusable pipeline combines optical character recognition, source-specific preprocessing, large language model-based information extraction, and human validation. We evaluate 22 instruction-tuned and reasoning language and vision-language models in zero- and few-shot settings. Reasoning models lead on multiple-choice questions, but open-ended, image-based, and worked-solution tasks remain difficult, with inconsistent few-shot gains.",
-      "published": "2026-12-12T16:11:09Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2612.20014",
-      "title": "HAB: Benchmarking Hardware-Grounded Arduino Code Generation from Natural Language",
-      "abstract": "Large language models can produce plausible Arduino sketches, yet deployability also requires grounding natural-language intent in exact components, libraries, APIs, board capabilities, and pin constraints. We present HAB, a benchmark of 434 real-world Arduino projects with standardized intents and hardware annotations, and HAB-REF, a six-stage reference pipeline that exposes intermediate grounding decisions. We evaluate GPT-5.6, Claude Opus 4.6, Llama 4 Maverick, and Mistral Medium 3.5 on all 434 projects using five-fold out-of-fold retrieval. All projects are scored on the five upstream stages; compilation is reported on the 236 projects whose explicit board targets are supported by the frozen toolchain. Claude and GPT compile 80.1% and 76.7% of this supported set, respectively, while performance falls with project difficulty. A difficulty-stratified 100-project ablation shows that decomposition is model-dependent: it improves GPT over the single-agent retrieval condition, is statistically unresolved for Claude, and degrades Llama and Mistral. These results replace a blanket multi-agent-gain claim with a more informative conclusion: explicit hardware grounding provides useful diagnostics, but orchestration must be matched to the model. HAB therefore supports both executable end-to-end evaluation and stage-level analysis of hardware-grounded generation.",
-      "published": "2026-12-12T14:50:43Z",
-      "keyword_score": 3,
-      "topics": [
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2612.20006",
-      "title": "CHIEF: Cost-Efficient Hybrid Text-to-Query Execution-in-the-loop Framework over EHR Tables and Clinical Notes",
-      "abstract": "Clinical questions often require evidence from structured tables and unstructured notes, yet existing natural-language interfaces usually treat SQL generation and text retrieval as separate tasks. We study query authoring, in which a large language model (LLM) authors executable queries while database services perform retrieval, filtering, joins, and aggregation. We introduce MIMIC-XQ, a six-route benchmark containing 7,883 questions over MIMIC-IV and MIMIC-IV-Note, with executable gold programs and verified answers. We present Cost-Efficient Hybrid Execution-in-the-loop Text-to-Query Framework (CHIEF), a router-assisted, execution-in-the-loop agent that integrates PostgreSQL, Elasticsearch, and a local join service. On an aligned 100-question evaluation, CHIEF answers all 48 count questions exactly, compared with 12 for BlendSQL; on 52 row-set questions, its macro precision, recall, and F1 are 0.987, 0.197, and 0.305, compared with 0.486, 0.017, and 0.032 for BlendSQL. CHIEF uses 75 times fewer LLM tokens than BlendSQL. On 5,004 scalar questions from the 5,505-instance Text-to-Query collection, CHIEF achieves 0.984 execution accuracy, compared with 0.954 for single-query generation. On 1,778 compositional questions, CHIEF reaches 0.781 accuracy, compared with 0.675 for program one-shot and 0.575 for single-query generation. Ablations show that the main gain comes from multi-step execution with backend feedback, whereas explicit operator hints have only a small effect. These results support execution-in-the-loop query authoring for accurate scalar cross-store questions and LLM-token efficiency, while complete row-set recovery remains challenging.",
-      "published": "2026-12-12T14:38:25Z",
-      "keyword_score": 5,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19887",
-      "title": "QoSkill: Unifying Skill Selection and Execution for QoS-Aware LLM Agents",
-      "abstract": "Completing complex tasks with large language model (LLM) agents requires turning reusable capabilities into reliable results with efficient resource use. Skills encapsulate specialized knowledge and workflows. Their delivery quality and resource consumption depend not only on functional relevance, but also on suitability for current requirements and how they are used during execution. Existing retrieval and autonomous execution methods enable agents to discover and use relevant Skills. However, pre-selection assessments of applicability and cost need to remain linked to subsequent actions to avoid incorrect deliverables and repeated work caused by overlooked usage guidance. We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. When selecting Skills, QoSkill jointly considers task requirements, usage conditions, and reading costs. During execution, it checks actions against previously read guidance and uses updated evidence to guide adjustments in Skill use and reuse of completed work. We compare QoSkill with retrieval methods, methods that optimize Skill selection and use, and full agent systems across 99 scenarios with a shared library of 111 Skills. All methods execute tasks autonomously, and we assess applicability across four execution models. In the main comparison using GPT-6-Luna, QoSkill ties for the highest number of qualified deliveries at 80, eight more than OpenHands. Including failed-run overheads, it reduces token consumption and time per qualified delivery by approximately 25% and 53%, respectively. These results show that consistently using selection and usage evidence in execution decisions enables more qualified deliveries at lower resource cost per qualified delivery.",
-      "published": "2026-12-12T11:48:59Z",
-      "keyword_score": 6,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19826",
-      "title": "Similar but Not Asserted: RELEVER, a Benchmark for Relation Evidence Retrieval",
-      "abstract": "High-stakes applications demand retrieving textual evidence for specific relational facts rather than broad topical similarity. However, standard retrieval benchmarks focus on general semantic relevance, masking dense models' inability to filter out superficially similar distractors. To address this gap, we introduce RELEVER, a benchmark formalizing RELation EVidence Retrieval at scale. Instead of relying on broad semantic matching, systems must identify passages that explicitly assert a targeted relational fact between entities. RELEVER spans 1,100 queries over 1.08M English Wikipedia paragraphs, producing over 2.24M query-passage pairs annotated by a human-validated LLM judge. Evaluating 18 competitive retrievers and 10 rerankers reveals a severe performance ceiling, where the top retriever, ColBERTv2, achieves a Precision@R of only 0.245, while general retrieval leaderboards fail to predict task performance. Ultimately, RELEVER exposes a critical blind spot in current neural search architectures and establishes a benchmark to drive the next generation of relation-aware retrieval engines. All code, data, and evaluation artifacts are publicly available.",
-      "published": "2026-12-12T10:16:47Z",
-      "keyword_score": 22,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19806",
-      "title": "Near-Miss Context Contamination and Language-Asymmetric Evidence Arbitration in LLMs",
-      "abstract": "Retrieval-augmented generation assumes that language models can use relevant context while rejecting semantically related but non-evidential context. Further, multilingual retrieval adds a second assumption that when evidence appears in different languages, models arbitrate by factual content instead of language cues. We test both these assumptions as generator-side failures to understand how models bind, compare, and trust evidence across languages. We first study near-miss contamination where we add true, relation-matched context about a nearby entity that does not answer the target question. Across Mintaka and PopQA, this context raises distractor adoption before any direct contradiction is introduced, and the effect persists across every tested model and language. We then study language evidence arbitration where English and local-language evidence disagree. We find that language preference is model-family dependent. GPT-5.4-mini leans toward English across all four languages, while DeepSeek models lean toward local-language evidence for all tested languages. We also run a label-only control where both snippets are written in English, and only the source label varies, and find that evidence labeled as English is over-trusted, with 95\\% bootstrap confidence intervals excluding zero across all 16 model-language pairs. Our results thus show that context use is shaped by entity proximity, language preference, and source-language metadata.",
-      "published": "2026-12-12T09:47:25Z",
-      "keyword_score": 3,
-      "topics": [
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2612.27570",
-      "title": "Learning Shared Crystal-Language Representations through Progressive Alignment",
-      "abstract": "Text encoders are widely used for materials information retrieval, yet they have no explicit notion of periodic crystal structure. To a sentence encoder, a chemical formula, a space-group symbol, or a set of fractional coordinates is a sequence of ordinary tokens. Methods that connect crystal structures with language typically rely on separate structure and text encoders, leaving few options for embedding a crystal and its description with a single model. We introduce CheMatE-M, a single text-encoder architecture provided as two models: CheMatE-M-base for materials property prediction and CheMatE-M-contrastive for structure-language retrieval. Both models share one ModernBERT backbone trained in sequential stages: masked language modeling (MLM) on materials prose and Mat2Seq crystal serializations, contrastive alignment to a frozen Orb-v3 interatomic potential, and contrastive alignment between Mat2Seq structures and text descriptions. CheMatE-M-base uses the first two stages and CheMatE-M-contrastive uses all three. On Matbench linear probes, CheMatE-M-base ranks first among fifteen frozen text encoders (mean rank 1.86, compared with 13.71 before Orb-v3 alignment), also when baselines receive raw CIF inputs. CheMatE-M-contrastive ranks first on all six retrieval tasks when all encoders receive Mat2Seq inputs, significantly outperforming every evaluated model, while its mean property performance remains essentially unchanged (mean R^2 0.492 vs. 0.494). Along the main training sequence, adding Orb-v3 alignment after MLM improves linear-probe performance on all seven Matbench regression tasks. Retrieval ablations across all eight training configurations show that structure-text alignment yields the largest gains. MLM alone has little effect on retrieval, but including it before text alignment improves mean MRR@10 both with and without Orb-v3 alignment.",
-      "published": "2026-12-12T06:21:40Z",
-      "keyword_score": 10,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19664",
-      "title": "Do Neural Retrievers Struggle with Morphological Mismatch in Indonesian?",
-      "abstract": "Dedicated retrieval models are often built for morphologically rich, lower-resource languages, on the assumption that off-the-shelf multilingual models serve them poorly. Indonesian is a good test of that assumption. It builds words with many prefixes and suffixes, but it is written in Latin script and is well represented in pretraining, so it is morphologically rich without being low-resource. We evaluate fourteen off-the-shelf retrieval setups, from BM25 to commercial embedding APIs, on the Wikipedia-based MIRACL-id and mr-TyDi-id collections. We compare queries with high and low morphological mismatch, meaning the query and its relevant passages use different forms of the same root. No neural setup scores significantly lower on high-mismatch queries than on low-mismatch ones. BM25 without its Indonesian stemmer, which we use as a positive control, does score lower on MIRACL-id, by about 10 nDCG@10 points, and on both benchmarks the stemmer helps much more on high-mismatch queries. The test can therefore detect a penalty of that size, and no neural setup shows one. Most mismatch in these benchmarks is mild, so our result does not cover strong mismatch.",
-      "published": "2026-12-12T05:23:29Z",
-      "keyword_score": 12,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.19405",
-      "title": "On the Similarity of Occupations",
-      "abstract": "How can we measure the similarity of two occupations? This question is relevant for a wide range of applications in vocational education and training (VET) and labor-market research. Methods for the automatic classification of job titles, the extraction of occupations from textual documents, or the analysis of vocational terminology all require a similarity metric in the background; they must be able to robustly determine whether two occupational expressions refer to closely related occupations or not. In this paper, we propose an approach for measuring the similarity of occupations, taking into account two complementary types of similarity: lexical and semantic similarity. Lexical similarity captures how similar two occupational titles are with respect to their string representations. It is useful for handling spelling variants, typographical errors, and minor differences. For example, electrician and electricain (including a typo) have a high lexical similarity, as they differ only by one swapped letter. However, lexical similarity alone is insufficient for many occupational use cases, since different expressions may refer to the same or to highly similar occupations while being lexically different, for instance, software developer and programmer. To address this limitation, we combine lexical and semantic similarity. While lexical similarity can be computed directly from the string representations of two occupations, semantic similarity is calculated on the basis of vector representations. Occupational titles are embedded into a numerical vector space such that semantic similarity is preserved. To demonstrate the approach in practice, we also provide an online demo: https://uni-ko.de/similarity-occupations",
-      "published": "2026-12-11T21:23:05Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
       "id": "2612.28760",
       "title": "The Commercial Future of Large Language Models: Revenue Diversification through Advertising-Based Monetization",
       "abstract": "The rapid adoption of large language models (LLMs) has created new opportunities for AI-enabled services while raising important concerns about their economic sustainability. As competition intensifies and deployment costs remain substantial, providers must develop monetization strategies that generate sustainable revenues while maintaining user engagement. Advertising offers an opportunity to subsidize user access and diversify revenues beyond subscriptions and usage-based pricing. This study examines advertising-based monetization in LLM ecosystems from a revenue management perspective. It makes three contributions. First, it develops a taxonomy of twelve revenue models grouped into five categories. Second, it examines the strategic role of advertising as a complementary revenue source within diversified monetization portfolios. Third, it introduces an agent-based simulation model to evaluate the economic consequences of advertising-based and hybrid strategies. The simulation results indicate that advertising can become a significant revenue source for LLM providers, but its effectiveness depends on customer retention. While aggressive advertising may increase short-term revenues, excessive advertising can increase user attrition and reduce long-term profitability. Hybrid strategies combining advertising with subscription-based access may achieve superior long-term performance by balancing monetization intensity with user retention. Sensitivity analyses show that the relative attractiveness of monetization strategies depends on user responses to advertising and resulting churn dynamics. The study contributes to the literature on revenue management in AI-driven services by identifying the opportunities and limitations of advertising-based monetization. The findings provide managerial insights into the design of sustainable and diversified revenue strategies for LLM providers.",
@@ -3274,30 +2984,22 @@
     "2612.23681",
     "2612.29115",
     "2612.27420",
-    "2612.27569",
     "2612.21865",
     "2612.27849",
     "2612.25402",
     "2612.29110",
-    "2612.27439",
     "2612.22728",
     "2612.22090",
-    "2612.28748",
     "2612.22833",
     "2612.27807",
-    "2612.19766",
     "2612.22584",
     "2612.28111",
     "2612.27648",
     "2612.21573",
-    "2612.19525",
     "2612.28417",
     "2612.25077",
     "2612.24877",
-    "2612.20088",
-    "2612.19826",
     "2612.21859",
-    "2612.20045",
     "2612.25860",
     "2612.25729",
     "2612.21787",
@@ -3323,57 +3025,41 @@
     "2612.21285",
     "2612.20772",
     "2612.27737",
-    "2612.19667",
     "2612.29450",
     "2612.29158",
     "2612.29118",
+    "2612.26992",
+    "2612.28492",
+    "2612.24990",
+    "2612.23542",
+    "2612.22387",
+    "2612.22270",
+    "2612.29050",
+    "2612.28824",
+    "2612.25396",
     "2612.28760"
   ],
   "reviews": [
     {
       "id": "2612.27628",
-      "cached": false,
+      "cached": true,
       "status": "eligible",
       "score": 66,
       "reason": "对做生成式召回/重排的工程师有直接参考价值：新鲜度条件化与增量更新思路可迁移，但证据仅为离线召回指标且篇幅极短。"
     },
     {
+      "id": "2612.26242",
+      "cached": true,
+      "status": "eligible",
+      "score": 73,
+      "reason": "门控式个性化可直接迁移到电商搜索精排，防止历史偏好压过查询意图，但仅有线上A/B、无离线消融，且门控为手工规则。"
+    },
+    {
       "id": "2612.27573",
-      "status": "error",
-      "error": "Review failed after retry: Evidence excerpt absent from cited page"
-    },
-    {
-      "id": "2612.27439",
       "cached": false,
       "status": "eligible",
-      "score": 73,
-      "reason": "给多任务精排提供一种几乎零参数成本、可控制任务间梯度冲突的CGC改造方案，但增益集中在极稀疏任务、工业数据仅持平，且未做线上A/B。"
-    },
-    {
-      "id": "2612.28748",
-      "cached": false,
-      "status": "eligible",
-      "score": 73,
-      "reason": "对生成式重排/召回工程师有直接价值：给出按跨用户转移重复度切分数据、用同架构教师做选择性在线蒸馏的可复现训练配方；限制是仅离线Amazon数据、无线上A/B，且泛化子集并非严格OOD。"
-    },
-    {
-      "id": "2612.21865",
-      "status": "error",
-      "error": "Review failed after retry: 'utf-8' codec can't encode character '\\ud835' in position 12239: surrogates not allowed"
-    },
-    {
-      "id": "2612.27569",
-      "cached": false,
-      "status": "eligible",
-      "score": 73,
-      "reason": "对做生成式重排/语义ID的工程师有直接价值：给出碰撞率、重建与下游检索的联合评估框架，但仅离线公开数据、单一生成器，无线上A/B。"
-    },
-    {
-      "id": "2612.27648",
-      "cached": false,
-      "status": "eligible",
-      "score": 66,
-      "reason": "可直接借鉴其交互历史序列化设计（时间、媒体类型、动作标签）与聚焦监督思路，但证据仅为单次运行的离线点估计，无线上A/B。"
+      "score": 80,
+      "reason": "冻结生成器、只训练小排序器即可在固定候选池上显著提升召回，工程成本低；但收益仅限池内重排，无法找回未生成的相关物品。"
     },
     {
       "id": "2612.21573",
@@ -3381,12 +3067,38 @@
       "status": "eligible",
       "score": 73,
       "reason": "对做短视频/推荐用户模拟与离线策略评估的工程师有直接参考价值：习惯奖励、去噪目标与可靠性加权个性化可迁移；但全部为离线评估，无线上A/B，且模拟器保真度仅以观看时长轨迹衡量。"
+    },
+    {
+      "id": "2612.27420",
+      "cached": false,
+      "status": "eligible",
+      "score": 80,
+      "reason": "对电商图文搜索相关性建模有直接借鉴：VLM教师蒸馏加交叉编码器学生及在线服务优化，但仅Pinterest单一场景验证，且线上收益为整链路对比。"
+    },
+    {
+      "id": "2612.21865",
+      "status": "error",
+      "error": "Review failed after retry: 'utf-8' codec can't encode character '\\ud835' in position 12239: surrogates not allowed"
+    },
+    {
+      "id": "2612.27648",
+      "cached": true,
+      "status": "eligible",
+      "score": 66,
+      "reason": "可直接借鉴其交互历史序列化设计（时间、媒体类型、动作标签）与聚焦监督思路，但证据仅为单次运行的离线点估计，无线上A/B。"
+    },
+    {
+      "id": "2612.27849",
+      "cached": false,
+      "status": "eligible",
+      "score": 73,
+      "reason": "可借鉴其用双检索器共识筛种子、几何门控与分数插值的零训练重排思路，但需注意共识种子在单检索器选池下几乎无增益，且仅离线TREC验证。"
     }
   ],
   "abstract_candidates": [
     {
       "id": "2612.26242",
-      "score": 76
+      "score": 82
     },
     {
       "id": "2612.27628",
@@ -3394,43 +3106,43 @@
     },
     {
       "id": "2612.27573",
-      "score": 88
+      "score": 80
     },
     {
       "id": "2612.27420",
       "score": 76
     },
     {
-      "id": "2612.27569",
-      "score": 82
-    },
-    {
       "id": "2612.21865",
-      "score": 84
+      "score": 76
     },
     {
-      "id": "2612.27439",
-      "score": 88
-    },
-    {
-      "id": "2612.28748",
-      "score": 86
-    },
-    {
-      "id": "2612.22833",
+      "id": "2612.27849",
       "score": 72
     },
     {
+      "id": "2612.29110",
+      "score": 68
+    },
+    {
+      "id": "2612.22833",
+      "score": 70
+    },
+    {
       "id": "2612.27648",
-      "score": 80
+      "score": 74
     },
     {
       "id": "2612.21573",
       "score": 80
     },
     {
-      "id": "2612.21787",
-      "score": 72
+      "id": "2612.28814",
+      "score": 66
+    },
+    {
+      "id": "2612.28492",
+      "score": 64
     }
   ],
   "shortlist": [
@@ -3439,32 +3151,32 @@
       "score": 92
     },
     {
-      "id": "2612.27573",
-      "score": 88
-    },
-    {
-      "id": "2612.27439",
-      "score": 88
-    },
-    {
-      "id": "2612.28748",
-      "score": 86
-    },
-    {
-      "id": "2612.21865",
-      "score": 84
-    },
-    {
-      "id": "2612.27569",
+      "id": "2612.26242",
       "score": 82
     },
     {
-      "id": "2612.27648",
+      "id": "2612.27573",
       "score": 80
     },
     {
       "id": "2612.21573",
       "score": 80
+    },
+    {
+      "id": "2612.27420",
+      "score": 76
+    },
+    {
+      "id": "2612.21865",
+      "score": 76
+    },
+    {
+      "id": "2612.27648",
+      "score": 74
+    },
+    {
+      "id": "2612.27849",
+      "score": 72
     }
   ],
   "eligible": [
@@ -3479,17 +3191,27 @@
       "score": 66
     },
     {
-      "id": "2612.27439",
+      "id": "2612.26242",
       "rubric": {
         "fit": 4,
         "evidence": 3,
         "action": 4
       },
-      "primary_topic": "ranking",
+      "primary_topic": "search",
       "score": 73
     },
     {
-      "id": "2612.28748",
+      "id": "2612.27573",
+      "rubric": {
+        "fit": 4,
+        "evidence": 4,
+        "action": 4
+      },
+      "primary_topic": "ranking",
+      "score": 80
+    },
+    {
+      "id": "2612.21573",
       "rubric": {
         "fit": 4,
         "evidence": 3,
@@ -3499,14 +3221,14 @@
       "score": 73
     },
     {
-      "id": "2612.27569",
+      "id": "2612.27420",
       "rubric": {
         "fit": 4,
-        "evidence": 3,
+        "evidence": 4,
         "action": 4
       },
-      "primary_topic": "retrieval",
-      "score": 73
+      "primary_topic": "ranking",
+      "score": 80
     },
     {
       "id": "2612.27648",
@@ -3519,20 +3241,17 @@
       "score": 66
     },
     {
-      "id": "2612.21573",
+      "id": "2612.27849",
       "rubric": {
         "fit": 4,
         "evidence": 3,
         "action": 4
       },
-      "primary_topic": "llm4rec",
+      "primary_topic": "ranking",
       "score": 73
     }
   ],
   "recent_topics": [
-    "search",
-    "reranking",
-    "calibration",
     "llm4rec",
     "retrieval",
     "ranking",
@@ -3550,11 +3269,14 @@
     "causal",
     "ranking",
     "llm4rec",
-    "ranking"
+    "ranking",
+    "retrieval",
+    "ranking",
+    "llm4rec"
   ],
   "selected": [
-    "2612.27569",
-    "2612.27439",
-    "2612.28748"
+    "2612.27573",
+    "2612.27420",
+    "2612.27849"
   ]
 }

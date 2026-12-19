@@ -6186,6 +6186,216 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-20",
+      "candidates": 289,
+      "papers": [
+        {
+          "id": "2612.27573",
+          "title": "N-best Verifier for Semantic-ID Generative Retrieval",
+          "abstract": "Semantic-ID (SID) generative retrieval is trained by teacher-forced next-token prediction (NTP), yet serving returns ranked items after finite beam search and SID-to-item grounding, often with several relevant items per history. NTP therefore does not generally optimize the multi-positive item-ranking objective that serving ultimately requires. For a fixed candidate pool, the two objectives are equal only when there is only one positive candidate and each SID corresponds to exactly one candidate item---conditions broken by SID collisions and invalid or unretrieved routes. This paper presents the \\emph{$N$-best Verifier} (NBV), a parameter-efficient, serving-aligned post-training method. A frozen generator produces its implemented $N$-best item pool; NBV then uses frozen history states, candidate SID embeddings, and sequence scores to increase the aggregate probability assigned to relevant in-pool items over the generator's own distractors. In the OpenOneRec experiments, only a 3.23--4.82M-parameter ranker---0.06--0.19\\% of the corresponding generator---is trained; generation, search, and grounding remain fixed. Across four released OpenOneRec backbones, NBV improves Short Video Rec Recall@32 by 13.7--14.6\\% and Pass@32 by 14.2--16.2\\% over likelihood ranking on the identical pool, and substantially improves Ads Rec. A parameter-matched DIN adaptation retains most of these gains but trails NBV on 14 of 16 task--backbone--metric comparisons. This matched control isolates scoring architecture while holding frozen generator representations, pool-matched supervision, and parameter count fixed. On YaMBDa-5B, fixed and daily NBV improve mean R@100 by 7.35\\% and 9.39\\%, respectively, over RQ-NTP.",
+          "authors": [
+            "Benyu Zhang",
+            "Qiang Zhang",
+            "Huiying Li",
+            "Yanli Liu",
+            "Qifei Wang",
+            "Yao Zhang",
+            "Hongbo Zhang",
+            "Shen Li",
+            "Shakhzod Ali-Zade"
+          ],
+          "published": "2026-12-13T03:44:31Z",
+          "url": "https://arxiv.org/abs/2612.27573v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27573v1",
+          "explanation": {
+            "problem": "生成式检索用逐词预测训练，但线上要的是对多个相关物品的排序，两者目标不一致，导致已生成的相关物品排不进前列。",
+            "method": "冻结生成器，用其束搜索加语义ID到物品映射得到固定候选池；把池内所有相关物品当作正例、其余生成候选当作难负例。验证器读取冻结的历史状态、候选语义ID嵌入和原始序列分数，经交叉注意力池化后输出一个加性残差分数，与原始分数相加重排。训练用多正例集合边际损失，只改变排序、不改变候选生成。",
+            "application": "推测：可在现有生成式召回后接一个轻量重排头，用真实多正例标签和生成器自身候选做难负例训练，无需重训大模型；也可用于缓解语义ID碰撞导致的同分物品排序问题。",
+            "caveat": "证据限于离线Recall/Pass指标与单一平台数据，无线上A/B，且无法恢复候选池外的漏召回。"
+          },
+          "title_zh": "面向语义ID生成式检索的N-best验证器",
+          "summary": "提出N-best验证器（NBV）：冻结生成器与束搜索候选池，仅训练一个3.23–4.82M参数的小型残差排序器，用多正例集合边际损失在生成器自身候选池上重排。在四个OpenOneRec骨干上，短视频召回Recall@32相对同池似然排序提升13.7–14.6%，广告召回亦显著提升；YaMBDa-5B音乐检索日均R@100提升9.39%。",
+          "reason": "冻结生成器、只训练小排序器即可在固定候选池上显著提升召回，工程成本低；但收益仅限池内重排，无法找回未生成的相关物品。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 7,
+            "finding": "表2显示在相同Beam-512候选池上，NBV在四个OpenOneRec骨干的短视频召回Recall@32/Pass@32均高于NLL与参数匹配的DIN对照，但仅为三随机种子均值、未做显著性检验。"
+          },
+          "tags": [
+            "生成式检索",
+            "语义ID",
+            "重排",
+            "多正例损失",
+            "推荐系统"
+          ],
+          "institutions": [
+            "Meta"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 19
+        },
+        {
+          "id": "2612.27420",
+          "title": "VLM-Guided Cross-Encoders for Scalable Search Relevance",
+          "abstract": "High-quality search results are essential for fulfilling user intent. In Pinterest's search stack, semantic relevance scores are used during ranking and blending to maintain the overall quality of the search feed. This paper focuses on improving text-to-image relevance modeling to enhance search feed relevance. Prior production approaches use Large Language Models (LLMs) without visual grounding as relevance judges, then distill their predictions into lightweight bi-encoder student models to satisfy strict latency constraints. However, LLMs lack direct image understanding for text-to-image relevance scoring and fail to capture visual attributes that are essential for assessing query-Pin relevance. Bi-encoder models also have limited capacity to capture fine-grained interactions between queries and Pin content. To address these limitations, we propose a production-scale search relevance framework that fine-tunes a Vision-Language Model (VLM) as an offline multimodal judge and distills its graded predictions into a cross-encoder student that jointly encodes the query and Pin textual metadata with serving optimizations to meet production latency and scalability requirements. The proposed framework greatly improves relevance scoring quality, especially for complex multi-attribute queries. Extensive offline experiments and online A/B tests demonstrate major improvements in search feed relevance metrics. The framework has been successfully deployed on Pinterest search.",
+          "authors": [
+            "Austin Jenkins",
+            "Han Wang",
+            "Sheng-Min Shih",
+            "Mukuntha Narayanan Sundararaman",
+            "Bonnie Liu",
+            "Manas Pathak",
+            "Pak-Ming Cheung",
+            "Xi Chen",
+            "Roberto Konow"
+          ],
+          "published": "2026-12-16T19:10:39Z",
+          "url": "https://arxiv.org/abs/2612.27420v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27420v1",
+          "explanation": {
+            "problem": "如何让线上搜索的相关性打分既看懂图片细节，又能在严格延迟预算内服务海量候选。",
+            "method": "先用人工标注和少量GPT标签微调开源视觉语言模型，让它同时看图片和文本元数据，输出五级相关性概率分布作为软标签。再把这些软标签蒸馏进一个交叉编码器学生，学生把查询与商品文本拼在一起联合编码，并与原有结构化特征融合输出五级打分。线上通过查询与商品分词分离、缓存、量化和缩短序列长度来满足延迟。",
+            "application": "推测：电商图文搜索可用多模态大模型离线打软标签，蒸馏到轻量交叉编码器做精排相关性打分，并复用分词缓存与量化思路。",
+            "caveat": "证据来自Pinterest单一平台，线上A/B为整链路对比，未单独验证各服务优化模块的收益。"
+          },
+          "title_zh": "VLM引导的交叉编码器用于可扩展的搜索相关性",
+          "summary": "论文在Pinterest搜索中微调视觉语言模型作为离线多模态相关性教师，将五级软标签蒸馏进融合结构化特征的交叉编码器学生，并配合分词拆分、FP8量化等在线优化。离线消融显示教师与交叉编码器各自独立贡献、组合最优，线上用户级A/B在复杂查询上b5-sDCG提升6.43%，但端到端收益未单独归因于某一模块。",
+          "reason": "对电商图文搜索相关性建模有直接借鉴：VLM教师蒸馏加交叉编码器学生及在线服务优化，但仅Pinterest单一场景验证，且线上收益为整链路对比。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 8,
+            "finding": "线上用户级随机A/B显示，VLM教师加交叉编码器在US复杂查询上b5-sDCG提升6.43%，高于仅教师4.11%和仅交叉编码器2.94%，但这是整链路对比。"
+          },
+          "tags": [
+            "视觉语言模型",
+            "知识蒸馏",
+            "交叉编码器",
+            "搜索相关性",
+            "在线服务优化"
+          ],
+          "institutions": [
+            "Pinterest, Inc."
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        },
+        {
+          "id": "2612.27849",
+          "title": "Consensus-Anchored Expansion for Noise-Resilient Re-ranking",
+          "abstract": "Dense retrievers bridge vocabulary gaps but suffer from semantic drift, ranking topically similar passages that are not actually relevant to the query. Sparse retrievers like BM25 are generally less prone to such false positives but miss paraphrases. We observe that these failure modes are complementary, with relevant passages concentrated in regions where both retrievers score highly, while single-retriever confidence proves unreliable. Building on this insight, we propose AgreRank, a re-ranking method that leverages sparse-dense consensus for query expansion. AgreRank identifies anchor documents where both retrievers agree, expands the query through these verified anchors, and applies geometric gating to suppress drift from the original intent. On TREC Deep Learning 2021 and 2022, AgreRank improves over Dense+CE by 3.4-5.7% and over RRF+CE by 3.7-5.6% with the same retrieval and reranking models, achieving nDCG@10 of 0.706 and 0.627 with a lightweight 33M-parameter cross-encoder. These gains require no additional parameters or training, demonstrating that more effective use of retrieval signals offers a practical alternative to model scaling. This extended version adds a statistical analysis of sparse and dense agreement. We express consensus seeding as a joint upper-tail event of the empirical copula of the two retrievers and show that its enrichment for relevance factors into two likelihood ratios and a ratio of class-conditional dependences. We prove that selecting the candidate pool with one retriever attenuates the evidence that retriever carries within the pool, which accounts for the weaker enrichment observed on TREC than on a diagnostic corpus. We also bound the enrichment under the non-random missingness of TREC relevance judgments, and we relate the expansion and fusion steps to contaminated-mean estimation, von Mises-Fisher shrinkage and forecast combination.",
+          "authors": [
+            "Nischal Subedi",
+            "Cencheng Shen"
+          ],
+          "published": "2026-12-17T03:46:38Z",
+          "url": "https://arxiv.org/abs/2612.27849v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27849v1",
+          "explanation": {
+            "problem": "稠密检索容易把主题相近但不相关的文档排到前面，而稀疏检索又漏掉同义改写，如何在不加参数、不重训的情况下让重排输入更干净。",
+            "method": "先对稀疏和稠密分数各自做百分位归一化，取两者都排在前20%的文档作为高置信锚点；用这些锚点的向量加权平均与原查询向量插值得到扩展查询，重新给候选打分；再用候选与原查询的余弦对齐度做门控惩罚偏离原意的文档；最后把门控分数与交叉编码器分数各占一半融合排序。",
+            "application": "推测可用于电商搜索的召回后重排：用关键词匹配与向量召回的交集筛种子做查询扩展，并以对齐度门控过滤漂移商品，再与精排模型分数融合；需在自有标注池上验证种子纯度。",
+            "caveat": "仅在TREC DL两个小查询集与自建诊断语料上离线评估，无线上A/B；且作者分解表明共识种子规则在BM25选池下贡献可忽略，主要增益来自分数插值。"
+          },
+          "title_zh": "共识锚定扩展：面向抗噪重排序",
+          "summary": "提出AgreRank：用稀疏与稠密检索器共同高分文档作锚点做查询扩展，再以几何门控抑制语义漂移，最后与轻量交叉编码器融合重排。在TREC DL 2021/2022上nDCG@10较Dense+CE提升3.4%–5.7%，但作者自己的分解显示主要增益来自交叉编码器与一阶段分数的插值，共识种子规则在BM25选池下贡献很小。",
+          "reason": "可借鉴其用双检索器共识筛种子、几何门控与分数插值的零训练重排思路，但需注意共识种子在单检索器选池下几乎无增益，且仅离线TREC验证。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 6,
+            "finding": "TREC DL 2021/2022离线评测中AgreRank的nDCG@10为0.706和0.627，较Dense+CE提升3.4%和5.7%，但DL'21上对Dense+CE的差异不显著（p=0.06），且作者指出最大增益成分是交叉编码器与一阶段分数的插值。"
+          },
+          "tags": [
+            "混合检索",
+            "查询扩展",
+            "重排序",
+            "语义漂移",
+            "伪相关反馈"
+          ],
+          "institutions": [
+            "University of Delaware",
+            "Microsoft"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 23
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 6,
+          "prompt_tokens": 111582,
+          "completion_tokens": 3054,
+          "total_tokens": 114636,
+          "prompt_cache_hit_tokens": 39296,
+          "prompt_cache_miss_tokens": 72286,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "352.72"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "352.72"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 6,
+        "prompt_tokens": 111582,
+        "completion_tokens": 3054,
+        "total_tokens": 114636,
+        "prompt_cache_hit_tokens": 39296,
+        "prompt_cache_miss_tokens": 72286,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "352.72"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "352.72"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -6275,8 +6485,11 @@
     "2612.25623",
     "2612.25649",
     "2612.26106",
+    "2612.27420",
     "2612.27439",
     "2612.27569",
+    "2612.27573",
+    "2612.27849",
     "2612.28748"
   ],
   "recommended_titles": [
@@ -6292,6 +6505,7 @@
     "cavecomparablevaluemixtureofexpertsforrankingheterogeneousconversions",
     "ccrankmixerviewcenteredtrainingofpertokenffnsforindustrialranking",
     "cemacrossentitymultimodalalignmentforlocallifenoteretrievalatamap",
+    "consensusanchoredexpansionfornoiseresilientreranking",
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
     "craftcorrectingcreditmisattributionthroughstructureguidedreallocationforfeatureselectioninrecommendersystems",
     "cupadirectupliftlearningwithllmcounterfactualprofilesforadvertiserrebateallocation",
@@ -6341,6 +6555,7 @@
     "mtstarspatiotemporallyawaregenerativerecommendationformeituanslocallifeservices",
     "multimodalcausaldisentanglementformultidomainsequentialaudiorecommendation",
     "multitaskposttrainingofsmalllanguagemodelsforindustrialjobpersonmatchingfromsftcoldstarttoreinforcementlearning",
+    "nbestverifierforsemanticidgenerativeretrieval",
     "needwisegenerationfreeconversationalrecommendationfromneedleveltypeddecisions",
     "objectivevssubjectivecontentunderstandingquantifyingthegapbetweenworldknowledgeinfoundationmodelsanduserbehaviorforshortvideoengagementforecast",
     "omniprerankprogressivecomputationreuseforprerankingasasteptowardsunifiedranking",
@@ -6364,6 +6579,7 @@
     "trustmattersunbiasedinterleavingforrankerselectionunderusertrustbias",
     "unifiedslateandtopkusermodelingunderthemixedmultinomiallogitmodel",
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
+    "vlmguidedcrossencodersforscalablesearchrelevance",
     "weightcodingevolvingwebscalerecommendersthroughdirectweighteditswithllmagents",
     "welfareenhancingmechanismdesignforagentecosystems",
     "whenearlyofflineevaluationrejectsbetterconversionmodels",
