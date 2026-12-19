@@ -5254,5 +5254,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 19
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.27420v1": {
+    "id": "2612.27420",
+    "title": "VLM-Guided Cross-Encoders for Scalable Search Relevance",
+    "abstract": "High-quality search results are essential for fulfilling user intent. In Pinterest's search stack, semantic relevance scores are used during ranking and blending to maintain the overall quality of the search feed. This paper focuses on improving text-to-image relevance modeling to enhance search feed relevance. Prior production approaches use Large Language Models (LLMs) without visual grounding as relevance judges, then distill their predictions into lightweight bi-encoder student models to satisfy strict latency constraints. However, LLMs lack direct image understanding for text-to-image relevance scoring and fail to capture visual attributes that are essential for assessing query-Pin relevance. Bi-encoder models also have limited capacity to capture fine-grained interactions between queries and Pin content. To address these limitations, we propose a production-scale search relevance framework that fine-tunes a Vision-Language Model (VLM) as an offline multimodal judge and distills its graded predictions into a cross-encoder student that jointly encodes the query and Pin textual metadata with serving optimizations to meet production latency and scalability requirements. The proposed framework greatly improves relevance scoring quality, especially for complex multi-attribute queries. Extensive offline experiments and online A/B tests demonstrate major improvements in search feed relevance metrics. The framework has been successfully deployed on Pinterest search.",
+    "authors": [
+      "Austin Jenkins",
+      "Han Wang",
+      "Sheng-Min Shih",
+      "Mukuntha Narayanan Sundararaman",
+      "Bonnie Liu",
+      "Manas Pathak",
+      "Pak-Ming Cheung",
+      "Xi Chen",
+      "Roberto Konow"
+    ],
+    "published": "2026-12-16T19:10:39Z",
+    "url": "https://arxiv.org/abs/2612.27420v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.27420v1",
+    "explanation": {
+      "problem": "如何让线上搜索的相关性打分既看懂图片细节，又能在严格延迟预算内服务海量候选。",
+      "method": "先用人工标注和少量GPT标签微调开源视觉语言模型，让它同时看图片和文本元数据，输出五级相关性概率分布作为软标签。再把这些软标签蒸馏进一个交叉编码器学生，学生把查询与商品文本拼在一起联合编码，并与原有结构化特征融合输出五级打分。线上通过查询与商品分词分离、缓存、量化和缩短序列长度来满足延迟。",
+      "application": "推测：电商图文搜索可用多模态大模型离线打软标签，蒸馏到轻量交叉编码器做精排相关性打分，并复用分词缓存与量化思路。",
+      "caveat": "证据来自Pinterest单一平台，线上A/B为整链路对比，未单独验证各服务优化模块的收益。"
+    },
+    "title_zh": "VLM引导的交叉编码器用于可扩展的搜索相关性",
+    "summary": "论文在Pinterest搜索中微调视觉语言模型作为离线多模态相关性教师，将五级软标签蒸馏进融合结构化特征的交叉编码器学生，并配合分词拆分、FP8量化等在线优化。离线消融显示教师与交叉编码器各自独立贡献、组合最优，线上用户级A/B在复杂查询上b5-sDCG提升6.43%，但端到端收益未单独归因于某一模块。",
+    "reason": "对电商图文搜索相关性建模有直接借鉴：VLM教师蒸馏加交叉编码器学生及在线服务优化，但仅Pinterest单一场景验证，且线上收益为整链路对比。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 8,
+      "finding": "线上用户级随机A/B显示，VLM教师加交叉编码器在US复杂查询上b5-sDCG提升6.43%，高于仅教师4.11%和仅交叉编码器2.94%，但这是整链路对比。"
+    },
+    "tags": [
+      "视觉语言模型",
+      "知识蒸馏",
+      "交叉编码器",
+      "搜索相关性",
+      "在线服务优化"
+    ],
+    "institutions": [
+      "Pinterest, Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
