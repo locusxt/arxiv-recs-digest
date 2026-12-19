@@ -5305,5 +5305,50 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.27849v1": {
+    "id": "2612.27849",
+    "title": "Consensus-Anchored Expansion for Noise-Resilient Re-ranking",
+    "abstract": "Dense retrievers bridge vocabulary gaps but suffer from semantic drift, ranking topically similar passages that are not actually relevant to the query. Sparse retrievers like BM25 are generally less prone to such false positives but miss paraphrases. We observe that these failure modes are complementary, with relevant passages concentrated in regions where both retrievers score highly, while single-retriever confidence proves unreliable. Building on this insight, we propose AgreRank, a re-ranking method that leverages sparse-dense consensus for query expansion. AgreRank identifies anchor documents where both retrievers agree, expands the query through these verified anchors, and applies geometric gating to suppress drift from the original intent. On TREC Deep Learning 2021 and 2022, AgreRank improves over Dense+CE by 3.4-5.7% and over RRF+CE by 3.7-5.6% with the same retrieval and reranking models, achieving nDCG@10 of 0.706 and 0.627 with a lightweight 33M-parameter cross-encoder. These gains require no additional parameters or training, demonstrating that more effective use of retrieval signals offers a practical alternative to model scaling. This extended version adds a statistical analysis of sparse and dense agreement. We express consensus seeding as a joint upper-tail event of the empirical copula of the two retrievers and show that its enrichment for relevance factors into two likelihood ratios and a ratio of class-conditional dependences. We prove that selecting the candidate pool with one retriever attenuates the evidence that retriever carries within the pool, which accounts for the weaker enrichment observed on TREC than on a diagnostic corpus. We also bound the enrichment under the non-random missingness of TREC relevance judgments, and we relate the expansion and fusion steps to contaminated-mean estimation, von Mises-Fisher shrinkage and forecast combination.",
+    "authors": [
+      "Nischal Subedi",
+      "Cencheng Shen"
+    ],
+    "published": "2026-12-17T03:46:38Z",
+    "url": "https://arxiv.org/abs/2612.27849v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.27849v1",
+    "explanation": {
+      "problem": "稠密检索容易把主题相近但不相关的文档排到前面，而稀疏检索又漏掉同义改写，如何在不加参数、不重训的情况下让重排输入更干净。",
+      "method": "先对稀疏和稠密分数各自做百分位归一化，取两者都排在前20%的文档作为高置信锚点；用这些锚点的向量加权平均与原查询向量插值得到扩展查询，重新给候选打分；再用候选与原查询的余弦对齐度做门控惩罚偏离原意的文档；最后把门控分数与交叉编码器分数各占一半融合排序。",
+      "application": "推测可用于电商搜索的召回后重排：用关键词匹配与向量召回的交集筛种子做查询扩展，并以对齐度门控过滤漂移商品，再与精排模型分数融合；需在自有标注池上验证种子纯度。",
+      "caveat": "仅在TREC DL两个小查询集与自建诊断语料上离线评估，无线上A/B；且作者分解表明共识种子规则在BM25选池下贡献可忽略，主要增益来自分数插值。"
+    },
+    "title_zh": "共识锚定扩展：面向抗噪重排序",
+    "summary": "提出AgreRank：用稀疏与稠密检索器共同高分文档作锚点做查询扩展，再以几何门控抑制语义漂移，最后与轻量交叉编码器融合重排。在TREC DL 2021/2022上nDCG@10较Dense+CE提升3.4%–5.7%，但作者自己的分解显示主要增益来自交叉编码器与一阶段分数的插值，共识种子规则在BM25选池下贡献很小。",
+    "reason": "可借鉴其用双检索器共识筛种子、几何门控与分数插值的零训练重排思路，但需注意共识种子在单检索器选池下几乎无增益，且仅离线TREC验证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "TREC DL 2021/2022离线评测中AgreRank的nDCG@10为0.706和0.627，较Dense+CE提升3.4%和5.7%，但DL'21上对Dense+CE的差异不显著（p=0.06），且作者指出最大增益成分是交叉编码器与一阶段分数的插值。"
+    },
+    "tags": [
+      "混合检索",
+      "查询扩展",
+      "重排序",
+      "语义漂移",
+      "伪相关反馈"
+    ],
+    "institutions": [
+      "University of Delaware",
+      "Microsoft"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 23
   }
 }
