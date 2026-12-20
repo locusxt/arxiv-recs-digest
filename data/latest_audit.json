@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "candidates": [
     {
       "id": "2612.28814",
@@ -508,38 +508,6 @@
       "topics": [
         "recommendation",
         "training"
-      ]
-    },
-    {
-      "id": "2612.20941",
-      "title": "TravelPlanner: Intelligent Multimodal Route Optimization and LLM-Driven Personalized Itinerary Generation",
-      "abstract": "Travel planning requires coordinating multiple heterogeneous services, often leading to fragmented user experiences. We present TravelPlanner, a cloud-based full-stack system that integrates large language models (LLMs) with real-time data services to generate personalized, end-to-end travel itineraries. The system combines (i) Gemini-based itinerary generation, (ii) a schedule-aware multimodal route optimization module using A* search, and (iii) cloud-native data services for scalable personalization via user historical data. Unlike traditional recommenders, TravelPlanner produces coherent day-by-day plans directly from natural language inputs while respecting constraints such as budget, duration, and transport availability. The comparative route analysis demonstrates fastest, cheapest, and balanced routes with respect to travel time and overall cost.",
-      "published": "2026-12-13T16:33:22Z",
-      "keyword_score": 17,
-      "topics": [
-        "recommendation",
-        "search",
-        "systems"
-      ]
-    },
-    {
-      "id": "2612.20814",
-      "title": "Improving Autoencoder Performance on Sparse Binary Data through Sparsity-Aware Loss Functions",
-      "abstract": "Autoencoders are commonly trained with reconstruction losses such as mean squared error (MSE) or binary cross-entropy (BCE). In real-world applications featuring sparse binary data, such as recommender systems, clinical symptom checkers, and metadata processing, these objectives can be dominated by the many zero entries. This allows models to obtain low reconstruction loss while insufficiently recovering the rare non-zero entries that often carry the most informative signal. In this work, we investigate reconstruction loss design as a simple but underexplored mechanism for improving sparse binary autoencoder learning in applied settings. We adapt imbalance-aware objectives, including weighted MSE, weighted BCE, focal loss, and Dice loss, to the autoencoder reconstruction setting and compare them with standard MSE and BCE. Across multiple real-world sparse binary datasets spanning healthcare, entertainment, and e-commerce domains, we evaluate per-entry reconstruction quality, preservation of feature dependencies, embedding structure, and downstream predictive performance. Our results show that while MSE and BCE can perform strongly on conventional element-wise reconstruction metrics, sparsity-aware losses more consistently preserve complex relational structures and produce latent embeddings that yield substantially higher accuracy in downstream predictive tasks. These findings indicate that for machine learning practitioners, the reconstruction loss acts as a critical inductive bias in sparse binary autoencoders and should be treated as a central, application-specific design choice rather than a default implementation detail.",
-      "published": "2026-12-13T14:32:11Z",
-      "keyword_score": 3,
-      "topics": [
-        "recommendation"
-      ]
-    },
-    {
-      "id": "2612.20728",
-      "title": "Keep Defeating Defaults? An Update to a Worrying Analysis of Reproducibility and Progress in Recommender Systems",
-      "abstract": "In 2019, an alarming reproducibility study of then-recent recommendation models identified major shortcomings in common research practices. Beyond limited reproducibility, the authors found that progress in the field was largely hampered by experimental designs in which newly proposed models were compared against weak or insufficiently tuned baselines. Half a decade later, we revisit these concerns to assess whether the community has adopted more rigorous methodological standards and whether claims of outperforming the state-of-the-art can be validated more reliably today. To this end, we attempted to reproduce the results of seven papers published at a premier venue for recommender systems research. We also refine the methodology of previous reproducibility studies through a three-way comparison of published measurements, results obtained from the original source code, and repeated executions of validated ported implementations. Combined with a reproducibility criterion based on relative error across repeated runs and statistical significance testing, this approach enables a more detailed investigation of the potential causes of non-reproducibility and the empirical evidence supporting claimed improvements. Our findings are sobering. Reproducibility remains an unresolved challenge, with many results proving difficult to reproduce. More concerningly, the reported effectiveness gains largely disappear when the proposed methods are compared with properly tuned baseline methods from the literature: of the seven analyzed methods, only one approach reliably outperformed baselines in most, though not all, evaluated settings. These findings suggest that methodological weaknesses continue to persist in the field and highlight the need for greater rigor throughout the scientific process, including experimental design, research reporting, and peer review.",
-      "published": "2026-12-13T13:06:14Z",
-      "keyword_score": 9,
-      "topics": [
-        "recommendation"
       ]
     },
     {
@@ -1097,18 +1065,6 @@
       ]
     },
     {
-      "id": "2612.27849",
-      "title": "Consensus-Anchored Expansion for Noise-Resilient Re-ranking",
-      "abstract": "Dense retrievers bridge vocabulary gaps but suffer from semantic drift, ranking topically similar passages that are not actually relevant to the query. Sparse retrievers like BM25 are generally less prone to such false positives but miss paraphrases. We observe that these failure modes are complementary, with relevant passages concentrated in regions where both retrievers score highly, while single-retriever confidence proves unreliable. Building on this insight, we propose AgreRank, a re-ranking method that leverages sparse-dense consensus for query expansion. AgreRank identifies anchor documents where both retrievers agree, expands the query through these verified anchors, and applies geometric gating to suppress drift from the original intent. On TREC Deep Learning 2021 and 2022, AgreRank improves over Dense+CE by 3.4-5.7% and over RRF+CE by 3.7-5.6% with the same retrieval and reranking models, achieving nDCG@10 of 0.706 and 0.627 with a lightweight 33M-parameter cross-encoder. These gains require no additional parameters or training, demonstrating that more effective use of retrieval signals offers a practical alternative to model scaling. This extended version adds a statistical analysis of sparse and dense agreement. We express consensus seeding as a joint upper-tail event of the empirical copula of the two retrievers and show that its enrichment for relevance factors into two likelihood ratios and a ratio of class-conditional dependences. We prove that selecting the candidate pool with one retriever attenuates the evidence that retriever carries within the pool, which accounts for the weaker enrichment observed on TREC than on a diagnostic corpus. We also bound the enrichment under the non-random missingness of TREC relevance judgments, and we relate the expansion and fusion steps to contaminated-mean estimation, von Mises-Fisher shrinkage and forecast combination.",
-      "published": "2026-12-17T03:46:38Z",
-      "keyword_score": 33,
-      "topics": [
-        "ranking",
-        "retrieval",
-        "search"
-      ]
-    },
-    {
       "id": "2612.27836",
       "title": "AI-Assisted Software as a Medical Device (SaMD) Development with MAEA",
       "abstract": "Developing Software as a Medical Device (SaMD) takes more than training an artificial intelligence (AI) model: teams must preserve which data, decisions and model support a result. We present the Medical AI Engineering Agent (MAEA), a development platform that connects data registration, controlled training and evaluation, model export and deployment, so that the engineering record becomes an outcome of ordinary work by people and AI agents. We define evidence continuity and a reconstruction test, derive eleven design principles from regulatory and reporting guidance, and separate capability maturity from demonstrated use. An October 2026 audit of 57 capabilities found 48 implemented fully or partly, 17 of them demonstrated in use. In a pediatric chest-radiograph project, an external agent used MAEA to train seven candidates and request authorized test evaluations. The traced model reached a ROC AUC of 97.6%, beside a published 96.8% obtained under a different protocol. Tracing it 41 days later recovered its data, splits, configuration, weights, selection and reported figures; the code revision was missing and nine records, including the threshold's derivation, only partly recoverable. The exported, restored and deployed checkpoint stayed byte-identical, yet its predictions differed from validation. In a later BBBC038 segmentation campaign of 255 scored results, an independent AI reader reproduced the reported arithmetic and ranks from retained records, with evidence continuity only partly traceable. An isolated roundtrip of the selected checkpoint reproduced its outputs exactly on three predetermined inputs. These examples support recorded research use, not clinical validation or measured causal benefit. MAEA is a work in progress, with a path toward stronger handoff checks, regulatory documentation and lifecycle monitoring.",
@@ -1214,20 +1170,6 @@
       "published": "2026-12-16T20:26:31Z",
       "keyword_score": 0,
       "topics": []
-    },
-    {
-      "id": "2612.27420",
-      "title": "VLM-Guided Cross-Encoders for Scalable Search Relevance",
-      "abstract": "High-quality search results are essential for fulfilling user intent. In Pinterest's search stack, semantic relevance scores are used during ranking and blending to maintain the overall quality of the search feed. This paper focuses on improving text-to-image relevance modeling to enhance search feed relevance. Prior production approaches use Large Language Models (LLMs) without visual grounding as relevance judges, then distill their predictions into lightweight bi-encoder student models to satisfy strict latency constraints. However, LLMs lack direct image understanding for text-to-image relevance scoring and fail to capture visual attributes that are essential for assessing query-Pin relevance. Bi-encoder models also have limited capacity to capture fine-grained interactions between queries and Pin content. To address these limitations, we propose a production-scale search relevance framework that fine-tunes a Vision-Language Model (VLM) as an offline multimodal judge and distills its graded predictions into a cross-encoder student that jointly encodes the query and Pin textual metadata with serving optimizations to meet production latency and scalability requirements. The proposed framework greatly improves relevance scoring quality, especially for complex multi-attribute queries. Extensive offline experiments and online A/B tests demonstrate major improvements in search feed relevance metrics. The framework has been successfully deployed on Pinterest search.",
-      "published": "2026-12-16T19:10:39Z",
-      "keyword_score": 36,
-      "topics": [
-        "causal",
-        "ranking",
-        "recommendation",
-        "search",
-        "systems"
-      ]
     },
     {
       "id": "2612.27335",
@@ -2871,102 +2813,6 @@
       ]
     },
     {
-      "id": "2612.20996",
-      "title": "Audio Event Retrieval using Latent Sparse Terms",
-      "abstract": "Text-to-audio event retrieval matches natural-language queries against audio recordings. Current systems rely on dense embeddings, which standard inverted-index search cannot serve. We introduce Retrieval Over Audio using latent Sparse Terms, a post-hoc method that extracts a shared sparse vocabulary from a frozen audio-text encoder. We train a top-k sparse autoencoder (SAE) on the encoder's embeddings and read each active feature as a latent term for BM25 retrieval. Despite training only on text, the learned vocabulary generalizes to audio embeddings and matches dense retrieval on three audio event retrieval benchmarks: Clotho, AudioCaps, and MECAT. We then expand each recording with automatically generated captions and fine-tune only the SAE with a contrastive relevance loss. The resulting sparse retriever surpasses its dense backbone by up to 6.0% on Clotho, 3.1% on AudioCaps, and 10.7% on MECAT, and beats every baseline at every reported metric, while shrinking the index. We also compare three SAE objectives, namely text-only, joint audio-text, and group-sparse multimodal alignment, and show that explicit cross-modal alignment helps on out-of-domain data. To our knowledge, ROAST is the first method to extract a sparse, indexable vocabulary shared by text and audio from a frozen audio-text encoder, with no retraining of the encoder and no predefined vocabulary.",
-      "published": "2026-12-13T17:40:54Z",
-      "keyword_score": 18,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.20965",
-      "title": "Curriculum-Aligned Formal Program Specification Using a Locally Fine-Tuned Small Language Model: Benchmark Evaluation and Student Perceptions",
-      "abstract": "As generative AI increasingly supports code generation, problem formulation and formal specification remain essential skills in programming education, yet general-purpose model responses may bypass these foundational stages of problem solving. This study evaluated whether local, parameter-efficient fine-tuning improves alignment with course-defined Input, Output, Preconditions, and Postconditions and examined student perceptions of the resulting learning support. An instruction-tuned Gemma 2 2B model was adapted using Low-Rank Adaptation (LoRA) and a dataset of 3,000 instruction-response instances covering summation and counting patterns (2,700 training; 300 validation). Fine-tuning was conducted on an Apple M1 Pro computer with 16 GB of unified memory, and the adapted model was deployed as a Program Specification Knowledge Base within the Canvas-integrated Ask ME assistant. For technical evaluation, the base and fine-tuned models each generated responses to the same 200 held-out tasks; expert rubric scoring distinguished semantic correctness from formal representation. Student perceptions were examined through specification-specific items selected from the original post-course survey (101 respondents), supplemented by optional satisfaction ratings for in-scope interactions. The fine-tuned model achieved 83.4% of the maximum rubric score, compared with 43.8% for the base model; formal-representation scores were 84.9% and 17.3%, respectively. Agreement across the four survey dimensions ranged from 81.2% to 92.1%, and 93.4% of submitted ratings for in-scope interactions were four or five stars. The findings indicate that a locally adapted small language model can generate more course-aligned formal specifications within a bounded task domain, alongside positive student perceptions. Whether this support improves independent learning outcomes or generalizes beyond summation and counting re..",
-      "published": "2026-12-13T16:56:24Z",
-      "keyword_score": 0,
-      "topics": []
-    },
-    {
-      "id": "2612.20834",
-      "title": "Retrieval-Optimal is not Knowledge-Optimal: Disentangled Agentic Search with Confidence Shaping",
-      "abstract": "Agentic retrieval-augmented generation trains large language models to act as search agents that iteratively decide when and what to retrieve. These agents must operate with imperfect retrieval systems. A knowledge-optimal trajectory, whose subqueries follow a logically sound decomposition plan, may fail to retrieve the evidence needed to answer the question. In contrast, a retrieval-optimal trajectory may rely on seemingly tangential subqueries to obtain the necessary evidence. Existing methods typically train a single interaction policy that couples subquery generation with evidence reasoning. However, this coupling makes it difficult to adapt subquery generation to retriever-specific behavior without interfering with knowledge-conditioned reasoning. The model may fall back on its internal parametric knowledge rather than grounding its answers in the retrieved evidence. Our goal is to preserve the model's knowledge-based reasoning ability while enabling retrieval-adapted generation. Therefore, we propose DISC, a disentangled agentic retrieval framework that separates retrieval planning from knowledge-conditioned reasoning through two complementary policies. The retrieval policy adapts to retriever interaction patterns, while the knowledge policy determines whether the accumulated evidence is sufficient to answer the question. We jointly train the two policies with reinforcement learning in an explore--shape loop, in which the knowledge policy's confidence gain guides the retrieval policy toward evidence-enriching subqueries. Across four multi-hop question-answering benchmarks, DISC outperforms recent agentic retrieval systems. Moreover, the critic learned by the knowledge policy serves as a knowledge-state estimator, enabling more reliable refusal decisions.",
-      "published": "2026-12-13T14:50:45Z",
-      "keyword_score": 18,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.20772",
-      "title": "Does a Class Weight Pay? A Matched-Twin Audit of Weighted Configurations in Boosted One-vs-Rest Top-$K$ Ranking",
-      "abstract": "Per-label class weights are a common remedy for imbalance in one-vs-rest top-$K$ rankers; the textbook inverse reads a weight as a shift of $\\ln w_j$ in each label's log-odds. In a boosted ranker the weight comes with a configuration: start, leaf-step cap and tree count. The start is the initial score: each label's prior log-odds by default, or the weighted prior, which adds $\\ln w_j$. A self-registered audit compared each weighted ranker, from both starts, with an unweighted twin tuned and calibrated alike, in seven settings and one untuned Instacart cell, on five overlapping subsamples of one training set. A rule registered before any result of the audit kept the weight only where it was ahead on one utility (MAP@7 or rare-tercile recall@7) and within the margin or ahead on the other. From the default start the weight was dropped in all eight settings; the twin's median MAP@7 lead was 0.0102 to 0.0234 (Instacart: 0.0315). From the weighted prior the weight was kept only on bibtex and Instacart. Yet in neither did it lead an unweighted control given the same start, and analyses filed after the results kept an unweighted model in both. The draws show stability, not significance; none shows that a class weight cannot help.",
-      "published": "2026-12-13T13:45:13Z",
-      "keyword_score": 15,
-      "topics": [
-        "ranking",
-        "retrieval"
-      ]
-    },
-    {
-      "id": "2612.20691",
-      "title": "Purpose-Aware Product Ranking via LLM-Annotated Aspect Ratings: A User-Centric Evaluation",
-      "abstract": "E-commerce product ranking systems traditionally rely on aggregate star ratings, which fail to capture the diverse needs of users with different usage contexts. In this paper, we present AspectRank, a framework that enriches product ranking with purpose-aware ratings derived from large language model (LLM) annotations of user reviews. We collect a dataset of 50,949 reviews covering 4,834 products from major e-commerce platforms. Using an LLM, we automatically annotate each review with one of six user-purpose categories -- Student, Gaming, Professional, Creative, Travel, and Personal -- validated against 1,500 manual annotations from two independent annotators (inter-rater Cohen's kappa = 0.55; LLM-human agreement = 64.7%, kappa = 0.58). We then compute purpose-aware ratings per product by aggregating review-level purpose signals via a weighted scoring formula that accounts for review count, purpose-specific rating, and overall product rating. To evaluate the practical utility of AspectRank, we conduct a user study (N=50) via Prolific, presenting 20 interleaved laptops ranked either by a Bayesian average baseline (10 laptops) or by our purpose-aware ranking (10 laptops). Our ranking yields a statistically significant improvement in nDCG@10 in the Student purpose condition (N=32, delta=+0.058, W=57.0, p<0.001, d=0.97, large effect) and in the Professional condition (N=18, delta=+0.044, p<0.001, d=1.34). These results demonstrate that purpose-aware ratings can be a relevant signal for product rankings, leveraging important but often not utilized additional information from customer reviews.",
-      "published": "2026-12-13T11:57:54Z",
-      "keyword_score": 12,
-      "topics": [
-        "ranking"
-      ]
-    },
-    {
-      "id": "2612.20492",
-      "title": "Policy-Gated Verifiable Inference for GraphRAG",
-      "abstract": "Deploying retrieval-augmented generation (RAG) in high-risk, audit-critical environments requires verifiable evidence provenance and immutable state. Standard textual citations provide surface-level attribution but fail to cryptographically bind responses to query-time retrieval state or guarantee temporal integrity. We present a GraphRAG architecture that pairs each served response with a digitally signed Verifiable Inference Receipt. Canonically serialized receipts capture retrieval state (queries, chunk digests, traversed subgraphs) and governance outputs: claim-entity bindings and the ternary decision (allow, qualify, abstain) of Candor, a versioned policy engine whose active version is bound into the receipt. Receipts are committed to an append-only Merkle log, enabling third-party auditors with only the public key to verify log inclusion and message integrity. We evaluated the architecture over 4,080 layer-wise ablation runs per model across six regulatory corpora and two hosted LLMs. The evaluations show that receipt generation incurs minimal performance variance of at most 0.007 relative to baseline graph and policy operations, yet adds verifiability to all responses. A three-judge rescoring and a measured comparison with a signed-citation baseline support these findings.",
-      "published": "2026-12-13T07:03:26Z",
-      "keyword_score": 6,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.20428",
-      "title": "Degradis: A Severity-Controlled Corruption-Robustness Benchmark for Visual Document Retrieval",
-      "abstract": "Visual document retrievers rival OCR pipelines on clean benchmarks, but real documents may arrive as noisy scans, screenshots and photos. Clean benchmarks cannot show which damage a retriever survives. Degradis is, to our knowledge, the first OCR-calibrated benchmark for visual document retrieval, applying 12 corruption types at four severities on the same 13,551 pages: ten ViDoRe V1 subsets, two harder financial subsets (5,222 pages) and 1,600 generated look-alike pages. An independent OCR engine measures how much each level hurts legibility. Across 12 visual retrievers and three OCR pipelines, retrieval loss follows that engine's character error: for the ten full-grid retrievers the two correlate at r=-0.574 over 4,800 results, and at r=-0.78 on the financial subsets. At equal error, smaller pixel change does not protect retrieval: the models behave more like readers than lookers. The strongest defocus blur cuts nDCG@5 by 44.6% on ViDoRe V1 and by 90% on the financial subsets. With a strong engine, OCR pipelines hold up about as well as visual retrievers, except under blur; with a weak one, worse. On the annual reports, answers in tables are more fragile than answers in text. Single-vector retrievers, on images or OCR text, barely separate pages differing only in a printed value; multi-vector retrievers and keyword search can, to varying degrees, until blur erases it. We release corrupted pages where licenses allow and code to rebuild the rest, with all scores and calibration data, so new retrievers can be benchmarked against these 15 systems on one calibrated grid.",
-      "published": "2026-12-13T05:03:48Z",
-      "keyword_score": 12,
-      "topics": [
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.27573",
-      "title": "N-best Verifier for Semantic-ID Generative Retrieval",
-      "abstract": "Semantic-ID (SID) generative retrieval is trained by teacher-forced next-token prediction (NTP), yet serving returns ranked items after finite beam search and SID-to-item grounding, often with several relevant items per history. NTP therefore does not generally optimize the multi-positive item-ranking objective that serving ultimately requires. For a fixed candidate pool, the two objectives are equal only when there is only one positive candidate and each SID corresponds to exactly one candidate item---conditions broken by SID collisions and invalid or unretrieved routes. This paper presents the \\emph{$N$-best Verifier} (NBV), a parameter-efficient, serving-aligned post-training method. A frozen generator produces its implemented $N$-best item pool; NBV then uses frozen history states, candidate SID embeddings, and sequence scores to increase the aggregate probability assigned to relevant in-pool items over the generator's own distractors. In the OpenOneRec experiments, only a 3.23--4.82M-parameter ranker---0.06--0.19\\% of the corresponding generator---is trained; generation, search, and grounding remain fixed. Across four released OpenOneRec backbones, NBV improves Short Video Rec Recall@32 by 13.7--14.6\\% and Pass@32 by 14.2--16.2\\% over likelihood ranking on the identical pool, and substantially improves Ads Rec. A parameter-matched DIN adaptation retains most of these gains but trails NBV on 14 of 16 task--backbone--metric comparisons. This matched control isolates scoring architecture while holding frozen generator representations, pool-matched supervision, and parameter count fixed. On YaMBDa-5B, fixed and daily NBV improve mean R@100 by 7.35\\% and 9.39\\%, respectively, over RQ-NTP.",
-      "published": "2026-12-13T03:44:31Z",
-      "keyword_score": 40,
-      "topics": [
-        "llm4rec",
-        "ranking",
-        "retrieval",
-        "search"
-      ]
-    },
-    {
-      "id": "2612.20318",
-      "title": "What Does an AI Visibility Score Measure? Separating the Brand from the Noise in GEO",
-      "abstract": "AI visibility tools report how often ChatGPT, Claude or Gemini names a brand when buyers ask about its category, usually as a score that moves from week to week. Our earlier study, GEO at Scale (arXiv:2606.20065), measured 102,025 such answers from five AI engines and found global brands named in 73% of unbranded answers and niche brands in 11%. Here we ask how much of a visibility score is real. We tested Ranqo's own tracker on Claude in an experiment whose analysis was fixed before any answer came in: 2,016 answers to 96 buyer questions in 12 categories, each checked for its category's 30 brands (60,480 brand checks in all), under seven tracker setups over three days. About half of the variation in whether an answer names a brand comes from the brand itself (51.4%). Another 29.6% comes from how the brand fits the particular questions on the list, and the day of the run adds only 3.0%. With 20 questions, a brand named in 20 to 40% of answers has to move about 18.1 points before the change is real, and about 30.6 points if the question list changed, so two tools with different lists can disagree by that much about a brand that has not changed. Adding questions buys more precision than repeating them. We found no evidence that web search helps little-known brands more than famous ones ($p = 0.137$). The tracker's own settings matter: moving from Claude Sonnet 5 to Sonnet 5.5 reordered brands more than a rerun did (Kendall's $τ_b$ 0.78 against 0.90, $p = 0.007$), and an instruction asking for community and review sources made Claude search for Reddit in 91.0% of answers, though its search never returned a Reddit page. The paper gives the method behind each number, so any tracker can apply it.",
-      "published": "2026-12-13T00:03:06Z",
-      "keyword_score": 3,
-      "topics": [
-        "search"
-      ]
-    },
-    {
       "id": "2612.28760",
       "title": "The Commercial Future of Large Language Models: Revenue Diversification through Advertising-Based Monetization",
       "abstract": "The rapid adoption of large language models (LLMs) has created new opportunities for AI-enabled services while raising important concerns about their economic sustainability. As competition intensifies and deployment costs remain substantial, providers must develop monetization strategies that generate sustainable revenues while maintaining user engagement. Advertising offers an opportunity to subsidize user access and diversify revenues beyond subscriptions and usage-based pricing. This study examines advertising-based monetization in LLM ecosystems from a revenue management perspective. It makes three contributions. First, it develops a taxonomy of twelve revenue models grouped into five categories. Second, it examines the strategic role of advertising as a complementary revenue source within diversified monetization portfolios. Third, it introduces an agent-based simulation model to evaluate the economic consequences of advertising-based and hybrid strategies. The simulation results indicate that advertising can become a significant revenue source for LLM providers, but its effectiveness depends on customer retention. While aggressive advertising may increase short-term revenues, excessive advertising can increase user attrition and reduce long-term profitability. Hybrid strategies combining advertising with subscription-based access may achieve superior long-term performance by balancing monetization intensity with user retention. Sensitivity analyses show that the relative attractiveness of monetization strategies depends on user responses to advertising and resulting churn dynamics. The study contributes to the literature on revenue management in AI-driven services by identifying the opportunities and limitations of advertising-based monetization. The findings provide managerial insights into the design of sustainable and diversified revenue strategies for LLM providers.",
@@ -2980,12 +2826,9 @@
   "prefilter": [
     "2612.26242",
     "2612.27628",
-    "2612.27573",
     "2612.23681",
     "2612.29115",
-    "2612.27420",
     "2612.21865",
-    "2612.27849",
     "2612.25402",
     "2612.29110",
     "2612.22728",
@@ -3010,11 +2853,8 @@
     "2612.24647",
     "2612.23898",
     "2612.21490",
-    "2612.20996",
-    "2612.20834",
     "2612.28814",
     "2612.24609",
-    "2612.20941",
     "2612.27505",
     "2612.26285",
     "2612.28755",
@@ -3023,7 +2863,6 @@
     "2612.23951",
     "2612.23813",
     "2612.21285",
-    "2612.20772",
     "2612.27737",
     "2612.29450",
     "2612.29158",
@@ -3036,7 +2875,14 @@
     "2612.22270",
     "2612.29050",
     "2612.28824",
+    "2612.28813",
+    "2612.28530",
+    "2612.27576",
+    "2612.26085",
     "2612.25396",
+    "2612.23599",
+    "2612.23584",
+    "2612.22770",
     "2612.28760"
   ],
   "reviews": [
@@ -3048,6 +2894,20 @@
       "reason": "对做生成式召回/重排的工程师有直接参考价值：新鲜度条件化与增量更新思路可迁移，但证据仅为离线召回指标且篇幅极短。"
     },
     {
+      "id": "2612.27648",
+      "cached": true,
+      "status": "eligible",
+      "score": 66,
+      "reason": "可直接借鉴其交互历史序列化设计（时间、媒体类型、动作标签）与聚焦监督思路，但证据仅为单次运行的离线点估计，无线上A/B。"
+    },
+    {
+      "id": "2612.22833",
+      "cached": false,
+      "status": "eligible",
+      "score": 80,
+      "reason": "对做LLM重排的工程师有直接价值：给出决策模型+分级打分+窗口调度的成本-效果配置，但仅离线nDCG评测、无线上A/B，且延迟不占优。"
+    },
+    {
       "id": "2612.26242",
       "cached": true,
       "status": "eligible",
@@ -3055,11 +2915,16 @@
       "reason": "门控式个性化可直接迁移到电商搜索精排，防止历史偏好压过查询意图，但仅有线上A/B、无离线消融，且门控为手工规则。"
     },
     {
-      "id": "2612.27573",
+      "id": "2612.29115",
       "cached": false,
       "status": "eligible",
       "score": 80,
-      "reason": "冻结生成器、只训练小排序器即可在固定候选池上显著提升召回，工程成本低；但收益仅限池内重排，无法找回未生成的相关物品。"
+      "reason": "评分细则驱动的效用监督与Gist压缩KV复用对精排和生成式重排有直接借鉴价值，但线上收益为整体A/B，未单独验证压缩模块的端到端贡献。"
+    },
+    {
+      "id": "2612.21865",
+      "status": "error",
+      "error": "Review failed after retry: 'utf-8' codec can't encode character '\\ud835' in position 12239: surrogates not allowed"
     },
     {
       "id": "2612.21573",
@@ -3069,47 +2934,22 @@
       "reason": "对做短视频/推荐用户模拟与离线策略评估的工程师有直接参考价值：习惯奖励、去噪目标与可靠性加权个性化可迁移；但全部为离线评估，无线上A/B，且模拟器保真度仅以观看时长轨迹衡量。"
     },
     {
-      "id": "2612.27420",
-      "cached": false,
-      "status": "eligible",
-      "score": 80,
-      "reason": "对电商图文搜索相关性建模有直接借鉴：VLM教师蒸馏加交叉编码器学生及在线服务优化，但仅Pinterest单一场景验证，且线上收益为整链路对比。"
-    },
-    {
-      "id": "2612.21865",
+      "id": "2612.28814",
       "status": "error",
-      "error": "Review failed after retry: 'utf-8' codec can't encode character '\\ud835' in position 12239: surrogates not allowed"
-    },
-    {
-      "id": "2612.27648",
-      "cached": true,
-      "status": "eligible",
-      "score": 66,
-      "reason": "可直接借鉴其交互历史序列化设计（时间、媒体类型、动作标签）与聚焦监督思路，但证据仅为单次运行的离线点估计，无线上A/B。"
-    },
-    {
-      "id": "2612.27849",
-      "cached": false,
-      "status": "eligible",
-      "score": 73,
-      "reason": "可借鉴其用双检索器共识筛种子、几何门控与分数插值的零训练重排思路，但需注意共识种子在单检索器选池下几乎无增益，且仅离线TREC验证。"
+      "error": "Review failed after retry: Evidence excerpt absent from cited page"
     }
   ],
   "abstract_candidates": [
     {
       "id": "2612.26242",
-      "score": 82
+      "score": 78
     },
     {
       "id": "2612.27628",
       "score": 92
     },
     {
-      "id": "2612.27573",
-      "score": 80
-    },
-    {
-      "id": "2612.27420",
+      "id": "2612.29115",
       "score": 76
     },
     {
@@ -3117,28 +2957,32 @@
       "score": 76
     },
     {
-      "id": "2612.27849",
-      "score": 72
-    },
-    {
-      "id": "2612.29110",
-      "score": 68
-    },
-    {
       "id": "2612.22833",
-      "score": 70
-    },
-    {
-      "id": "2612.27648",
-      "score": 74
-    },
-    {
-      "id": "2612.21573",
       "score": 80
     },
     {
+      "id": "2612.27648",
+      "score": 88
+    },
+    {
+      "id": "2612.21573",
+      "score": 74
+    },
+    {
+      "id": "2612.21787",
+      "score": 68
+    },
+    {
       "id": "2612.28814",
-      "score": 66
+      "score": 72
+    },
+    {
+      "id": "2612.26040",
+      "score": 70
+    },
+    {
+      "id": "2612.21285",
+      "score": 68
     },
     {
       "id": "2612.28492",
@@ -3151,19 +2995,19 @@
       "score": 92
     },
     {
+      "id": "2612.27648",
+      "score": 88
+    },
+    {
+      "id": "2612.22833",
+      "score": 80
+    },
+    {
       "id": "2612.26242",
-      "score": 82
+      "score": 78
     },
     {
-      "id": "2612.27573",
-      "score": 80
-    },
-    {
-      "id": "2612.21573",
-      "score": 80
-    },
-    {
-      "id": "2612.27420",
+      "id": "2612.29115",
       "score": 76
     },
     {
@@ -3171,11 +3015,11 @@
       "score": 76
     },
     {
-      "id": "2612.27648",
+      "id": "2612.21573",
       "score": 74
     },
     {
-      "id": "2612.27849",
+      "id": "2612.28814",
       "score": 72
     }
   ],
@@ -3191,6 +3035,26 @@
       "score": 66
     },
     {
+      "id": "2612.27648",
+      "rubric": {
+        "fit": 4,
+        "evidence": 2,
+        "action": 4
+      },
+      "primary_topic": "llm4rec",
+      "score": 66
+    },
+    {
+      "id": "2612.22833",
+      "rubric": {
+        "fit": 4,
+        "evidence": 4,
+        "action": 4
+      },
+      "primary_topic": "ranking",
+      "score": 80
+    },
+    {
       "id": "2612.26242",
       "rubric": {
         "fit": 4,
@@ -3201,13 +3065,13 @@
       "score": 73
     },
     {
-      "id": "2612.27573",
+      "id": "2612.29115",
       "rubric": {
         "fit": 4,
         "evidence": 4,
         "action": 4
       },
-      "primary_topic": "ranking",
+      "primary_topic": "llm4rec",
       "score": 80
     },
     {
@@ -3219,42 +3083,9 @@
       },
       "primary_topic": "llm4rec",
       "score": 73
-    },
-    {
-      "id": "2612.27420",
-      "rubric": {
-        "fit": 4,
-        "evidence": 4,
-        "action": 4
-      },
-      "primary_topic": "ranking",
-      "score": 80
-    },
-    {
-      "id": "2612.27648",
-      "rubric": {
-        "fit": 4,
-        "evidence": 2,
-        "action": 4
-      },
-      "primary_topic": "llm4rec",
-      "score": 66
-    },
-    {
-      "id": "2612.27849",
-      "rubric": {
-        "fit": 4,
-        "evidence": 3,
-        "action": 4
-      },
-      "primary_topic": "ranking",
-      "score": 73
     }
   ],
   "recent_topics": [
-    "llm4rec",
-    "retrieval",
-    "ranking",
     "value",
     "retrieval",
     "ranking",
@@ -3272,11 +3103,14 @@
     "ranking",
     "retrieval",
     "ranking",
-    "llm4rec"
+    "llm4rec",
+    "ranking",
+    "ranking",
+    "reranking"
   ],
   "selected": [
-    "2612.27573",
-    "2612.27420",
-    "2612.27849"
+    "2612.22833",
+    "2612.29115",
+    "2612.26242"
   ]
 }
