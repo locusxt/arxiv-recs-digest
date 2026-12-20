@@ -5394,5 +5394,68 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.29115v1": {
+    "id": "2612.29115",
+    "title": "From Relevance to Utility: Yuanbao Search for LLM Agents",
+    "abstract": "Yuanbao Search is a Tencent-built search engine designed for LLM agents rather than human browsing. Conventional search systems primarily optimize human-centric relevance and interaction signals, which are not directly aligned with the utility of retrieved documents for downstream LLM generation. To bridge this gap, we unify retrieval, ranking, and document selection under a single Query-Specific Rubric. The rubric is produced by a coarse-to-fine pipeline at scale and defines utility for individual documents and for document sets. A Labeler predicts document utility for retrieval and ranking. A fixed evaluator uses the same rubric to score sets during training of an offline selection teacher, whose selections supervise the online Gist Selector through distillation. Alignment alone is not sufficient, because long-document ranking and set selection must also fit the serving budget. FineGist compresses each document into a segment-level Gist memory that is computed offline, frozen after multi-task pre-training, and reused across queries, and hierarchical KV reuse substantially reduces document-side storage. The Gist Selector compresses each candidate into a few Gist states and reads a compact candidate pool before choosing a set. Both stages stay within the production latency budget, and the compressed ranker remains close to the uncompressed upper bound. Deployed in Yuanbao Search, the pipeline improves end-to-end answer quality by 11.30% over the online production baseline.",
+    "authors": [
+      "Yu Lu",
+      "Lixin Zou",
+      "Jane Xi",
+      "Kailin Jiang",
+      "Haiming Xu",
+      "Dujun Qing",
+      "Yangqi Chen",
+      "Hui Xu",
+      "Qiaolin Xia",
+      "Yi Zhang",
+      "Qianwen Ma",
+      "Shuang Zeng",
+      "Wen Wang",
+      "Zuowei Zhu",
+      "Anfeng Cheng",
+      "Fuyong Zhu",
+      "Reeds Li",
+      "Hao Wang",
+      "Haijin Liang",
+      "Haibo Shi"
+    ],
+    "published": "2026-12-17T16:47:51Z",
+    "url": "https://arxiv.org/abs/2612.29115v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.29115v1",
+    "explanation": {
+      "problem": "让搜索系统为下游大模型挑选一组真正有用的证据，而不是只按单篇相关性排序。",
+      "method": "先用多个大模型为每个查询生成带权重的评分细则，据此训练一个文档效用打分器，为召回和排序提供监督；排序器把长文档离线压缩成少量Gist记忆并跨层复用KV缓存，在线只读压缩表示打分；集合选择器把候选压缩后一次性联合比较，蒸馏自离线教师模型，输出证据集。",
+      "application": "电商推荐可借鉴用查询级细则定义文档或商品集合效用、以离线教师蒸馏在线集合选择器，以及离线压缩长文本表示供精排复用；此为推测。",
+      "caveat": "线上收益来自整体A/B，压缩模块的端到端贡献未单独验证，且检索指标以冻结打分器为相关性定义。"
+    },
+    "title_zh": "从相关性到效用：面向LLM智能体的元宝搜索",
+    "summary": "论文提出用查询级评分细则统一检索、排序与文档集选择，并以Gist压缩降低长文档排序与集合选择的在线开销；线上A/B显示全链路使答案质量GSB提升11.30%，但各组件单独增益之和13.66%高于整体，说明收益存在重叠。",
+    "reason": "评分细则驱动的效用监督与Gist压缩KV复用对精排和生成式重排有直接借鉴价值，但线上收益为整体A/B，未单独验证压缩模块的端到端贡献。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 23,
+      "finding": "线上A/B在5%流量上运行14天，三个组件单独加入均显著提升答案GSB，全链路净增益11.30%，低于各组件增益之和13.66%。"
+    },
+    "tags": [
+      "LLM4Rec",
+      "集合选择",
+      "评分细则监督",
+      "KV缓存压缩",
+      "生成式重排"
+    ],
+    "institutions": [
+      "Tencent Inc.",
+      "Wuhan University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 30
   }
 }
