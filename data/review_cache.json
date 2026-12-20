@@ -5350,5 +5350,49 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 23
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.22833v1": {
+    "id": "2612.22833",
+    "title": "BlitzRank++ with Decision Models: Effective Reranking at Lower Cost",
+    "abstract": "Decision models such as Jev return probabilities over explicit answer options, allowing retrieved candidates to be judged through relevance grades or direct choices. We show that these models are effective and efficient rerankers out of the box, without taskspecific fine-tuning. Across TREC DL, BEIR, BRIGHT, and Mr. TyDi, the cheapest tested decision model, pplx-decider, exceeds Cohere Rerank 5 Pro and Voyage rerank-3, two hosted pointwise rerankers from fall 2026, by 1.8 and 0.6 points in four-benchmark average nDCG@10, respectively, at only 59% and 52% of their API cost. To achieve these results, we pair decision rerankers with BlitzRank++, our enhanced version of the BlitzRank scheduling algorithm, which adaptively selects candidate subsets and uses score gaps and a cycle-breaking margin to resolve conflicting comparisons while preserving near ties. Our experiments indicate that decision models generally achieve higher effectiveness at lower per-query cost than the tested generative listwise rerankers. We also show that prompt formulation and window size strongly affect reranking effectiveness (up to 10.4 points in mean DL nDCG@10). Across all six decision models, graded scoring outperforms yes/no scoring and setwise choice at every common tested window size; grading candidates in shared context generally outperforms isolated grading, while pairwise choice can approach graded scoring's effectiveness but costs significantly more.",
+    "authors": [
+      "Sahel Sharifymoghaddam",
+      "Jimmy Lin"
+    ],
+    "published": "2026-12-14T18:11:30Z",
+    "url": "https://arxiv.org/abs/2612.22833v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.22833v1",
+    "explanation": {
+      "problem": "如何在不微调的情况下，用更便宜的模型和更少的调用把检索候选排得更准。",
+      "method": "把查询和一小批候选一起交给决策模型，让它直接输出每个候选的相关性等级概率，换算成分数；再用BlitzRank++调度器自适应挑选候选子集做比较，把局部排序拼成全局排序。遇到互相矛盾的比较时，只有当反向证据的分数差超过模型特定阈值才丢弃该比较，从而保留近似平局；初始比较并行发出以缩短等待链。",
+      "application": "推测：电商精排/重排阶段可用决策模型对召回候选做分级打分，配合窗口调度控制调用成本；但需在自有标注或线上A/B中验证，并注意延迟与并发限制。",
+      "caveat": "全部为离线基准评测（nDCG@10），无线上A/B或业务指标，且延迟仍慢于托管pointwise重排器。"
+    },
+    "title_zh": "BlitzRank++ 结合决策模型：以更低成本实现有效重排",
+    "summary": "论文将返回选项概率的决策模型（如Jev、pplx-decider）直接用作零样本重排器，并配合改进的BlitzRank++调度算法（用分数差与破环阈值处理冲突比较、并行初始比较）在TREC DL、BEIR、BRIGHT、Mr. TyDi共24个数据集上评测。结果显示最便宜的pplx-decider在四基准平均nDCG@10上超过Cohere Rerank 5 Pro和Voyage rerank-3约1.8和0.6分，API成本仅为其59%和52%，但托管pointwise重排器延迟仍更低。",
+    "reason": "对做LLM重排的工程师有直接价值：给出决策模型+分级打分+窗口调度的成本-效果配置，但仅离线nDCG评测、无线上A/B，且延迟不占优。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 5,
+      "finding": "表1显示在24个数据集上，pplx-decider等决策模型四基准平均nDCG@10为53.9–54.9，高于Voyage(53.8)与Cohere(52.6)，且成本更低；但Nemotron 3.5在BEIR上最高，说明结论依赖基准。"
+    },
+    "tags": [
+      "重排",
+      "决策模型",
+      "LLM重排",
+      "成本效率",
+      "调度算法"
+    ],
+    "institutions": [
+      "University of Waterloo"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 10
   }
 }
