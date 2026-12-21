@@ -5571,5 +5571,62 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 17
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.30146v1": {
+    "id": "2612.30146",
+    "title": "Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research",
+    "abstract": "LLM agents can now implement new modeling ideas in hours, shifting the bottleneck in large-scale recommender systems from ideation to evaluation, where verifying a change in production still takes weeks to months. A common way to evaluate faster is to train on a random subsample of traffic, but random subsampling thins out the user-item interaction graph and degrades model quality. We instead propose the Regional Sandbox: train the unchanged production architecture on all data from one small, self-contained region, preserving dense local interactions at a fraction of the cost. Evaluated on the ranking model of a major short-form video platform, the Regional Sandbox matches production quality in a live regional experiment, whereas an equal-size random-subsample model significantly degrades satisfied user engagement. It trains an order of magnitude faster in streaming mode -- and nearly two orders of magnitude faster on a materialized snapshot -- while producing an offline signal with lower run-to-run noise and higher directional agreement with production than random subsampling. We further propose a multi-evaluator agent framework that coordinates sandbox and production evaluations through a shared journal, enabling engineers and LLM agents to find changes later adopted in production.",
+    "authors": [
+      "Yi Wu",
+      "Klemen Kloboves",
+      "Ruixiao Sun",
+      "Daokun Jiang",
+      "Mengyu Fu",
+      "Yujie Zhou",
+      "Libo Wang",
+      "Yincheng Mao",
+      "Zhenrui Yue",
+      "Bhaswati Das Gupta",
+      "Sagar Savla",
+      "Xiaojie Dai",
+      "Liang Liu",
+      "Hong Yan"
+    ],
+    "published": "2026-12-18T06:38:07Z",
+    "url": "https://arxiv.org/abs/2612.30146v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.30146v1",
+    "explanation": {
+      "problem": "大模型迭代时，离线对比要跑几天、线上A/B要等数周，想找一种又快又便宜、结论还能迁移到生产的评估方式。",
+      "method": "不改模型结构，只把训练数据换成某一个自包含区域的全部数据，因为区域内用户主要看本地内容，交互图仍然稠密。沙盒分两种模式：流式模式持续读区域数据流，模型可直接上线做区域A/B；离线模式先把区域数据预处理成磁盘快照，每次实验直接读取，省去重复解析。再配一个多评估器智能体，用共享日志协调沙盒与全量、离线与线上评估，把有希望的改动逐级提升验证。",
+      "application": "推测可用于电商精排：按地域或品类切出小而自洽的流量切片做快速离线筛选与区域A/B，再提升到全量验证；需先确认切片内交互密度足够。",
+      "caveat": "仅在一个排序模型、一个手工挑选的区域上验证，线上实验也限于该区域流量，跨区域与多模型泛化未证实。"
+    },
+    "title_zh": "快速、廉价且忠实：面向自主推荐系统研究的区域沙盒",
+    "summary": "提出区域沙盒：保持生产模型架构不变，只用单个自包含区域（约4%数据）的全部数据训练，以保留稠密的用户-视频交互图，并支持流式在线与物化快照离线两种模式。在短视频平台排序模型上，区域沙盒在区域线上A/B中与生产持平（等量随机子采样则使满意用户参与度下降约5%），离线噪声低约40%、方向一致率24/29对19/29，在线训练快约10倍、离线快约90倍。",
+    "reason": "为精排迭代提供可复用的低成本高保真评估环境，但仅验证单一模型与单一区域，且线上结论限于该区域流量。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "systems",
+    "evidence": {
+      "page": 5,
+      "finding": "离线回测29个生产改动，区域沙盒方向一致24/29（83%），等量随机子采样19/29（66%）；A/A噪声0.95对1.60 bps，低约40%，但均为离线对比，非线上收益。"
+    },
+    "tags": [
+      "离线评估",
+      "沙盒实验",
+      "推荐系统",
+      "A/B实验",
+      "LLM智能体"
+    ],
+    "institutions": [
+      "Google",
+      "Google DeepMind"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 8
   }
 }
