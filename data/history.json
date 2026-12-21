@@ -6613,6 +6613,240 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-22",
+      "candidates": 268,
+      "papers": [
+        {
+          "id": "2612.30146",
+          "title": "Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research",
+          "abstract": "LLM agents can now implement new modeling ideas in hours, shifting the bottleneck in large-scale recommender systems from ideation to evaluation, where verifying a change in production still takes weeks to months. A common way to evaluate faster is to train on a random subsample of traffic, but random subsampling thins out the user-item interaction graph and degrades model quality. We instead propose the Regional Sandbox: train the unchanged production architecture on all data from one small, self-contained region, preserving dense local interactions at a fraction of the cost. Evaluated on the ranking model of a major short-form video platform, the Regional Sandbox matches production quality in a live regional experiment, whereas an equal-size random-subsample model significantly degrades satisfied user engagement. It trains an order of magnitude faster in streaming mode -- and nearly two orders of magnitude faster on a materialized snapshot -- while producing an offline signal with lower run-to-run noise and higher directional agreement with production than random subsampling. We further propose a multi-evaluator agent framework that coordinates sandbox and production evaluations through a shared journal, enabling engineers and LLM agents to find changes later adopted in production.",
+          "authors": [
+            "Yi Wu",
+            "Klemen Kloboves",
+            "Ruixiao Sun",
+            "Daokun Jiang",
+            "Mengyu Fu",
+            "Yujie Zhou",
+            "Libo Wang",
+            "Yincheng Mao",
+            "Zhenrui Yue",
+            "Bhaswati Das Gupta",
+            "Sagar Savla",
+            "Xiaojie Dai",
+            "Liang Liu",
+            "Hong Yan"
+          ],
+          "published": "2026-12-18T06:38:07Z",
+          "url": "https://arxiv.org/abs/2612.30146v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.30146v1",
+          "explanation": {
+            "problem": "大模型迭代时，离线对比要跑几天、线上A/B要等数周，想找一种又快又便宜、结论还能迁移到生产的评估方式。",
+            "method": "不改模型结构，只把训练数据换成某一个自包含区域的全部数据，因为区域内用户主要看本地内容，交互图仍然稠密。沙盒分两种模式：流式模式持续读区域数据流，模型可直接上线做区域A/B；离线模式先把区域数据预处理成磁盘快照，每次实验直接读取，省去重复解析。再配一个多评估器智能体，用共享日志协调沙盒与全量、离线与线上评估，把有希望的改动逐级提升验证。",
+            "application": "推测可用于电商精排：按地域或品类切出小而自洽的流量切片做快速离线筛选与区域A/B，再提升到全量验证；需先确认切片内交互密度足够。",
+            "caveat": "仅在一个排序模型、一个手工挑选的区域上验证，线上实验也限于该区域流量，跨区域与多模型泛化未证实。"
+          },
+          "title_zh": "快速、廉价且忠实：面向自主推荐系统研究的区域沙盒",
+          "summary": "提出区域沙盒：保持生产模型架构不变，只用单个自包含区域（约4%数据）的全部数据训练，以保留稠密的用户-视频交互图，并支持流式在线与物化快照离线两种模式。在短视频平台排序模型上，区域沙盒在区域线上A/B中与生产持平（等量随机子采样则使满意用户参与度下降约5%），离线噪声低约40%、方向一致率24/29对19/29，在线训练快约10倍、离线快约90倍。",
+          "reason": "为精排迭代提供可复用的低成本高保真评估环境，但仅验证单一模型与单一区域，且线上结论限于该区域流量。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "systems",
+          "evidence": {
+            "page": 5,
+            "finding": "离线回测29个生产改动，区域沙盒方向一致24/29（83%），等量随机子采样19/29（66%）；A/A噪声0.95对1.60 bps，低约40%，但均为离线对比，非线上收益。"
+          },
+          "tags": [
+            "离线评估",
+            "沙盒实验",
+            "推荐系统",
+            "A/B实验",
+            "LLM智能体"
+          ],
+          "institutions": [
+            "Google",
+            "Google DeepMind"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 8
+        },
+        {
+          "id": "2612.29693",
+          "title": "Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval",
+          "abstract": "Generative retrieval (GR) quantizes items into discrete Semantic IDs (SIDs) and autoregressively decodes targets without nearest neighbor search. Echoing LLMs, prevailing GR frameworks flatten an $N$-item sequence into $N \\times L$ tokens for $L$ SID layers, imposing quantization loss and additional computational costs ($O(N^2L^2)$ for attention and $O(NL)$ for linear layers). Although seminal GR literature implicitly assumes that user history must be tokenized into SIDs to predict SID targets, this input discretization is not necessary. Sequential embedding-based retrieval (Seq-EBR, e.g., SASRec, HSTU) can be trained generatively, but it neither discretizes items nor suffers from these issues. We present a core equivalence between GR and Sequential EBR, and based on this insight, we propose Continuous Representations with Isolated Semantic-ID Prediction (CRISP). CRISP aims to decouple item sequence modeling from discrete SID generation to leverage the strengths of both GR and Seq-EBR. To do this, CRISP introduces span-isolated attention, a hierarchical history pointer (HHP), and an SID output head such that inference only sees a compact item embedding sequence, retains ANN-free generative retrieval ability, and benefits from in-context learning like LLMs. Experiments demonstrate that CRISP achieves SOTA performance, on average +33.8% Recall@32 on RecIF-Bench alongside a $>4\\times$ inference speedup and +9.6% HR@10 on Amazon over OneRec.",
+          "authors": [
+            "Wenhan Gao",
+            "Jiarui Feng",
+            "Alvin Chen",
+            "Jian Luo",
+            "Ruichen Xu",
+            "Wenyu Wang",
+            "Limei Wang",
+            "Junjie Yang",
+            "Dongqi Fu",
+            "Chenglin Wei",
+            "Tao Jia",
+            "Ke Pan",
+            "Li Yu",
+            "Sri Reddy",
+            "Jerry Fu",
+            "Nipun Mathur",
+            "Hong Li",
+            "Lars Backstrom"
+          ],
+          "published": "2026-12-17T21:33:09Z",
+          "url": "https://arxiv.org/abs/2612.29693v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.29693v1",
+          "explanation": {
+            "problem": "生成式推荐把用户历史也拆成离散语义ID词元，导致序列变长、算力暴涨且丢失语义细节。",
+            "method": "历史物品仍用连续向量表示，每个物品只占一个位置；目标物品则用分层语义ID逐层自回归生成。训练时把历史语义ID前缀穿插进序列，但用跨度隔离注意力限制每个目标只能看历史物品状态和自己的前缀，推理时历史语义ID全部省略。另加一个轻量历史指针，从用户历史中复制重复出现的语义ID码，与生成概率加权混合。",
+            "application": "推测可用于电商生成式召回/重排：历史侧保留稠密向量以压缩序列长度，目标侧用分层码生成免ANN检索，并复用历史指针处理复购类重复物品。",
+            "caveat": "全部证据来自RecIF-Bench与Amazon离线基准，无线上A/B或真实流量验证，且1.7B模型初始化自OneRec预训练权重。"
+          },
+          "title_zh": "生成式推荐不是语言处理：在生成式检索中解耦物品序列与离散词元",
+          "summary": "论文指出生成式检索把历史物品展平成多词元语义ID序列会带来量化损失与计算膨胀，提出CRISP：历史用连续物品向量编码，目标用分层语义ID自回归生成，并配合跨度隔离注意力与分层历史指针。在RecIF-Bench上Recall@32平均较OneRec-1.7B提升33.8%，Amazon三数据集HR@10提升9.6%，推理吞吐提升超4倍，但均为离线基准评测，无线上A/B。",
+          "reason": "对做生成式重排/检索的工程师有直接价值：可把历史编码与目标离散生成解耦以省算力，但仅离线基准验证、无线上A/B。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 8,
+            "finding": "RecIF-Bench离线基准上CRISP-1.7B在四个推荐任务与标签预测上均优于OneRec-1.7B等基线，Recall@32相对提升约17%–63%，为3个随机种子的离线评测结果。"
+          },
+          "tags": [
+            "生成式检索",
+            "语义ID",
+            "序列推荐",
+            "推理效率",
+            "解耦表示"
+          ],
+          "institutions": [
+            "Meta Recommendation System",
+            "Meta FB",
+            "Stony Brook University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 17
+        },
+        {
+          "id": "2612.30455",
+          "title": "Beyond Codebook Uniformity: Triplet-Level Metrics and Triplet-Driven Semantic IDs for Generative Retrieval",
+          "abstract": "Generative retrieval replaces item IDs with Semantic IDs(SIDs) decoded autoregressively by a sequence model. Playing the role of tokenizer, the codebook largely determines the quality of generative retrieval. Existing codebook metrics, however, only characterize the global uniformity of code usage and do not reveal whether an individual SID correctly represents its item or separates it from others. To address this problem, we propose two metrics and a matching training objective. Firstly we build a query-centered triplet dataset (q, a, p, n) from large-scale user behavior. On top of this dataset we define Overlap, a prefix-based distance between two SIDs, and Pairwise Overlap Ranking (POR), the fraction of triplets where a codebook places the positive closer to the anchor than the hard negative. Both metrics correlate strongly with downstream Hit Rate in GR. We then introduce the Differentiable Soft Overlap Loss (DSOL) to incorporate these two metrics into training and optimize the codebook directly. On a public e-commerce benchmark (ESCI-us) and a large-scale industrial video search dataset, DSOL improves HR and POR over standard SID baselines.",
+          "authors": [
+            "Xiang Tan",
+            "Dongliang Liao",
+            "Junwu Du",
+            "Haijun Wu",
+            "Run He",
+            "Shuquan Man",
+            "Ziqian Zeng",
+            "Huiping Zhuang"
+          ],
+          "published": "2026-12-18T10:24:02Z",
+          "url": "https://arxiv.org/abs/2612.30455v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.30455v1",
+          "explanation": {
+            "problem": "现有码本指标只看码字使用是否均匀，无法判断某个语义ID是否真正代表其物品并区分相似物品。",
+            "method": "从查询日志构造锚点、正例、难负例三元组；用两个语义ID共享前缀长度定义Overlap，并统计正例比负例更靠近锚点的比例POR；再把硬前缀匹配松弛为可微的软分配重叠，配合前缀拉近与后缀推开的间隔损失训练码本。",
+            "application": "推测可用于电商生成式召回/重排的语义ID分词器选型与训练，用POR做低成本预筛再决定是否跑下游训练。",
+            "caveat": "仅离线实验，无线上A/B，且三元组构造依赖点击与相关性双信号，冷启动场景未覆盖。"
+          },
+          "title_zh": "超越码本均匀性：三元组级指标与三元组驱动的语义ID用于生成式检索",
+          "summary": "论文提出基于查询三元组的语义ID质量指标Overlap与POR，并设计可微的软重叠损失DSOL直接优化码本；在ESCI-us与工业视频搜索数据上，DSOL的HR@100和POR均优于RQ-VAE等基线，但仅报告离线结果，无线上A/B。",
+          "reason": "为生成式检索的语义ID码本提供可离线快速筛选的代理指标与可微训练目标，但缺少线上A/B验证且三元组依赖点击与相关性双信号。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 7,
+            "finding": "在工业视频搜索数据上，DSOL的HR@100为0.210、POR为35.31%，均高于RQ-VAE（0.149、30.58%）和CRQ-VAE（0.196、34.51%）；这是离线对比实验，无线上A/B。"
+          },
+          "tags": [
+            "生成式检索",
+            "语义ID",
+            "码本质量指标",
+            "对比学习",
+            "电商搜索"
+          ],
+          "institutions": [
+            "South China University of Technology",
+            "Tencent",
+            "The University of Hong Kong"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 15
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 10,
+          "prompt_tokens": 194333,
+          "completion_tokens": 5545,
+          "total_tokens": 199878,
+          "prompt_cache_hit_tokens": 55168,
+          "prompt_cache_miss_tokens": 139165,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "352.56"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "352.56"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 194333,
+        "completion_tokens": 5545,
+        "total_tokens": 199878,
+        "prompt_cache_hit_tokens": 55168,
+        "prompt_cache_miss_tokens": 139165,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "352.56"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "352.56"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -6710,12 +6944,16 @@
     "2612.27573",
     "2612.27849",
     "2612.28748",
-    "2612.29115"
+    "2612.29115",
+    "2612.29693",
+    "2612.30146",
+    "2612.30455"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
     "basepreservingboundarycalibrationforllmenhancedsequentialrecommendation",
     "betterrankersworseretrieversthehiddencostofrlposttrainingingenerativerecommendation",
+    "beyondcodebookuniformitytripletlevelmetricsandtripletdrivensemanticidsforgenerativeretrieval",
     "beyondlatefusionreciprocalcritiqueandrevocabledecodingformultimodalgenerativerecommendation",
     "beyondpointwiselearningglobalrankingpreferencesforefficientllmreranking",
     "beyondrelevanceanempiricalstudyofmultimodalllmsfordiversityawarerecommendationreranking",
@@ -6740,6 +6978,7 @@
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "efficientbusinesscontrollableautoregressivererankingforindustrialrecommendation",
     "evaluatingandimprovingsearchrelevanceintwosidedmarketplaceswithhumanalignedmultimodalllms",
+    "fastcheapandfaithfularegionalsandboxforautonomousrecsysresearch",
     "figenfinegrainedgenerationforinteractionenhancedprerankinginshortvideosearch",
     "fillintheblanksefficientclozebaseduserprofilingforpersonalizedrecommendation",
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
@@ -6749,6 +6988,7 @@
     "fromstablesemanticstofinegrainedsignalshierarchicalsemanticresiduallearningforscalablerobustandpredictablerecommendation",
     "generalizeorrememberrethinkinggenerativerecommendationfromadatacentricperspective",
     "generativecontextualrankingrequestlevelglobaloptimizationofrecommendationslates",
+    "generativerecommendationisnotlanguageprocessingdecouplingitemsequencesfromdiscretetokensingenerativeretrieval",
     "gramrrgenerativerationalealignmentformultiintentretrievalandrankinginecommercesearch",
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
     "hierarchicalconditionaltransitionmemoryforgenerativerecommendation",
