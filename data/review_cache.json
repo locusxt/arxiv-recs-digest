@@ -5871,5 +5871,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 25
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.31943v1": {
+    "id": "2612.31943",
+    "title": "Scaling Sequential Recommendation to Large Catalogs via Importance-Resampled Negatives",
+    "abstract": "Sequential recommender systems use a user's interaction history, such as clicks, views or purchases, to predict what the user will interact with next. They are commonly trained with a softmax that scores the observed next item against every other item in the catalog. For large catalogs containing millions of items, computing this full softmax is very expensive, so these models are usually trained against a small sample of negative items, i.e., other catalog items that the model learns to rank below the true next item. However, negatives drawn from a fixed distribution are usually too easy: the model already ranks them far below the target item, while informative hard negatives, which the model ranks near the top, are rarely sampled. In this paper, we present pool-and-resample training, where at each step, the model scores a large candidate pool without backpropagating through it, then samples the training negatives from that pool using importance resampling. The resulting loss is an importance-weighted approximation to the full softmax. We also propose rank-band, a resampling proposal that combines broad coverage of the pool with a small number of hard negatives. On two public e-commerce datasets, OTTO (1.86M items) and MegaMarket (1.66M items), pool-and-resample improves test Recall@20 over tuned gBCE by 18% and 32%, respectively. When given the same matrix-multiplication cost per training step, it also outperforms top-k selection from the same pool. Compared with full softmax, it improves Recall@20 by 4--5% while using less than a quarter of its training time, with MRR@20 comparable on OTTO and up to 5.4% lower on MegaMarket. Rank-band matches the Recall@20 of the classical score-proportional proposal while remaining stable in performance across various learning rates.",
+    "authors": [
+      "Gezheng Wen",
+      "Michael Cancino",
+      "Raviteja Anantha",
+      "Melissa Cha",
+      "Layne C. Price"
+    ],
+    "published": "2026-12-19T04:43:20Z",
+    "url": "https://arxiv.org/abs/2612.31943v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.31943v1",
+    "explanation": {
+      "problem": "商品目录有上百万件时，全量softmax训练太贵，而固定分布采的负样本又太容易，模型学不到区分力。",
+      "method": "每步先从均匀与热度混合分布抽一个大候选池，只做前向打分不反传；再按当前模型分数对池内商品做重要性重采样，选出少量负样本进入损失，并用权重修正两级采样偏差，使损失近似全量softmax。作者还提出秩带采样：给全池保底概率以覆盖长尾，同时把额外概率给排名靠前的难负样本，从而限制权重方差。",
+      "application": "推测可用于电商召回/序列模型的训练阶段，替换均匀负采样或top-k难负采样，在固定算力预算下提升召回质量；需在自有目录上重调池大小、锚点与学习率。",
+      "caveat": "仅两个公开电商会话数据集的离线全目录排序评估，无线上A/B，且MegaMarket上MRR@20低于全量softmax。"
+    },
+    "title_zh": "通过重要性重采样负样本将序列推荐扩展到大规模商品目录",
+    "summary": "提出池化-重采样训练：先用无梯度前向打分一个大规模候选池，再按当前模型分数做重要性重采样选出少量负样本，并配以重要性加权损失近似全量softmax；在OTTO与MegaMarket两个百万级商品目录上，测试Recall@20较调优gBCE提升15–32%，较全量softmax提升4–5%且训练时间仅为其14–24%。",
+    "reason": "为百万级目录的序列召回训练提供可落地的负采样方案，但仅在两个公开数据集离线验证，无线上A/B。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "training",
+    "evidence": {
+      "page": 4,
+      "finding": "表1显示在d=64时rank-band测试R@20较调优gBCE在OTTO提升18.4%、MegaMarket提升31.8%，但MRR@20在MegaMarket低于全量softmax，属离线全目录排序评估。"
+    },
+    "tags": [
+      "负采样",
+      "采样softmax",
+      "序列推荐",
+      "大规模目录",
+      "重要性采样"
+    ],
+    "institutions": [
+      "Amazon"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 7
   }
 }
