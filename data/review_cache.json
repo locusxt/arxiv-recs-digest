@@ -5818,5 +5818,58 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 19
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.34300v1": {
+    "id": "2612.34300",
+    "title": "UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders",
+    "abstract": "Ranking models in recommender systems have long been developed along two major directions: feature interaction and sequence modeling. However, they have largely developed independently. This separation makes their joint optimization difficult. The feature interaction module cannot directly perceive the sequence modeling process. Meanwhile, the preceding sequence modeling module may not align with the subsequent feature interactions, which hinders the co-scaling of sequential behaviors and non-sequential features. In this work, using the advantages of UniMixer's unified theoretical framework, we propose UniMixer-V2, which includes a normalized UniMixer (nUniMixer) framework to relax the constraints on the global and local mixing matrices, an nUniMixer-Seq architecture to achieve the co-scaling of feature interaction and sequence modeling within a single module, and a UI-nUniMixer-Seq architecture to share the user-side computation. UniMixer-V2 achieves substantial improvements in both scaling efficiency and performance, where a Dual-Axis Heterogeneous Mixer (DAHM) module is developed to achieve global element-wise feature mixing. Compared with nUniMixer-Seq, UI-nUniMixer-Seq achieves 4-5x higher queries per second (QPS) per machine during online inference serving. Extensive offline and online experiments across diverse tasks and application scenarios demonstrate the superior scalability of UniMixer-V2. In the advertising delivery scenario on Kuaishou, nUniMixer achieves cumulative active days +4.775% without requiring additional GPUs for inference, and in the push notification scenario, nUniMixer-Seq achieves daily active users (DAU) +0.063% with inference resource consumption increasing by only 9%, respectively.",
+    "authors": [
+      "Mingming Ha",
+      "Jianxi Feng",
+      "Linxun Chen",
+      "Lei Liang",
+      "Guanchen Wang",
+      "Zhaojie Liu",
+      "BaoLin Ye",
+      "Xiao Liang",
+      "Yanan Niu",
+      "Han Li",
+      "Wenwu Ou"
+    ],
+    "published": "2026-12-21T08:40:20Z",
+    "url": "https://arxiv.org/abs/2612.34300v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34300v1",
+    "explanation": {
+      "problem": "推荐精排里特征交叉和用户行为序列建模长期分开做，难以在有限推理预算下一起放大。",
+      "method": "把非序列特征和行为序列都切成token，用双轴异构混合器做全局逐元素特征混合，并用球范数归一化替代原框架的稀疏与双随机约束以简化训练；再把原始行为序列注入每一层，用交叉注意力与混合矩阵在同一模块内联合优化序列建模和特征交互；最后把用户侧与物品侧计算解耦，使同一请求内多目标共享用户侧计算。",
+      "application": "推测可迁移到电商精排：用统一模块联合扩展特征交叉与长行为序列，并在多目标排序中共享用户侧计算以控制推理成本。",
+      "caveat": "线上A/B只对比整体模型与基线，未对DAHM、BallNorm等模块单独做线上归因，且解耦变体相对nUniMixer-Seq有轻微AUC下降。"
+    },
+    "title_zh": "UniMixer-V2：推荐系统中特征交互与序列建模的协同扩展",
+    "summary": "提出归一化UniMixer框架（nUniMixer）及将特征交互与序列建模融合进单一模块的nUniMixer-Seq，并给出用户-物品解耦变体以共享用户侧计算。在四个公开数据集17个任务上多数任务AUC领先，快手广告投放与推送场景线上A/B分别报告累计活跃天数+4.775%（不增GPU）和DAU+0.063%（推理资源+9%），解耦变体线上QPS提升45%。",
+    "reason": "对精排价值建模有直接价值：给出可扩展的token混合与序列联合建模架构及线上A/B证据，但线上收益未逐模块单独归因，且解耦变体相对nUniMixer-Seq有轻微AUC下降。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 16,
+      "finding": "线上A/B测试：广告投放场景nUniMixer相对UniMixer使D1-D30累计活跃天数提升4.775%且不增加推理GPU；推送场景nUniMixer-Seq相对TokenMixer-Large使DAU提升0.063%、推理资源仅增9%。"
+    },
+    "tags": [
+      "特征交互",
+      "序列建模",
+      "缩放定律",
+      "推荐精排",
+      "计算共享"
+    ],
+    "institutions": [
+      "Kuaishou Technology"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 25
   }
 }
