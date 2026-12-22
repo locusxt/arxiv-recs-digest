@@ -5775,5 +5775,48 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 5
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.31790v1": {
+    "id": "2612.31790",
+    "title": "Diffusion Generative Retrieval of Ordered Slates",
+    "abstract": "In generative retrieval, the model memorizes the index in its own parameters. In this setting, the recommender stores the catalog in its weights and emits each item directly as a tuple of semantic ID tokens, without an inference time candidate pool. Diffusion is a natural decoder when the entries of a list are chosen jointly. Most earlier diffusion approaches in generative retrieval operate along the identifier levels of a single item and assemble the slate from separate decodes. Diffusion Generative Retrieval of Ordered Slates (DiffROS) transposes this axis. It denoises a canvas that holds the full slate, with a slot for every position. At each identifier level, DiffROS predicts every slot in parallel, conditioned on the request and on the lower levels of all slots. The standard offline objectives, however, are modular in expectation. They score each item separately and add those scores across the slate. Ranking items by their marginals, or separate contributions, therefore already maximizes these objectives. On shared first-level codes, DiffROS orders the two halves of the target better than a next item decoder read out by beam search, which recovers more of the target items. With duplicate handling in both decoders and a slate of one hundred, DiffROS with three repair rounds recovers more targets than the autoregressive decoder with a no-repeat mask, the strongest of four autoregressive decodings, at twelve forward passes rather than three hundred, while that decoder leads in the top ten. At matched capacity and with a slate of one hundred, when neither decoder prevents duplicates, we found that DiffROS recovers close to three times as many targets as an autoregressive slate decoder while its decoding depth remains constant in slate size, with three forward passes rather than three hundred.",
+    "authors": [
+      "Saeid Allahdadian"
+    ],
+    "published": "2026-12-19T00:30:59Z",
+    "url": "https://arxiv.org/abs/2612.31790v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.31790v1",
+    "explanation": {
+      "problem": "如何一次性生成一个有序的推荐列表，而不是逐个位置串行解码，同时避免重复项和无效ID。",
+      "method": "把列表的每个位置和每个语义ID层级排成一张网格，初始全部遮住。模型在每一层同时预测所有位置，并参考请求和所有位置已确定的低层编码；每轮提交一层，再进入下一层。解码后可选若干轮修复：找出重复的ID，重新预测该位置并排除已出现的ID。去噪步数和修复轮数都在推理时设定，无需重新训练。",
+      "application": "推测可用于生成式重排或列表生成：把候选列表作为槽位画布并行解码，用重复修复替代自回归的no-repeat掩码，并注意标准召回和nDCG会奖励重复预测。",
+      "caveat": "证据仅来自离线内部检索语料和Amazon合成列表，没有线上A/B、生产级时延或真实曝光列表验证。"
+    },
+    "title_zh": "有序列表的扩散生成式检索",
+    "summary": "DiffROS把列表的每个位置当作画布槽位，按语义ID层级逐层并行去噪，一次前向即可提交所有槽位，并加入重复项修复。在内部检索语料上，列表长度为100时，其召回约为自回归列表解码器的3.3倍，且解码深度不随列表长度增长；但标准召回和nDCG指标本身是逐项可加的，因此这些指标无法检验槽位之间的耦合，且论文没有线上A/B或生产级时延测量。",
+    "reason": "对生成式重排和列表生成有直接参考价值：它给出一种解码深度不随列表长度增长的列表解码器，并指出标准指标会奖励重复预测；但证据仅来自离线内部语料和Amazon合成列表，没有线上验证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 8,
+      "finding": "在内部语料、列表长度为100且两个解码器都不做去重时，DiffROS的recall@100约为贪心自回归列表解码器的3.32倍，且只需3次前向而非300次；这是离线对比，不是线上A/B。"
+    },
+    "tags": [
+      "生成式检索",
+      "扩散模型",
+      "列表生成",
+      "语义ID",
+      "离线评估"
+    ],
+    "institutions": [
+      "Meta"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 19
   }
 }
