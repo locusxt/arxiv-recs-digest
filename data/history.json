@@ -6847,6 +6847,215 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-23",
+      "candidates": 312,
+      "papers": [
+        {
+          "id": "2612.33820",
+          "title": "Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction",
+          "abstract": "Conversion rate (CVR) prediction is a core signal for ranking and billing in industrial recommenders. Current CVR models are supervised inside the click space, yet on multi-entry platforms a click is not a prerequisite for conversion: a user may skip the exposing entry and still buy the item via search, recommendation, or a detail page. We call such an order a \\emph{cross-entry order}; it reflects genuine purchase intent, but click-space losses truncate it to a negative. We propose \\textsc{Ceos}, which extends supervision beyond the click space while keeping the serving score inside it. On a shared backbone, an auxiliary head trained on un-clicked exposures is coupled to the click path by a decomposition-consistency loss, so un-clicked orders become positive supervision for the first time; the head is dropped at inference, leaving serving unchanged. Offline, under an unchanged serving score on business~A (HoME), CEOS lifts pCVR AUC from $0.7812$ to $0.7874$ and cuts its calibration deviation from $2.43\\%$ to $1.48\\%$; a one-week online A/B test lifts revenue by 2.3--4.1\\% and attributed GMV by 3.8--6.6\\% across three businesses.",
+          "authors": [
+            "Shuli Wang",
+            "Yinhua Zhu",
+            "Haitao Wang",
+            "Xingxing Wang"
+          ],
+          "published": "2026-12-21T01:38:10Z",
+          "url": "https://arxiv.org/abs/2612.33820v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.33820v1",
+          "explanation": {
+            "problem": "用户没点推荐位却通过搜索或详情页买了同一商品，这类订单在点击链模型里被当成负样本丢掉，导致模型低估真实购买意图。",
+            "method": "把曝光上的下单率拆成“点击后下单”和“未点击也下单”两部分。共享骨干上设三个头：点击头看全部曝光，转化主头只看点击曝光，辅助头只看未点击曝光并用真实下单标签训练，再用一致性损失约束三者之和等于整体下单率。线上仍只输出点击头乘转化主头，辅助头推理时丢弃。",
+            "application": "推测：多入口电商（推荐、搜索、详情页并存）可在现有ESMM类链路上加一个未点击订单辅助头，用日志中未点击订单占比预估可回收的正样本量，再决定是否投入。",
+            "caveat": "线上A/B为归因口径的GMV/收入提升而非增量实验，且增益主要来自共享骨干，一致性项贡献较小。"
+          },
+          "title_zh": "超越点击路径：面向转化率预测的跨入口订单监督",
+          "summary": "提出CEOS：在共享骨干上增加一个只在未点击曝光上训练的辅助头，用分解一致性损失把跨入口订单变成正样本，推理时丢弃该头、线上打分形式不变。离线在三个业务上pCVR AUC提升0.0051–0.0062、校准偏差下降0.9–1.3个百分点，一周线上A/B收入提升2.3–4.1%、归因GMV提升3.8–6.6%。",
+          "reason": "对多入口电商的CVR精排可直接落地：不改线上打分、零额外推理开销，且给出增益来源的消融；但线上收益为归因口径而非增量实验，且依赖平台存在大量未点击订单。",
+          "score": 93,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 5
+          },
+          "primary_topic": "value",
+          "evidence": {
+            "page": 4,
+            "finding": "离线消融显示增益主要来自共享订单骨干（+0.0047 AUC），一致性项贡献+0.0015，仅点击监督仅+0.0011且在种子噪声内；线上为5%/5%用户级一周A/B，收入提升2.3–4.1%、归因GMV提升3.8–6.6%。"
+          },
+          "tags": [
+            "转化率预测",
+            "多入口归因",
+            "辅助监督",
+            "ESMM",
+            "工业A/B"
+          ],
+          "institutions": [
+            "美团"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 5
+        },
+        {
+          "id": "2612.34300",
+          "title": "UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders",
+          "abstract": "Ranking models in recommender systems have long been developed along two major directions: feature interaction and sequence modeling. However, they have largely developed independently. This separation makes their joint optimization difficult. The feature interaction module cannot directly perceive the sequence modeling process. Meanwhile, the preceding sequence modeling module may not align with the subsequent feature interactions, which hinders the co-scaling of sequential behaviors and non-sequential features. In this work, using the advantages of UniMixer's unified theoretical framework, we propose UniMixer-V2, which includes a normalized UniMixer (nUniMixer) framework to relax the constraints on the global and local mixing matrices, an nUniMixer-Seq architecture to achieve the co-scaling of feature interaction and sequence modeling within a single module, and a UI-nUniMixer-Seq architecture to share the user-side computation. UniMixer-V2 achieves substantial improvements in both scaling efficiency and performance, where a Dual-Axis Heterogeneous Mixer (DAHM) module is developed to achieve global element-wise feature mixing. Compared with nUniMixer-Seq, UI-nUniMixer-Seq achieves 4-5x higher queries per second (QPS) per machine during online inference serving. Extensive offline and online experiments across diverse tasks and application scenarios demonstrate the superior scalability of UniMixer-V2. In the advertising delivery scenario on Kuaishou, nUniMixer achieves cumulative active days +4.775% without requiring additional GPUs for inference, and in the push notification scenario, nUniMixer-Seq achieves daily active users (DAU) +0.063% with inference resource consumption increasing by only 9%, respectively.",
+          "authors": [
+            "Mingming Ha",
+            "Jianxi Feng",
+            "Linxun Chen",
+            "Lei Liang",
+            "Guanchen Wang",
+            "Zhaojie Liu",
+            "BaoLin Ye",
+            "Xiao Liang",
+            "Yanan Niu",
+            "Han Li",
+            "Wenwu Ou"
+          ],
+          "published": "2026-12-21T08:40:20Z",
+          "url": "https://arxiv.org/abs/2612.34300v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.34300v1",
+          "explanation": {
+            "problem": "推荐精排里特征交叉和用户行为序列建模长期分开做，难以在有限推理预算下一起放大。",
+            "method": "把非序列特征和行为序列都切成token，用双轴异构混合器做全局逐元素特征混合，并用球范数归一化替代原框架的稀疏与双随机约束以简化训练；再把原始行为序列注入每一层，用交叉注意力与混合矩阵在同一模块内联合优化序列建模和特征交互；最后把用户侧与物品侧计算解耦，使同一请求内多目标共享用户侧计算。",
+            "application": "推测可迁移到电商精排：用统一模块联合扩展特征交叉与长行为序列，并在多目标排序中共享用户侧计算以控制推理成本。",
+            "caveat": "线上A/B只对比整体模型与基线，未对DAHM、BallNorm等模块单独做线上归因，且解耦变体相对nUniMixer-Seq有轻微AUC下降。"
+          },
+          "title_zh": "UniMixer-V2：推荐系统中特征交互与序列建模的协同扩展",
+          "summary": "提出归一化UniMixer框架（nUniMixer）及将特征交互与序列建模融合进单一模块的nUniMixer-Seq，并给出用户-物品解耦变体以共享用户侧计算。在四个公开数据集17个任务上多数任务AUC领先，快手广告投放与推送场景线上A/B分别报告累计活跃天数+4.775%（不增GPU）和DAU+0.063%（推理资源+9%），解耦变体线上QPS提升45%。",
+          "reason": "对精排价值建模有直接价值：给出可扩展的token混合与序列联合建模架构及线上A/B证据，但线上收益未逐模块单独归因，且解耦变体相对nUniMixer-Seq有轻微AUC下降。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 16,
+            "finding": "线上A/B测试：广告投放场景nUniMixer相对UniMixer使D1-D30累计活跃天数提升4.775%且不增加推理GPU；推送场景nUniMixer-Seq相对TokenMixer-Large使DAU提升0.063%、推理资源仅增9%。"
+          },
+          "tags": [
+            "特征交互",
+            "序列建模",
+            "缩放定律",
+            "推荐精排",
+            "计算共享"
+          ],
+          "institutions": [
+            "Kuaishou Technology"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 25
+        },
+        {
+          "id": "2612.31943",
+          "title": "Scaling Sequential Recommendation to Large Catalogs via Importance-Resampled Negatives",
+          "abstract": "Sequential recommender systems use a user's interaction history, such as clicks, views or purchases, to predict what the user will interact with next. They are commonly trained with a softmax that scores the observed next item against every other item in the catalog. For large catalogs containing millions of items, computing this full softmax is very expensive, so these models are usually trained against a small sample of negative items, i.e., other catalog items that the model learns to rank below the true next item. However, negatives drawn from a fixed distribution are usually too easy: the model already ranks them far below the target item, while informative hard negatives, which the model ranks near the top, are rarely sampled. In this paper, we present pool-and-resample training, where at each step, the model scores a large candidate pool without backpropagating through it, then samples the training negatives from that pool using importance resampling. The resulting loss is an importance-weighted approximation to the full softmax. We also propose rank-band, a resampling proposal that combines broad coverage of the pool with a small number of hard negatives. On two public e-commerce datasets, OTTO (1.86M items) and MegaMarket (1.66M items), pool-and-resample improves test Recall@20 over tuned gBCE by 18% and 32%, respectively. When given the same matrix-multiplication cost per training step, it also outperforms top-k selection from the same pool. Compared with full softmax, it improves Recall@20 by 4--5% while using less than a quarter of its training time, with MRR@20 comparable on OTTO and up to 5.4% lower on MegaMarket. Rank-band matches the Recall@20 of the classical score-proportional proposal while remaining stable in performance across various learning rates.",
+          "authors": [
+            "Gezheng Wen",
+            "Michael Cancino",
+            "Raviteja Anantha",
+            "Melissa Cha",
+            "Layne C. Price"
+          ],
+          "published": "2026-12-19T04:43:20Z",
+          "url": "https://arxiv.org/abs/2612.31943v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.31943v1",
+          "explanation": {
+            "problem": "商品目录有上百万件时，全量softmax训练太贵，而固定分布采的负样本又太容易，模型学不到区分力。",
+            "method": "每步先从均匀与热度混合分布抽一个大候选池，只做前向打分不反传；再按当前模型分数对池内商品做重要性重采样，选出少量负样本进入损失，并用权重修正两级采样偏差，使损失近似全量softmax。作者还提出秩带采样：给全池保底概率以覆盖长尾，同时把额外概率给排名靠前的难负样本，从而限制权重方差。",
+            "application": "推测可用于电商召回/序列模型的训练阶段，替换均匀负采样或top-k难负采样，在固定算力预算下提升召回质量；需在自有目录上重调池大小、锚点与学习率。",
+            "caveat": "仅两个公开电商会话数据集的离线全目录排序评估，无线上A/B，且MegaMarket上MRR@20低于全量softmax。"
+          },
+          "title_zh": "通过重要性重采样负样本将序列推荐扩展到大规模商品目录",
+          "summary": "提出池化-重采样训练：先用无梯度前向打分一个大规模候选池，再按当前模型分数做重要性重采样选出少量负样本，并配以重要性加权损失近似全量softmax；在OTTO与MegaMarket两个百万级商品目录上，测试Recall@20较调优gBCE提升15–32%，较全量softmax提升4–5%且训练时间仅为其14–24%。",
+          "reason": "为百万级目录的序列召回训练提供可落地的负采样方案，但仅在两个公开数据集离线验证，无线上A/B。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "training",
+          "evidence": {
+            "page": 4,
+            "finding": "表1显示在d=64时rank-band测试R@20较调优gBCE在OTTO提升18.4%、MegaMarket提升31.8%，但MRR@20在MegaMarket低于全量softmax，属离线全目录排序评估。"
+          },
+          "tags": [
+            "负采样",
+            "采样softmax",
+            "序列推荐",
+            "大规模目录",
+            "重要性采样"
+          ],
+          "institutions": [
+            "Amazon"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 7
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 12,
+          "prompt_tokens": 261404,
+          "completion_tokens": 6682,
+          "total_tokens": 268086,
+          "prompt_cache_hit_tokens": 127360,
+          "prompt_cache_miss_tokens": 134044,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "351.20"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "351.20"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 12,
+        "prompt_tokens": 261404,
+        "completion_tokens": 6682,
+        "total_tokens": 268086,
+        "prompt_cache_hit_tokens": 127360,
+        "prompt_cache_miss_tokens": 134044,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "351.20"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "351.20"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -6947,7 +7156,10 @@
     "2612.29115",
     "2612.29693",
     "2612.30146",
-    "2612.30455"
+    "2612.30455",
+    "2612.31943",
+    "2612.33820",
+    "2612.34300"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -6957,6 +7169,7 @@
     "beyondlatefusionreciprocalcritiqueandrevocabledecodingformultimodalgenerativerecommendation",
     "beyondpointwiselearningglobalrankingpreferencesforefficientllmreranking",
     "beyondrelevanceanempiricalstudyofmultimodalllmsfordiversityawarerecommendationreranking",
+    "beyondtheclickpathcrossentryordersupervisionforconversionrateprediction",
     "bidirectionalacrossitemssequentialwithinidshierarchypreservingmaskeddiscretediffusionforgenerativerecommendation",
     "blitzrankwithdecisionmodelseffectivererankingatlowercost",
     "bragbayesianretrievalaugmentedgeneration",
@@ -7032,6 +7245,7 @@
     "rlefreinforcementlearningfromecosystemfeedbackforllmpoweredindustrialretrieval",
     "roblockwideanddeepscalingofrecommendersystemsviaembeddingcollapsemitigation",
     "rolgalrobustlearningforcvrpredictionviaguardrailguidedlabeling",
+    "scalingsequentialrecommendationtolargecatalogsviaimportanceresamplednegatives",
     "scenarioandvalueawaremodelscalingforadrankingonheterogeneoustraffic",
     "semanticidsareinterfacesstabilityconstrainedevolutionforcontinualgenerativerecommendation",
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
@@ -7040,6 +7254,7 @@
     "toposidtopologicalpairwisealignmentforsemanticidingenerativerecommendation",
     "trustmattersunbiasedinterleavingforrankerselectionunderusertrustbias",
     "unifiedslateandtopkusermodelingunderthemixedmultinomiallogitmodel",
+    "unimixerv2coscalingfeatureinteractionandsequencemodelinginrecommenders",
     "varianceoptimalcounterfactualpolicydesignforsampleefficientonlineabtesting",
     "vlmguidedcrossencodersforscalablesearchrelevance",
     "weightcodingevolvingwebscalerecommendersthroughdirectweighteditswithllmagents",
