@@ -5729,5 +5729,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 14
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.33820v1": {
+    "id": "2612.33820",
+    "title": "Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction",
+    "abstract": "Conversion rate (CVR) prediction is a core signal for ranking and billing in industrial recommenders. Current CVR models are supervised inside the click space, yet on multi-entry platforms a click is not a prerequisite for conversion: a user may skip the exposing entry and still buy the item via search, recommendation, or a detail page. We call such an order a \\emph{cross-entry order}; it reflects genuine purchase intent, but click-space losses truncate it to a negative. We propose \\textsc{Ceos}, which extends supervision beyond the click space while keeping the serving score inside it. On a shared backbone, an auxiliary head trained on un-clicked exposures is coupled to the click path by a decomposition-consistency loss, so un-clicked orders become positive supervision for the first time; the head is dropped at inference, leaving serving unchanged. Offline, under an unchanged serving score on business~A (HoME), CEOS lifts pCVR AUC from $0.7812$ to $0.7874$ and cuts its calibration deviation from $2.43\\%$ to $1.48\\%$; a one-week online A/B test lifts revenue by 2.3--4.1\\% and attributed GMV by 3.8--6.6\\% across three businesses.",
+    "authors": [
+      "Shuli Wang",
+      "Yinhua Zhu",
+      "Haitao Wang",
+      "Xingxing Wang"
+    ],
+    "published": "2026-12-21T01:38:10Z",
+    "url": "https://arxiv.org/abs/2612.33820v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.33820v1",
+    "explanation": {
+      "problem": "用户没点推荐位却通过搜索或详情页买了同一商品，这类订单在点击链模型里被当成负样本丢掉，导致模型低估真实购买意图。",
+      "method": "把曝光上的下单率拆成“点击后下单”和“未点击也下单”两部分。共享骨干上设三个头：点击头看全部曝光，转化主头只看点击曝光，辅助头只看未点击曝光并用真实下单标签训练，再用一致性损失约束三者之和等于整体下单率。线上仍只输出点击头乘转化主头，辅助头推理时丢弃。",
+      "application": "推测：多入口电商（推荐、搜索、详情页并存）可在现有ESMM类链路上加一个未点击订单辅助头，用日志中未点击订单占比预估可回收的正样本量，再决定是否投入。",
+      "caveat": "线上A/B为归因口径的GMV/收入提升而非增量实验，且增益主要来自共享骨干，一致性项贡献较小。"
+    },
+    "title_zh": "超越点击路径：面向转化率预测的跨入口订单监督",
+    "summary": "提出CEOS：在共享骨干上增加一个只在未点击曝光上训练的辅助头，用分解一致性损失把跨入口订单变成正样本，推理时丢弃该头、线上打分形式不变。离线在三个业务上pCVR AUC提升0.0051–0.0062、校准偏差下降0.9–1.3个百分点，一周线上A/B收入提升2.3–4.1%、归因GMV提升3.8–6.6%。",
+    "reason": "对多入口电商的CVR精排可直接落地：不改线上打分、零额外推理开销，且给出增益来源的消融；但线上收益为归因口径而非增量实验，且依赖平台存在大量未点击订单。",
+    "score": 93,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 5
+    },
+    "primary_topic": "value",
+    "evidence": {
+      "page": 4,
+      "finding": "离线消融显示增益主要来自共享订单骨干（+0.0047 AUC），一致性项贡献+0.0015，仅点击监督仅+0.0011且在种子噪声内；线上为5%/5%用户级一周A/B，收入提升2.3–4.1%、归因GMV提升3.8–6.6%。"
+    },
+    "tags": [
+      "转化率预测",
+      "多入口归因",
+      "辅助监督",
+      "ESMM",
+      "工业A/B"
+    ],
+    "institutions": [
+      "美团"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 5
   }
 }
