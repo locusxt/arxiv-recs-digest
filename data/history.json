@@ -7056,6 +7056,225 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-24",
+      "candidates": 315,
+      "papers": [
+        {
+          "id": "2612.35210",
+          "title": "From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation",
+          "abstract": "Optimizing long-term user engagement poses a fundamental credit assignment problem in generative recommendation. Generative recommenders make decisions one token at a time, yet the effects of these decisions unfold over an entire session. Assigning the same credit to every token can therefore reinforce poor decisions on a successful page and penalize useful decisions on a page that performs poorly overall. To this end, we propose Session-to-Token Policy Optimization (S2T-PO), a post-training framework that connects session-level feedback to individual token decisions. Specifically, S2T-PO traces how each token in an item's semantic identifier (SID) contributes to the estimated long-term value of a page. This pathwise credit assignment allows the model to reinforce useful decisions even on less preferred pages while preserving the overall advantage of each page. Compared with the strongest baseline in each setting, S2T-PO improves Total Reward by 2.38%-3.94% on three KuaiSim benchmarks and Exit Page by 1.69%-3.46% on two Agent4Rec benchmarks. In a seven-day A/B test at Kuaishou, Advertiser Value rose by 2.56% for ads in mini-games and 9.36% for ads in the novel reader. Since September 2026, S2T-PO has been fully deployed across multiple advertising scenarios at Kuaishou, serving over 300 million ad retrieval requests per day on advertising inventory with daily ad spend exceeding RMB 10 million.",
+          "authors": [
+            "Kaifeng Guo",
+            "Yu Rong",
+            "Yukang Liang",
+            "Jingtong Gao",
+            "Wenlin Zhang",
+            "Xialong Liu",
+            "Peng Jiang",
+            "Qingpeng Cai",
+            "Xiangyu Zhao"
+          ],
+          "published": "2026-12-21T16:57:39Z",
+          "url": "https://arxiv.org/abs/2612.35210v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.35210v1",
+          "explanation": {
+            "problem": "生成式推荐按词元逐个生成物品，但用户是否留存要看整个会话，如何判断哪个词元决策该奖励或惩罚。",
+            "method": "先用会话回报训练多个评论家并取均值减分歧惩罚，得到保守的页面长期价值；在同一用户上下文下比较多个候选页面得到页面优势；再固定其他物品，逐个揭示某物品语义标识符的词元，用相邻价值差作为该词元的信用，中心化后与页面优势均分相加，保证词元优势之和等于页面优势，最后用裁剪策略梯度更新生成器。",
+            "application": "推测可用于电商生成式重排或召回的后训练：把会话级留存或成交回报拆到物品标识符各层词元，在保持页面整体偏好的同时强化局部有效决策；需自建长期价值评论家并验证离线仿真到线上的迁移。",
+            "caveat": "线上A/B仅与GRPO基线对比、只替换召回策略，且离线结果主要来自KuaiSim和Agent4Rec仿真环境，存在仿真偏差。"
+          },
+          "title_zh": "从会话到词元：面向生成式推荐长期用户参与度的路径级信用分配",
+          "summary": "提出S2T-PO后训练框架，用会话级长期回报训练保守评论家集成，沿每个物品语义标识符的逐词元揭示路径计算价值增量，把页面优势按零和残差分配到各词元决策。在三个KuaiSim和两个Agent4Rec仿真基准上Total Reward提升2.38%–3.94%、Exit Page提升1.69%–3.46%，并在快手七天A/B中广告主价值提升2.56%（小游戏）和9.36%（小说阅读）。",
+          "reason": "为生成式重排提供把会话级长期回报拆到词元决策的可落地后训练方案，且有线上A/B；但线上仅对比GRPO基线且只改召回策略，收益不能归因到单个模块。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 8,
+            "finding": "七天线上A/B以GRPO训练的生成式召回为对照，S2T-PO使小游戏和小说阅读的广告主价值分别提升2.56%和9.36%，曝光与成本增幅均低于1%，但仅替换召回策略、排序与混排不变。"
+          },
+          "tags": [
+            "生成式推荐",
+            "信用分配",
+            "长期用户参与",
+            "策略优化",
+            "语义标识符"
+          ],
+          "institutions": [
+            "City University of Hong Kong",
+            "Kuaishou Technology"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 12
+        },
+        {
+          "id": "2612.34227",
+          "title": "Preference Optimization for LLM-Native Music Recommendation",
+          "abstract": "Recommending music for content creation is highly challenging due to extreme reward sparsity. To address this, we cast next-music recommendation as autoregressive generation over discrete Semantic IDs using a Llama-3.2-3B backbone, evaluating three post-training recipes from a shared SFT anchor: Direct Preference Optimization (DPO), Group Relative Policy Optimization (GRPO), and Self-Distillation Policy Optimization (SDPO). Testing on an industrial platform with hundreds of millions of users reveals that only DPO improves upon SFT at the decision-critical end, a result that holds under an alternate Semantic-ID codebook, and at roughly 7-16x lower computational training cost. Conversely, the on-policy options fail, and direct entropy and rollout-diversity measurements locate why: the low-entropy SFT anchor still samples distinct rollouts, but not rollouts a sparse reward can tell apart, so GRPO's group advantages vanish and SDPO's feedback-conditioned teacher never separates from its student. Interventions that manufacture sampling diversity without making it reward-bearing do not help and often collapse recall entirely. Ultimately, simple preference optimization stands as a much stronger default for sparse-reward generative recommendation than elaborate on-policy or distillation-based architectures.",
+          "authors": [
+            "Yihan Wu",
+            "Longfei Yun",
+            "Zhuosheng Liu",
+            "Ziyun Xu",
+            "Fei Liu",
+            "Xuexin Ren",
+            "Yiting Kong",
+            "Mingze Gao",
+            "Guohao Xiao",
+            "Pengfei Wang",
+            "Xiangjun Fan",
+            "Wenjie Fu",
+            "Hong Yan",
+            "Haoran Liu",
+            "Junfeng Pan"
+          ],
+          "published": "2026-12-21T07:52:39Z",
+          "url": "https://arxiv.org/abs/2612.34227v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.34227v1",
+          "explanation": {
+            "problem": "在用户极少真正使用推荐曲目的稀疏反馈场景下，判断哪种LLM后训练方法能真正提升下一首推荐质量。",
+            "method": "把每首歌用残差量化编码成三层语义ID（粗到细对应曲风、风格、变体），让语言模型根据用户画像与历史创作记录自回归生成下一首的ID。先做词表对齐与监督微调得到共同起点，再分别用离线成对偏好（DPO）、在线分组采样奖励（GRPO）和自蒸馏（SDPO）做后训练，最后用束搜索解码并映射回曲库排序。",
+            "application": "推测：电商生成式重排可把商品编码为层级语义ID，在稀疏点击/成交信号下优先尝试离线成对偏好优化，并用策略熵与组内奖励方差作为是否值得上在线强化学习的先验诊断。",
+            "caveat": "仅单一音乐创作场景、离线召回为单次运行无置信区间，且DPO优势只在top-1，多候选展示场景下覆盖损失会变成关键问题。"
+          },
+          "title_zh": "面向LLM原生音乐推荐的偏好优化",
+          "summary": "在Llama-3.2-3B上以离散语义ID自回归生成下一首创作音乐，从同一SFT起点比较DPO、GRPO与SDPO三种后训练配方。离线与线上A/B显示仅DPO在top-1与粗粒度层级召回上优于SFT且训练成本低7–16倍，GRPO与SFT持平、SDPO全面回退，作者用策略熵与rollout多样性诊断解释原因。",
+          "reason": "对稀疏奖励生成式重排有直接借鉴：DPO是更稳更省的默认选择，但结论限于单一音乐创作场景且DPO仅提升头部、牺牲尾部覆盖。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 7,
+            "finding": "离线20K测试集上仅DPO在R@1（2.71% vs SFT 2.46%）与各层级前缀召回上优于SFT，GRPO与SFT持平，SDPO全面回退；生成式模型大幅超过最强非生成基线（item co-occurrence R@1 1.10%）。"
+          },
+          "tags": [
+            "生成式推荐",
+            "偏好优化",
+            "语义ID",
+            "稀疏奖励",
+            "LLM4Rec"
+          ],
+          "institutions": [
+            "Meta Platforms"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 21
+        },
+        {
+          "id": "2612.35836",
+          "title": "Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling",
+          "abstract": "Inspiring new shopping interests while improving engagement with active missions is important for customer lifetime value and business growth on e-commerce platforms. While recent practices increasingly rely on complex sequential ranking architectures to model evolving buyer interests, the serving cost and latency overhead can limit deployment at scale. We present a lightweight modeling approach, which improves both objectives simultaneously without expensive sequential components. Specifically, we propose MINT, a Mission-aware Interest Network with Temporal attention. MINT builds on the computational efficiency of Deep Interest Network (DIN), while introducing four elements for dual-mission modeling: 1) taxonomy-level multi-head interest representation to capture diverse user interests, 2) time-aware interest evolution through recency embeddings, 3) parallel interest towers over heterogeneous user activity histories, and 4) gated active and new mission engagement tasks. MINT has been evaluated through both offline and online experiments, and subsequently deployed into production. It increases both active and new mission engagement metrics. Alongside the performance gains, MINT shows comparable serving latency and cost to a baseline wide&deep network with last-N interaction embeddings. Our solution offers practical guidance for e-commerce platforms seeking to improve multi-mission engagement without sacrificing serving efficiency.",
+          "authors": [
+            "Hao Xu",
+            "Siyun Wang",
+            "Yuqing Pan",
+            "Harshal Chaudhari",
+            "Kailin Weng"
+          ],
+          "published": "2026-12-21T20:49:32Z",
+          "url": "https://arxiv.org/abs/2612.35836v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.35836v1",
+          "explanation": {
+            "problem": "在首页信息流里，既要推用户正在找的品类，也要推用户没接触过但可能感兴趣的新品类，同时不能增加线上延迟。",
+            "method": "输入用户各类历史行为（点击、收藏、搜索、加购、购买）和候选商品类目，按行为类型分别建塔；每个塔用多个注意力头，结合类目嵌入和“距当前多久”的时间嵌入，对历史做加权汇聚得到多个兴趣向量；训练时用门控把点击任务拆成活跃任务和新任务，并联合学习收藏、加购、购买；推理时加权求和打分。",
+            "application": "推测：可在电商精排中把“近期交互过的类目”与“未交互类目”拆成两个点击目标，并用时间分桶嵌入替代复杂序列模型，作为低延迟的探索性推荐方案。",
+            "caveat": "线上仅7天A/B且购买率提升不显著，新任务定义依赖3个月回溯窗口这一人为设定。"
+          },
+          "title_zh": "用轻量兴趣建模同时提升活跃与新购物任务参与度",
+          "summary": "提出MINT，在DIN基础上用类目级多头注意力、时间近因嵌入、多行为并行兴趣塔和任务门控同时建模活跃与新购物任务；离线NDCG@10较生产基线提升2.75%，线上7天A/B中活跃任务参与点击用户+3.95%、新任务+4.16%，延迟与成本与基线相当。",
+          "reason": "轻量多任务兴趣建模可直接迁移到精排，但线上仅7天且购买指标不显著。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 4,
+            "finding": "7天线上A/B按用户ID随机分组，活跃任务参与点击用户+3.95%、新任务+4.16%、高购买意向点击+4.55%均显著，但首页购买率+0.57%不显著，延迟中位数38.3ms对37.9ms。"
+          },
+          "tags": [
+            "多任务精排",
+            "兴趣建模",
+            "探索性推荐",
+            "轻量序列建模",
+            "线上A/B"
+          ],
+          "institutions": [
+            "Etsy Inc."
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 5
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 12,
+          "prompt_tokens": 263349,
+          "completion_tokens": 7640,
+          "total_tokens": 270989,
+          "prompt_cache_hit_tokens": 199936,
+          "prompt_cache_miss_tokens": 63413,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "350.97"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "350.97"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 12,
+        "prompt_tokens": 263349,
+        "completion_tokens": 7640,
+        "total_tokens": 270989,
+        "prompt_cache_hit_tokens": 199936,
+        "prompt_cache_miss_tokens": 63413,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "350.97"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "350.97"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -7159,7 +7378,10 @@
     "2612.30455",
     "2612.31943",
     "2612.33820",
-    "2612.34300"
+    "2612.34227",
+    "2612.34300",
+    "2612.35210",
+    "2612.35836"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -7198,6 +7420,7 @@
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromrelevancetoutilityyuanbaosearchforllmagents",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
+    "fromsessionstotokenspathwisecreditassignmentforlongtermuserengagementingenerativerecommendation",
     "fromstablesemanticstofinegrainedsignalshierarchicalsemanticresiduallearningforscalablerobustandpredictablerecommendation",
     "generalizeorrememberrethinkinggenerativerecommendationfromadatacentricperspective",
     "generativecontextualrankingrequestlevelglobaloptimizationofrecommendationslates",
@@ -7205,6 +7428,7 @@
     "gramrrgenerativerationalealignmentformultiintentretrievalandrankinginecommercesearch",
     "groundinguserpreferencesinsharedmultimodalconceptsforrecommendation",
     "hierarchicalconditionaltransitionmemoryforgenerativerecommendation",
+    "improvingbothactiveandnewshoppingmissionengagementwithlightweightinterestmodeling",
     "intelligentembeddingpruningforlargescalerecommendationmodels",
     "intentgrenhancingintentforendtoendpersonalizedgenerativeretrievalinsearch",
     "jevgrautoregressivesemanticidpredictionwithadecisionllmforgenerativerecommendation",
@@ -7238,6 +7462,7 @@
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
     "operatechnicalreport",
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
+    "preferenceoptimizationforllmnativemusicrecommendation",
     "prosperllmsassparseretrieversforfirststageproductsearch",
     "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
     "recformerunifiedfeatureinteractionandsequencemodelingfromcoscalingtoindustrialserving",
