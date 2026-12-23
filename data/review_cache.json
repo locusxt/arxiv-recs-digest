@@ -6027,5 +6027,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 21
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.35836v1": {
+    "id": "2612.35836",
+    "title": "Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling",
+    "abstract": "Inspiring new shopping interests while improving engagement with active missions is important for customer lifetime value and business growth on e-commerce platforms. While recent practices increasingly rely on complex sequential ranking architectures to model evolving buyer interests, the serving cost and latency overhead can limit deployment at scale. We present a lightweight modeling approach, which improves both objectives simultaneously without expensive sequential components. Specifically, we propose MINT, a Mission-aware Interest Network with Temporal attention. MINT builds on the computational efficiency of Deep Interest Network (DIN), while introducing four elements for dual-mission modeling: 1) taxonomy-level multi-head interest representation to capture diverse user interests, 2) time-aware interest evolution through recency embeddings, 3) parallel interest towers over heterogeneous user activity histories, and 4) gated active and new mission engagement tasks. MINT has been evaluated through both offline and online experiments, and subsequently deployed into production. It increases both active and new mission engagement metrics. Alongside the performance gains, MINT shows comparable serving latency and cost to a baseline wide&deep network with last-N interaction embeddings. Our solution offers practical guidance for e-commerce platforms seeking to improve multi-mission engagement without sacrificing serving efficiency.",
+    "authors": [
+      "Hao Xu",
+      "Siyun Wang",
+      "Yuqing Pan",
+      "Harshal Chaudhari",
+      "Kailin Weng"
+    ],
+    "published": "2026-12-21T20:49:32Z",
+    "url": "https://arxiv.org/abs/2612.35836v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35836v1",
+    "explanation": {
+      "problem": "在首页信息流里，既要推用户正在找的品类，也要推用户没接触过但可能感兴趣的新品类，同时不能增加线上延迟。",
+      "method": "输入用户各类历史行为（点击、收藏、搜索、加购、购买）和候选商品类目，按行为类型分别建塔；每个塔用多个注意力头，结合类目嵌入和“距当前多久”的时间嵌入，对历史做加权汇聚得到多个兴趣向量；训练时用门控把点击任务拆成活跃任务和新任务，并联合学习收藏、加购、购买；推理时加权求和打分。",
+      "application": "推测：可在电商精排中把“近期交互过的类目”与“未交互类目”拆成两个点击目标，并用时间分桶嵌入替代复杂序列模型，作为低延迟的探索性推荐方案。",
+      "caveat": "线上仅7天A/B且购买率提升不显著，新任务定义依赖3个月回溯窗口这一人为设定。"
+    },
+    "title_zh": "用轻量兴趣建模同时提升活跃与新购物任务参与度",
+    "summary": "提出MINT，在DIN基础上用类目级多头注意力、时间近因嵌入、多行为并行兴趣塔和任务门控同时建模活跃与新购物任务；离线NDCG@10较生产基线提升2.75%，线上7天A/B中活跃任务参与点击用户+3.95%、新任务+4.16%，延迟与成本与基线相当。",
+    "reason": "轻量多任务兴趣建模可直接迁移到精排，但线上仅7天且购买指标不显著。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 4,
+      "finding": "7天线上A/B按用户ID随机分组，活跃任务参与点击用户+3.95%、新任务+4.16%、高购买意向点击+4.55%均显著，但首页购买率+0.57%不显著，延迟中位数38.3ms对37.9ms。"
+    },
+    "tags": [
+      "多任务精排",
+      "兴趣建模",
+      "探索性推荐",
+      "轻量序列建模",
+      "线上A/B"
+    ],
+    "institutions": [
+      "Etsy Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 5
   }
 }
