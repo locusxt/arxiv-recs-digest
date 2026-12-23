@@ -5970,5 +5970,62 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.34227v1": {
+    "id": "2612.34227",
+    "title": "Preference Optimization for LLM-Native Music Recommendation",
+    "abstract": "Recommending music for content creation is highly challenging due to extreme reward sparsity. To address this, we cast next-music recommendation as autoregressive generation over discrete Semantic IDs using a Llama-3.2-3B backbone, evaluating three post-training recipes from a shared SFT anchor: Direct Preference Optimization (DPO), Group Relative Policy Optimization (GRPO), and Self-Distillation Policy Optimization (SDPO). Testing on an industrial platform with hundreds of millions of users reveals that only DPO improves upon SFT at the decision-critical end, a result that holds under an alternate Semantic-ID codebook, and at roughly 7-16x lower computational training cost. Conversely, the on-policy options fail, and direct entropy and rollout-diversity measurements locate why: the low-entropy SFT anchor still samples distinct rollouts, but not rollouts a sparse reward can tell apart, so GRPO's group advantages vanish and SDPO's feedback-conditioned teacher never separates from its student. Interventions that manufacture sampling diversity without making it reward-bearing do not help and often collapse recall entirely. Ultimately, simple preference optimization stands as a much stronger default for sparse-reward generative recommendation than elaborate on-policy or distillation-based architectures.",
+    "authors": [
+      "Yihan Wu",
+      "Longfei Yun",
+      "Zhuosheng Liu",
+      "Ziyun Xu",
+      "Fei Liu",
+      "Xuexin Ren",
+      "Yiting Kong",
+      "Mingze Gao",
+      "Guohao Xiao",
+      "Pengfei Wang",
+      "Xiangjun Fan",
+      "Wenjie Fu",
+      "Hong Yan",
+      "Haoran Liu",
+      "Junfeng Pan"
+    ],
+    "published": "2026-12-21T07:52:39Z",
+    "url": "https://arxiv.org/abs/2612.34227v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34227v1",
+    "explanation": {
+      "problem": "在用户极少真正使用推荐曲目的稀疏反馈场景下，判断哪种LLM后训练方法能真正提升下一首推荐质量。",
+      "method": "把每首歌用残差量化编码成三层语义ID（粗到细对应曲风、风格、变体），让语言模型根据用户画像与历史创作记录自回归生成下一首的ID。先做词表对齐与监督微调得到共同起点，再分别用离线成对偏好（DPO）、在线分组采样奖励（GRPO）和自蒸馏（SDPO）做后训练，最后用束搜索解码并映射回曲库排序。",
+      "application": "推测：电商生成式重排可把商品编码为层级语义ID，在稀疏点击/成交信号下优先尝试离线成对偏好优化，并用策略熵与组内奖励方差作为是否值得上在线强化学习的先验诊断。",
+      "caveat": "仅单一音乐创作场景、离线召回为单次运行无置信区间，且DPO优势只在top-1，多候选展示场景下覆盖损失会变成关键问题。"
+    },
+    "title_zh": "面向LLM原生音乐推荐的偏好优化",
+    "summary": "在Llama-3.2-3B上以离散语义ID自回归生成下一首创作音乐，从同一SFT起点比较DPO、GRPO与SDPO三种后训练配方。离线与线上A/B显示仅DPO在top-1与粗粒度层级召回上优于SFT且训练成本低7–16倍，GRPO与SFT持平、SDPO全面回退，作者用策略熵与rollout多样性诊断解释原因。",
+    "reason": "对稀疏奖励生成式重排有直接借鉴：DPO是更稳更省的默认选择，但结论限于单一音乐创作场景且DPO仅提升头部、牺牲尾部覆盖。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 7,
+      "finding": "离线20K测试集上仅DPO在R@1（2.71% vs SFT 2.46%）与各层级前缀召回上优于SFT，GRPO与SFT持平，SDPO全面回退；生成式模型大幅超过最强非生成基线（item co-occurrence R@1 1.10%）。"
+    },
+    "tags": [
+      "生成式推荐",
+      "偏好优化",
+      "语义ID",
+      "稀疏奖励",
+      "LLM4Rec"
+    ],
+    "institutions": [
+      "Meta Platforms"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 21
   }
 }
