@@ -5918,5 +5918,57 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 7
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.35210v1": {
+    "id": "2612.35210",
+    "title": "From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation",
+    "abstract": "Optimizing long-term user engagement poses a fundamental credit assignment problem in generative recommendation. Generative recommenders make decisions one token at a time, yet the effects of these decisions unfold over an entire session. Assigning the same credit to every token can therefore reinforce poor decisions on a successful page and penalize useful decisions on a page that performs poorly overall. To this end, we propose Session-to-Token Policy Optimization (S2T-PO), a post-training framework that connects session-level feedback to individual token decisions. Specifically, S2T-PO traces how each token in an item's semantic identifier (SID) contributes to the estimated long-term value of a page. This pathwise credit assignment allows the model to reinforce useful decisions even on less preferred pages while preserving the overall advantage of each page. Compared with the strongest baseline in each setting, S2T-PO improves Total Reward by 2.38%-3.94% on three KuaiSim benchmarks and Exit Page by 1.69%-3.46% on two Agent4Rec benchmarks. In a seven-day A/B test at Kuaishou, Advertiser Value rose by 2.56% for ads in mini-games and 9.36% for ads in the novel reader. Since September 2026, S2T-PO has been fully deployed across multiple advertising scenarios at Kuaishou, serving over 300 million ad retrieval requests per day on advertising inventory with daily ad spend exceeding RMB 10 million.",
+    "authors": [
+      "Kaifeng Guo",
+      "Yu Rong",
+      "Yukang Liang",
+      "Jingtong Gao",
+      "Wenlin Zhang",
+      "Xialong Liu",
+      "Peng Jiang",
+      "Qingpeng Cai",
+      "Xiangyu Zhao"
+    ],
+    "published": "2026-12-21T16:57:39Z",
+    "url": "https://arxiv.org/abs/2612.35210v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35210v1",
+    "explanation": {
+      "problem": "生成式推荐按词元逐个生成物品，但用户是否留存要看整个会话，如何判断哪个词元决策该奖励或惩罚。",
+      "method": "先用会话回报训练多个评论家并取均值减分歧惩罚，得到保守的页面长期价值；在同一用户上下文下比较多个候选页面得到页面优势；再固定其他物品，逐个揭示某物品语义标识符的词元，用相邻价值差作为该词元的信用，中心化后与页面优势均分相加，保证词元优势之和等于页面优势，最后用裁剪策略梯度更新生成器。",
+      "application": "推测可用于电商生成式重排或召回的后训练：把会话级留存或成交回报拆到物品标识符各层词元，在保持页面整体偏好的同时强化局部有效决策；需自建长期价值评论家并验证离线仿真到线上的迁移。",
+      "caveat": "线上A/B仅与GRPO基线对比、只替换召回策略，且离线结果主要来自KuaiSim和Agent4Rec仿真环境，存在仿真偏差。"
+    },
+    "title_zh": "从会话到词元：面向生成式推荐长期用户参与度的路径级信用分配",
+    "summary": "提出S2T-PO后训练框架，用会话级长期回报训练保守评论家集成，沿每个物品语义标识符的逐词元揭示路径计算价值增量，把页面优势按零和残差分配到各词元决策。在三个KuaiSim和两个Agent4Rec仿真基准上Total Reward提升2.38%–3.94%、Exit Page提升1.69%–3.46%，并在快手七天A/B中广告主价值提升2.56%（小游戏）和9.36%（小说阅读）。",
+    "reason": "为生成式重排提供把会话级长期回报拆到词元决策的可落地后训练方案，且有线上A/B；但线上仅对比GRPO基线且只改召回策略，收益不能归因到单个模块。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 8,
+      "finding": "七天线上A/B以GRPO训练的生成式召回为对照，S2T-PO使小游戏和小说阅读的广告主价值分别提升2.56%和9.36%，曝光与成本增幅均低于1%，但仅替换召回策略、排序与混排不变。"
+    },
+    "tags": [
+      "生成式推荐",
+      "信用分配",
+      "长期用户参与",
+      "策略优化",
+      "语义标识符"
+    ],
+    "institutions": [
+      "City University of Hong Kong",
+      "Kuaishou Technology"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
