@@ -6074,5 +6074,53 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 5
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.38114v1": {
+    "id": "2612.38114",
+    "title": "Robust Causal Predict-Then-Optimize: Linking Short-Term and Long-Term Metrics in E-Commerce for Cost-Aware Impression Allocation",
+    "abstract": "E-commerce platforms allocate scarce impressions across member benefits and campaigns using short-term engagement signals, yet the business cares about long-term outcomes such as gross merchandise value (GMV) and retention. Optimizing the short-term proxy directly, or plugging correlational predictions of the long-term metric into an optimizer, systematically misallocates spend. We propose Robust Causal Predict-Then-Optimize (RC-PTO), a framework that (i) treats short-term usage as a continuous causal dose on a causal chain from impressions to usage to long-term value and estimates segment-level average dose-response functions with a cross-fitted doubly robust estimator; (ii) discretizes the dose space so that non-concave, saturating, and even harmful (fatiguing) responses enter a multiple-choice knapsack linear program whose relaxation is exact for randomized traffic-splitting policies; and (iii) propagates causal uncertainty through a hierarchical, correlation-preserving scenario generator into a mean-CVaR objective that remains a linear program and admits a distributionally robust interpretation. We prove a sparsity bound on fractional allocations, an estimation-to-regret bound that explains why local linearization fails, and a dual characterization that turns the allocation into a serving-time arbitration score. On a semi-synthetic benchmark with 8 benefits x 4 member segments, confounded logs, and structural deployment uncertainty, causal PTO raises realized long-term GMV uplift by 54% over engagement maximization and by 39% over correlational PTO. The robust layer keeps the expected uplift (83.6% vs. 83.5% of the oracle) while improving the lower tail (CVaR at 5%: +5%; shortfall probability: -64%), with larger gains under tight budgets (CVaR at 10%: +17% to +34%). Extensive ablations isolate the contribution of each component.",
+    "authors": [
+      "Keerthi Gopalakrishnan",
+      "Yiming Che",
+      "Parisa Kaghazgaran",
+      "Yokila Arora",
+      "Sushant Kumar",
+      "Kannan Achan"
+    ],
+    "published": "2026-12-23T01:04:01Z",
+    "url": "https://arxiv.org/abs/2612.38114v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38114v1",
+    "explanation": {
+      "problem": "平台按点击等短期信号分配稀缺曝光，但业务真正关心长期GMV和留存，直接优化短期代理或把相关预测塞进优化器会系统性错配预算。",
+      "method": "把短期使用率视为连续干预剂量，用交叉拟合双稳健估计器估计各人群段的剂量反应曲线，并校准曝光到使用的曲线；将剂量离散化后构建多选背包线性规划，用贝叶斯自助法加权益级结构冲击生成场景，求解均值-CVaR鲁棒目标；预算对偶给出在线仲裁打分。",
+      "application": "推测：可用于会员权益/营销曝光的配额规划与在线仲裁打分，把短期参与度按因果长期价值加权，并对新上线权益保留探索配额。",
+      "caveat": "全部结论来自半合成基准与仿真部署冲击，无真实线上A/B或离线生产日志验证，绝对数值不可当作生产估计。"
+    },
+    "title_zh": "鲁棒因果预测-优化：连接电商短期与长期指标的成本感知曝光分配",
+    "summary": "提出RC-PTO框架：把短期使用率当作连续因果剂量，用交叉拟合双稳健估计分段剂量反应曲线，离散化后求解均值-CVaR鲁棒线性规划，并导出在线仲裁打分。在半合成基准（8权益×4人群段）上，因果PTO相对参与度最大化提升54%长期GMV，鲁棒层在不损失均值下改善尾部风险。",
+    "reason": "对做长期价值建模与预算/曝光分配的推荐工程师有直接借鉴：因果剂量反应+鲁棒LP+对偶打分可落地；但全部证据来自半合成仿真，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "causal",
+    "evidence": {
+      "page": 11,
+      "finding": "表1显示在半合成基准（40数据集×200部署冲击）上，因果PTO均值15.17（83.5% oracle）高于参与度最大化9.85（54.2%）和相关PTO 10.90（60.0%），RC-PTO均值15.20且CVaR0.1由10.97升至11.41、短缺概率由0.56%降至0.20%。"
+    },
+    "tags": [
+      "因果推断",
+      "预测-优化",
+      "曝光分配",
+      "CVaR鲁棒优化",
+      "长期价值"
+    ],
+    "institutions": [
+      "原文未说明"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 21
   }
 }
