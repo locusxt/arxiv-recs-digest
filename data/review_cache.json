@@ -6122,5 +6122,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 21
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.37739v1": {
+    "id": "2612.37739",
+    "title": "Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation",
+    "abstract": "Generative models have shown strong promise in sequential recommendation by casting next-item prediction as transporting a probability distribution toward the target item, offering richer expressiveness than discriminative recommenders. However, most existing generative recommenders share two limitations. First, they start generation from random noise, discarding the rich context in the user's history. Second, they model diverse user behaviors with a single generative flow, entangling two conflicting preference dynamics: stable long-term preferences and volatile short-term interests. We propose PMFlow, a Personalized Multi-Flow matching framework for sequential recommendation that addresses both issues. PMFlow initializes generation from a Personalized Prior derived from the user's history, which shortens the flow trajectory, and models these dual preference dynamics with a Multi-Flow Architecture: a Global Preference Flow for long-term taste and an Instant Interest Flow for immediate, context-driven transitions. Fusing the two flows at inference balances historical consistency with immediate context. Experiments on four benchmark datasets show that PMFlow consistently outperforms state-of-the-art discriminative, diffusion-based, and flow-based baselines.",
+    "authors": [
+      "Chengkai Liu",
+      "Jianling Wang",
+      "Kai Yin",
+      "Lingfeng Shi",
+      "James Caverlee"
+    ],
+    "published": "2026-12-22T18:58:13Z",
+    "url": "https://arxiv.org/abs/2612.37739v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37739v1",
+    "explanation": {
+      "problem": "生成式推荐从随机噪声出发、且用一条生成路径同时拟合长期口味和短期兴趣，导致路径长、两类信号互相干扰。",
+      "method": "先用Transformer编码用户历史，取全序列均值作为全局先验、末位状态作为即时先验；训练两条独立的向量场网络，各自沿直线路径把先验推向目标物品向量，并加先验分类损失和推荐损失；推理时各用少量欧拉步积分，再按权重融合两个终点向量做内积检索。",
+      "application": "推测可用于生成式重排或召回：以用户长期画像和最近会话分别初始化两条生成路径，融合后打分，并可按用户自适应调节融合权重。",
+      "caveat": "仅在四个公开数据集做离线留一法评测，无线上A/B、无推理延迟与工业规模验证。"
+    },
+    "title_zh": "面向序列推荐的个性化流匹配与双重偏好动态建模",
+    "summary": "PMFlow用用户历史构造个性化先验替代高斯噪声，并把生成拆成全局偏好流与即时兴趣流两条流匹配路径，推理时融合。四个公开数据集上离线HR/NDCG均优于扩散与流匹配基线，最高相对提升3.89%，但无线上A/B或延迟实测。",
+    "reason": "把长短期偏好解耦到两条生成流、并用历史初始化先验的思路可迁移到生成式重排，但仅有离线基准、无线上与延迟验证。",
+    "score": 68,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 3
+    },
+    "primary_topic": "recommendation",
+    "evidence": {
+      "page": 6,
+      "finding": "表3消融显示去掉个性化先验或只保留即时兴趣单流都会使Beauty与Steam上的HR/NDCG下降，支持两个模块各自有贡献，但仅为离线留一法评测。"
+    },
+    "tags": [
+      "流匹配",
+      "生成式推荐",
+      "序列推荐",
+      "长短期兴趣解耦",
+      "个性化先验"
+    ],
+    "institutions": [
+      "Texas A&M University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 9
   }
 }
