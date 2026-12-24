@@ -7275,6 +7275,207 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-25",
+      "candidates": 315,
+      "papers": [
+        {
+          "id": "2612.38114",
+          "title": "Robust Causal Predict-Then-Optimize: Linking Short-Term and Long-Term Metrics in E-Commerce for Cost-Aware Impression Allocation",
+          "abstract": "E-commerce platforms allocate scarce impressions across member benefits and campaigns using short-term engagement signals, yet the business cares about long-term outcomes such as gross merchandise value (GMV) and retention. Optimizing the short-term proxy directly, or plugging correlational predictions of the long-term metric into an optimizer, systematically misallocates spend. We propose Robust Causal Predict-Then-Optimize (RC-PTO), a framework that (i) treats short-term usage as a continuous causal dose on a causal chain from impressions to usage to long-term value and estimates segment-level average dose-response functions with a cross-fitted doubly robust estimator; (ii) discretizes the dose space so that non-concave, saturating, and even harmful (fatiguing) responses enter a multiple-choice knapsack linear program whose relaxation is exact for randomized traffic-splitting policies; and (iii) propagates causal uncertainty through a hierarchical, correlation-preserving scenario generator into a mean-CVaR objective that remains a linear program and admits a distributionally robust interpretation. We prove a sparsity bound on fractional allocations, an estimation-to-regret bound that explains why local linearization fails, and a dual characterization that turns the allocation into a serving-time arbitration score. On a semi-synthetic benchmark with 8 benefits x 4 member segments, confounded logs, and structural deployment uncertainty, causal PTO raises realized long-term GMV uplift by 54% over engagement maximization and by 39% over correlational PTO. The robust layer keeps the expected uplift (83.6% vs. 83.5% of the oracle) while improving the lower tail (CVaR at 5%: +5%; shortfall probability: -64%), with larger gains under tight budgets (CVaR at 10%: +17% to +34%). Extensive ablations isolate the contribution of each component.",
+          "authors": [
+            "Keerthi Gopalakrishnan",
+            "Yiming Che",
+            "Parisa Kaghazgaran",
+            "Yokila Arora",
+            "Sushant Kumar",
+            "Kannan Achan"
+          ],
+          "published": "2026-12-23T01:04:01Z",
+          "url": "https://arxiv.org/abs/2612.38114v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.38114v1",
+          "explanation": {
+            "problem": "平台按点击等短期信号分配稀缺曝光，但业务真正关心长期GMV和留存，直接优化短期代理或把相关预测塞进优化器会系统性错配预算。",
+            "method": "把短期使用率视为连续干预剂量，用交叉拟合双稳健估计器估计各人群段的剂量反应曲线，并校准曝光到使用的曲线；将剂量离散化后构建多选背包线性规划，用贝叶斯自助法加权益级结构冲击生成场景，求解均值-CVaR鲁棒目标；预算对偶给出在线仲裁打分。",
+            "application": "推测：可用于会员权益/营销曝光的配额规划与在线仲裁打分，把短期参与度按因果长期价值加权，并对新上线权益保留探索配额。",
+            "caveat": "全部结论来自半合成基准与仿真部署冲击，无真实线上A/B或离线生产日志验证，绝对数值不可当作生产估计。"
+          },
+          "title_zh": "鲁棒因果预测-优化：连接电商短期与长期指标的成本感知曝光分配",
+          "summary": "提出RC-PTO框架：把短期使用率当作连续因果剂量，用交叉拟合双稳健估计分段剂量反应曲线，离散化后求解均值-CVaR鲁棒线性规划，并导出在线仲裁打分。在半合成基准（8权益×4人群段）上，因果PTO相对参与度最大化提升54%长期GMV，鲁棒层在不损失均值下改善尾部风险。",
+          "reason": "对做长期价值建模与预算/曝光分配的推荐工程师有直接借鉴：因果剂量反应+鲁棒LP+对偶打分可落地；但全部证据来自半合成仿真，无线上A/B。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "causal",
+          "evidence": {
+            "page": 11,
+            "finding": "表1显示在半合成基准（40数据集×200部署冲击）上，因果PTO均值15.17（83.5% oracle）高于参与度最大化9.85（54.2%）和相关PTO 10.90（60.0%），RC-PTO均值15.20且CVaR0.1由10.97升至11.41、短缺概率由0.56%降至0.20%。"
+          },
+          "tags": [
+            "因果推断",
+            "预测-优化",
+            "曝光分配",
+            "CVaR鲁棒优化",
+            "长期价值"
+          ],
+          "institutions": [
+            "原文未说明"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 21
+        },
+        {
+          "id": "2612.31790",
+          "title": "Diffusion Generative Retrieval of Ordered Slates",
+          "abstract": "In generative retrieval, the model memorizes the index in its own parameters. In this setting, the recommender stores the catalog in its weights and emits each item directly as a tuple of semantic ID tokens, without an inference time candidate pool. Diffusion is a natural decoder when the entries of a list are chosen jointly. Most earlier diffusion approaches in generative retrieval operate along the identifier levels of a single item and assemble the slate from separate decodes. Diffusion Generative Retrieval of Ordered Slates (DiffROS) transposes this axis. It denoises a canvas that holds the full slate, with a slot for every position. At each identifier level, DiffROS predicts every slot in parallel, conditioned on the request and on the lower levels of all slots. The standard offline objectives, however, are modular in expectation. They score each item separately and add those scores across the slate. Ranking items by their marginals, or separate contributions, therefore already maximizes these objectives. On shared first-level codes, DiffROS orders the two halves of the target better than a next item decoder read out by beam search, which recovers more of the target items. With duplicate handling in both decoders and a slate of one hundred, DiffROS with three repair rounds recovers more targets than the autoregressive decoder with a no-repeat mask, the strongest of four autoregressive decodings, at twelve forward passes rather than three hundred, while that decoder leads in the top ten. At matched capacity and with a slate of one hundred, when neither decoder prevents duplicates, we found that DiffROS recovers close to three times as many targets as an autoregressive slate decoder while its decoding depth remains constant in slate size, with three forward passes rather than three hundred.",
+          "authors": [
+            "Saeid Allahdadian"
+          ],
+          "published": "2026-12-19T00:30:59Z",
+          "url": "https://arxiv.org/abs/2612.31790v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.31790v1",
+          "explanation": {
+            "problem": "如何一次性生成一个有序的推荐列表，而不是逐个位置串行解码，同时避免重复项和无效ID。",
+            "method": "把列表的每个位置和每个语义ID层级排成一张网格，初始全部遮住。模型在每一层同时预测所有位置，并参考请求和所有位置已确定的低层编码；每轮提交一层，再进入下一层。解码后可选若干轮修复：找出重复的ID，重新预测该位置并排除已出现的ID。去噪步数和修复轮数都在推理时设定，无需重新训练。",
+            "application": "推测可用于生成式重排或列表生成：把候选列表作为槽位画布并行解码，用重复修复替代自回归的no-repeat掩码，并注意标准召回和nDCG会奖励重复预测。",
+            "caveat": "证据仅来自离线内部检索语料和Amazon合成列表，没有线上A/B、生产级时延或真实曝光列表验证。"
+          },
+          "title_zh": "有序列表的扩散生成式检索",
+          "summary": "DiffROS把列表的每个位置当作画布槽位，按语义ID层级逐层并行去噪，一次前向即可提交所有槽位，并加入重复项修复。在内部检索语料上，列表长度为100时，其召回约为自回归列表解码器的3.3倍，且解码深度不随列表长度增长；但标准召回和nDCG指标本身是逐项可加的，因此这些指标无法检验槽位之间的耦合，且论文没有线上A/B或生产级时延测量。",
+          "reason": "对生成式重排和列表生成有直接参考价值：它给出一种解码深度不随列表长度增长的列表解码器，并指出标准指标会奖励重复预测；但证据仅来自离线内部语料和Amazon合成列表，没有线上验证。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 8,
+            "finding": "在内部语料、列表长度为100且两个解码器都不做去重时，DiffROS的recall@100约为贪心自回归列表解码器的3.32倍，且只需3次前向而非300次；这是离线对比，不是线上A/B。"
+          },
+          "tags": [
+            "生成式检索",
+            "扩散模型",
+            "列表生成",
+            "语义ID",
+            "离线评估"
+          ],
+          "institutions": [
+            "Meta"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 19
+        },
+        {
+          "id": "2612.37739",
+          "title": "Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation",
+          "abstract": "Generative models have shown strong promise in sequential recommendation by casting next-item prediction as transporting a probability distribution toward the target item, offering richer expressiveness than discriminative recommenders. However, most existing generative recommenders share two limitations. First, they start generation from random noise, discarding the rich context in the user's history. Second, they model diverse user behaviors with a single generative flow, entangling two conflicting preference dynamics: stable long-term preferences and volatile short-term interests. We propose PMFlow, a Personalized Multi-Flow matching framework for sequential recommendation that addresses both issues. PMFlow initializes generation from a Personalized Prior derived from the user's history, which shortens the flow trajectory, and models these dual preference dynamics with a Multi-Flow Architecture: a Global Preference Flow for long-term taste and an Instant Interest Flow for immediate, context-driven transitions. Fusing the two flows at inference balances historical consistency with immediate context. Experiments on four benchmark datasets show that PMFlow consistently outperforms state-of-the-art discriminative, diffusion-based, and flow-based baselines.",
+          "authors": [
+            "Chengkai Liu",
+            "Jianling Wang",
+            "Kai Yin",
+            "Lingfeng Shi",
+            "James Caverlee"
+          ],
+          "published": "2026-12-22T18:58:13Z",
+          "url": "https://arxiv.org/abs/2612.37739v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.37739v1",
+          "explanation": {
+            "problem": "生成式推荐从随机噪声出发、且用一条生成路径同时拟合长期口味和短期兴趣，导致路径长、两类信号互相干扰。",
+            "method": "先用Transformer编码用户历史，取全序列均值作为全局先验、末位状态作为即时先验；训练两条独立的向量场网络，各自沿直线路径把先验推向目标物品向量，并加先验分类损失和推荐损失；推理时各用少量欧拉步积分，再按权重融合两个终点向量做内积检索。",
+            "application": "推测可用于生成式重排或召回：以用户长期画像和最近会话分别初始化两条生成路径，融合后打分，并可按用户自适应调节融合权重。",
+            "caveat": "仅在四个公开数据集做离线留一法评测，无线上A/B、无推理延迟与工业规模验证。"
+          },
+          "title_zh": "面向序列推荐的个性化流匹配与双重偏好动态建模",
+          "summary": "PMFlow用用户历史构造个性化先验替代高斯噪声，并把生成拆成全局偏好流与即时兴趣流两条流匹配路径，推理时融合。四个公开数据集上离线HR/NDCG均优于扩散与流匹配基线，最高相对提升3.89%，但无线上A/B或延迟实测。",
+          "reason": "把长短期偏好解耦到两条生成流、并用历史初始化先验的思路可迁移到生成式重排，但仅有离线基准、无线上与延迟验证。",
+          "score": 68,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 3
+          },
+          "primary_topic": "recommendation",
+          "evidence": {
+            "page": 6,
+            "finding": "表3消融显示去掉个性化先验或只保留即时兴趣单流都会使Beauty与Steam上的HR/NDCG下降，支持两个模块各自有贡献，但仅为离线留一法评测。"
+          },
+          "tags": [
+            "流匹配",
+            "生成式推荐",
+            "序列推荐",
+            "长短期兴趣解耦",
+            "个性化先验"
+          ],
+          "institutions": [
+            "Texas A&M University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 9
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 15,
+          "prompt_tokens": 352436,
+          "completion_tokens": 8923,
+          "total_tokens": 361359,
+          "prompt_cache_hit_tokens": 243712,
+          "prompt_cache_miss_tokens": 108724,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "350.45"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "350.45"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 15,
+        "prompt_tokens": 352436,
+        "completion_tokens": 8923,
+        "total_tokens": 361359,
+        "prompt_cache_hit_tokens": 243712,
+        "prompt_cache_miss_tokens": 108724,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "350.45"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "350.45"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -7376,12 +7577,15 @@
     "2612.29693",
     "2612.30146",
     "2612.30455",
+    "2612.31790",
     "2612.31943",
     "2612.33820",
     "2612.34227",
     "2612.34300",
     "2612.35210",
-    "2612.35836"
+    "2612.35836",
+    "2612.37739",
+    "2612.38114"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
@@ -7406,6 +7610,7 @@
     "curecoupledusergroupedreinforcementlearningforcrossdomainrecommendationwithnonoverlappingusers",
     "debatedistilldeployllmgeneratedproducttitlesinwebscaleecommerceadvertising",
     "deepcrossdivisionnetworkforproductandratiofeatureinteractionsinindustrialranking",
+    "diffusiongenerativeretrievaloforderedslates",
     "directedupstreamlearningsteeringauxiliarymodelsforfrozenrecommenders",
     "distinctsemanticidsforgenerativeretrievalviacollisionseparationwithstageawarequantizedresiduals",
     "dnaunlockingdepthscalinginctrmodels",
@@ -7462,6 +7667,7 @@
     "onequeryunifiedsequencetostructuregenerationformultilingualecommercequeryunderstanding",
     "operatechnicalreport",
     "peetspreferenceawareembeddingswithexplicittreestructureforauxiliaryproductbundling",
+    "personalizedflowmatchingwithdualpreferencedynamicsforsequentialrecommendation",
     "preferenceoptimizationforllmnativemusicrecommendation",
     "prosperllmsassparseretrieversforfirststageproductsearch",
     "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
@@ -7469,6 +7675,7 @@
     "returnofthegraphcosteffectivelargekannsforproductionsearchandrecommendation",
     "rlefreinforcementlearningfromecosystemfeedbackforllmpoweredindustrialretrieval",
     "roblockwideanddeepscalingofrecommendersystemsviaembeddingcollapsemitigation",
+    "robustcausalpredictthenoptimizelinkingshorttermandlongtermmetricsinecommerceforcostawareimpressionallocation",
     "rolgalrobustlearningforcvrpredictionviaguardrailguidedlabeling",
     "scalingsequentialrecommendationtolargecatalogsviaimportanceresamplednegatives",
     "scenarioandvalueawaremodelscalingforadrankingonheterogeneoustraffic",
