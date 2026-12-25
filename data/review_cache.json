@@ -6220,5 +6220,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 22
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.36574v1": {
+    "id": "2612.36574",
+    "title": "BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking",
+    "abstract": "Pointwise neural rerankers are widely deployed for their O(N) inference efficiency, yet learning them effectively involves balancing within-query discrimination against cross-query score consistency. Hard pointwise targets discard distinctions between relevance grades, whereas listwise ranking objectives are shift-invariant and lack an absolute anchor, leading to cross-query scale drift that degrades global thresholding. We propose BandRank, an interval-anchored ListMLE training framework. BandRank couples ListMLE with a smooth two-sided softplus penalty defined over query-shared score bands, encouraging predictions to remain within grade-specific intervals while ListMLE governs the relative ordering. To evaluate cross-query score reliability, we examine threshold transfer using transferred balanced accuracy (tr.BA) under frozen validation cuts. On the MultiVENT 2.0 video benchmark, BandRank improves on the previous state of the art by 7.6 points in nDCG@5 and 5.1 points in Recall@5, while improving lower-boundary tr.,BA over a controlled pointwise BCE baseline by 2.1 points on verified judged negatives (70.4% vs. 68.3%) and by 6.1 points in full-pool candidate filtering under an unjudged-as-negative proxy (85.6% vs. 79.5%). Furthermore, BandRank transfers thresholds stably even under calibration-data scarcity, and the same objective and band layout carry over to visual document (MMDocIR) and text passage (TREC DL) reranking. Code is available at https://github.com/qyx1121/BandRank",
+    "authors": [
+      "Yixin Qin",
+      "Shi-Zhe Chen",
+      "Zhiqi Yu",
+      "Siyuan Cheng",
+      "Jinwen Luo",
+      "Zheng Wei"
+    ],
+    "published": "2026-12-22T08:55:06Z",
+    "url": "https://arxiv.org/abs/2612.36574v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36574v1",
+    "explanation": {
+      "problem": "逐点重排器排序好但分数跨查询不可比，导致一个全局阈值无法稳定过滤无关候选。",
+      "method": "先用视觉语言模型对候选做粗粒度分级和细粒度排序，构造训练列表；再用ListMLE学习列表内相对顺序，同时用按等级预设的分数区间做软惩罚，把各等级分数锚定到统一尺度；两者联合训练同一个逐点打分器，推理仍逐条打分。",
+      "application": "推测可用于电商精排中需要统一阈值做相关性过滤、召回截断或触发下游策略的场景，例如把商品按相关等级映射到固定分数带。",
+      "caveat": "证据全部来自公开检索基准的离线实验，无线上A/B，且训练标签由VLM合成，迁移到电商需重新验证。"
+    },
+    "title_zh": "BandRank：面向阈值可迁移逐点重排的区间锚定ListMLE",
+    "summary": "提出BandRank，将ListMLE与按相关性等级共享的软区间锚定惩罚结合，使逐点重排器在保持O(N)推理的同时获得跨查询可比的分数尺度。在MultiVENT 2.0上nDCG@5较前SOTA提升7.6点，冻结阈值迁移的平衡准确率较受控BCE基线提升2.1/6.1点，并在MMDocIR与TREC DL上复现。",
+    "reason": "为逐点精排提供可迁移的全局阈值尺度，直接服务过滤与截断；但仅在公开检索基准离线验证，无线上A/B。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "表2显示在MultiVENT 2.0上，BandRank在未标注候选池的下边界冻结阈值迁移平衡准确率为85.6%，高于受控Pointwise BCE的79.5%和Qwen3-VL-Reranker-8B的82.9%，但上边界G3/G2略低于BCE（66.8% vs 67.5%）。"
+    },
+    "tags": [
+      "逐点重排",
+      "阈值迁移",
+      "ListMLE",
+      "分数校准",
+      "多模态检索"
+    ],
+    "institutions": [
+      "Tencent PCG",
+      "The University of Hong Kong",
+      "Tencent CSIG"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 29
   }
 }
