@@ -7476,6 +7476,216 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-26",
+      "candidates": 311,
+      "papers": [
+        {
+          "id": "2612.36574",
+          "title": "BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking",
+          "abstract": "Pointwise neural rerankers are widely deployed for their O(N) inference efficiency, yet learning them effectively involves balancing within-query discrimination against cross-query score consistency. Hard pointwise targets discard distinctions between relevance grades, whereas listwise ranking objectives are shift-invariant and lack an absolute anchor, leading to cross-query scale drift that degrades global thresholding. We propose BandRank, an interval-anchored ListMLE training framework. BandRank couples ListMLE with a smooth two-sided softplus penalty defined over query-shared score bands, encouraging predictions to remain within grade-specific intervals while ListMLE governs the relative ordering. To evaluate cross-query score reliability, we examine threshold transfer using transferred balanced accuracy (tr.BA) under frozen validation cuts. On the MultiVENT 2.0 video benchmark, BandRank improves on the previous state of the art by 7.6 points in nDCG@5 and 5.1 points in Recall@5, while improving lower-boundary tr.,BA over a controlled pointwise BCE baseline by 2.1 points on verified judged negatives (70.4% vs. 68.3%) and by 6.1 points in full-pool candidate filtering under an unjudged-as-negative proxy (85.6% vs. 79.5%). Furthermore, BandRank transfers thresholds stably even under calibration-data scarcity, and the same objective and band layout carry over to visual document (MMDocIR) and text passage (TREC DL) reranking. Code is available at https://github.com/qyx1121/BandRank",
+          "authors": [
+            "Yixin Qin",
+            "Shi-Zhe Chen",
+            "Zhiqi Yu",
+            "Siyuan Cheng",
+            "Jinwen Luo",
+            "Zheng Wei"
+          ],
+          "published": "2026-12-22T08:55:06Z",
+          "url": "https://arxiv.org/abs/2612.36574v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.36574v1",
+          "explanation": {
+            "problem": "逐点重排器排序好但分数跨查询不可比，导致一个全局阈值无法稳定过滤无关候选。",
+            "method": "先用视觉语言模型对候选做粗粒度分级和细粒度排序，构造训练列表；再用ListMLE学习列表内相对顺序，同时用按等级预设的分数区间做软惩罚，把各等级分数锚定到统一尺度；两者联合训练同一个逐点打分器，推理仍逐条打分。",
+            "application": "推测可用于电商精排中需要统一阈值做相关性过滤、召回截断或触发下游策略的场景，例如把商品按相关等级映射到固定分数带。",
+            "caveat": "证据全部来自公开检索基准的离线实验，无线上A/B，且训练标签由VLM合成，迁移到电商需重新验证。"
+          },
+          "title_zh": "BandRank：面向阈值可迁移逐点重排的区间锚定ListMLE",
+          "summary": "提出BandRank，将ListMLE与按相关性等级共享的软区间锚定惩罚结合，使逐点重排器在保持O(N)推理的同时获得跨查询可比的分数尺度。在MultiVENT 2.0上nDCG@5较前SOTA提升7.6点，冻结阈值迁移的平衡准确率较受控BCE基线提升2.1/6.1点，并在MMDocIR与TREC DL上复现。",
+          "reason": "为逐点精排提供可迁移的全局阈值尺度，直接服务过滤与截断；但仅在公开检索基准离线验证，无线上A/B。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 6,
+            "finding": "表2显示在MultiVENT 2.0上，BandRank在未标注候选池的下边界冻结阈值迁移平衡准确率为85.6%，高于受控Pointwise BCE的79.5%和Qwen3-VL-Reranker-8B的82.9%，但上边界G3/G2略低于BCE（66.8% vs 67.5%）。"
+          },
+          "tags": [
+            "逐点重排",
+            "阈值迁移",
+            "ListMLE",
+            "分数校准",
+            "多模态检索"
+          ],
+          "institutions": [
+            "Tencent PCG",
+            "The University of Hong Kong",
+            "Tencent CSIG"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 29
+        },
+        {
+          "id": "2612.40698",
+          "title": "The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search",
+          "abstract": "Tencent Yuanbao Search serves general queries alongside specialist requests in finance, medicine, and law. Adapting a shared search ranker to one vertical can hurt ranking quality on general queries. We introduce the Scalpel Edit, a post-training method that updates selected weights of an LLM ranker without changing how it scores documents at inference. We specify which score gaps to change and which to preserve. A regularized least-squares fit targets margins derived from satisfaction grades on vertical queries while penalizing changes to relative scores on separate reference queries. We evaluated the method on two checkpoints from Tencent Yuanbao Search. In Vertical 1, the edit changed 0.158\\% of the values stored in a 1.32B-parameter ranker. Relative to the base, the positive-to-negative ratio (PNR) rose by 4.90\\% on random target queries and fell by 0.36\\% on random general queries. Estimated GPU-hours were 87.5\\% lower than for one historical full fine-tuning run. In Vertical 2, we edited only the scoring head and screened candidates on four replay panels. After refitting, PNR rose by 1.62\\% on the primary collection and by 0.19\\% on random general queries. In a separate two-week online A/B test, expert-rated Good/Same/Bad (GSB) increased by 14.4\\% and the bad-case rate fell by 18.2\\% relative to the control. These findings highlight the potential of direct weight editing as an efficient alternative to full fine-tuning for vertical specialization in large-scale search systems.",
+          "authors": [
+            "Ganglin Bao",
+            "Dezhi Ye",
+            "Jiahao Cao",
+            "Aiting Liu",
+            "Chao Deng",
+            "Jie Liu",
+            "Haijin Liang",
+            "Haibo Shi",
+            "Jin Ma"
+          ],
+          "published": "2026-12-24T09:59:17Z",
+          "url": "https://arxiv.org/abs/2612.40698v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.40698v1",
+          "explanation": {
+            "problem": "想让一个共享的LLM排序器在某个垂类上变好，同时尽量不破坏通用查询的排序质量。",
+            "method": "输入是目标垂类查询的文档对满意度等级，以及一批参考查询上原模型的相对分数。把“希望改变的分数差”和“希望保持的分数差”写成最小二乘目标，加正则项限制改动幅度，直接解出打分头、末层前馈单元和注意力值投影的权重增量。导出后仍按原方式逐文档打分，不增加路由或额外打分。",
+            "application": "电商推荐可推测借鉴：用类目或场景的标注偏好对精排打分头做小范围权重编辑，并用通用流量回放约束防止整体排序漂移。",
+            "caveat": "两个垂类使用不同私有checkpoint，垂类1评估为回顾性且组件选择受聚合结果影响，线上A/B未单独验证各编辑组件贡献。"
+          },
+          "title_zh": "手术刀式编辑：腾讯元宝搜索中LLM排序器的定向权重编辑",
+          "summary": "提出一种后训练权重编辑方法：用满意度等级指定目标查询上要改变的分数差，用参考查询惩罚对原有相对分数的改动，通过正则化最小二乘直接更新LLM排序器的打分头、末层FFN单元和注意力值投影，推理打分路径不变。在腾讯元宝搜索两个垂类上，垂类1目标查询PNR提升4.90%而通用随机查询仅降0.36%，垂类2仅改打分头后主集合PNR提升1.62%；另有两周线上A/B显示专家GSB提升14.4%、差例率下降18.2%。",
+          "reason": "为垂类适配共享LLM排序器提供了低成本、可保留通用流量的权重编辑方案，但证据限于私有checkpoint与历史查询，且线上A/B未单独归因到具体编辑组件。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 5,
+            "finding": "离线配对评估显示，Direct Edit在垂类1随机查询上PNR较Base提升0.1621（95%区间[0.0270,0.3001]），但通用随机查询变化区间包含零，且垂类1 Hard增益不显著。"
+          },
+          "tags": [
+            "权重编辑",
+            "LLM排序器",
+            "垂类适配",
+            "排序质量保持",
+            "线上A/B"
+          ],
+          "institutions": [
+            "腾讯元宝团队（Yuanbao Team, Tencent）"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 22
+        },
+        {
+          "id": "2612.34193",
+          "title": "DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation",
+          "abstract": "A detail that varies little across product descriptions can determine what a user chooses next. Sequential recommenders that compress text embeddings before learning from behavior risk losing such details, especially for rare items with few interactions. We introduce DualSpec, which learns directed item relations before compression. A linear teacher uses the same coefficients to predict the next item and reconstruct the original language embeddings. The teacher can rank items directly, but each past item contributes a fixed score at a given position. We distill these scores into a neural student that also learns from observed choices how the influence of an item varies with its context. We test which semantic directions matter by fixing the student's initialization and varying the features available to the teacher. Restricting the teacher to the leading 128 of 3,072 principal components reduces long-tail NDCG@10 by 11.3% on Beauty and 5.4% on Toys. On both datasets, the remaining components alone outperform the leading 128 on rare targets. Across three Amazon categories, combining student and teacher scores improves NDCG@10 by 71.6% to 89.5% over the strongest baseline in each category. The student alone (DualSpec-Lite) retains 84% to 91% of these gains. On Yelp, adding teacher scores improves discovery of unseen items but lowers the ranks of repeat targets. This explains why the student achieves the highest NDCG while the combined model achieves the highest recall. Code is available at https://github.com/LIZESHENG13/DualSpec.",
+          "authors": [
+            "Zesheng Li",
+            "Yudian Wang",
+            "Chengchang Pan",
+            "Honggang Qi"
+          ],
+          "published": "2026-12-21T07:25:32Z",
+          "url": "https://arxiv.org/abs/2612.34193v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.34193v1",
+          "explanation": {
+            "problem": "把高维LLM文本嵌入压到小维度时，会丢掉对长尾物品排序很关键、但方差很小的语义细节。",
+            "method": "先用完整文本嵌入和用户行为序列联合求解一个有向物品关系矩阵，同时预测下一物品并重构文本；再用该矩阵的排序分布蒸馏一个紧凑神经学生，并合成以冷门物品开头的短历史补充监督；推理时学生可单独服务，也可与稀疏教师分数加权融合。",
+            "application": "推测可用于电商精排：把LLM商品描述嵌入压缩进序列模型时，用行为引导的教师蒸馏保留长尾属性差异，并按是否重复购买决定是否融合教师分数。",
+            "caveat": "全部为离线全目录评测，无线上A/B；Yelp上教师融合降低重复消费目标NDCG，且5-core数据不含真正冷启动物品。"
+          },
+          "title_zh": "DualSpec：面向LLM增强序列推荐的联合谱反演与蒸馏",
+          "summary": "提出DualSpec：先在完整3072维文本空间用线性教师联合拟合有向物品转移与文本重构，再通过排序蒸馏把教师分布迁移到128维紧凑序列学生，并可选在推理时融合教师分数。在三个Amazon类目上NDCG@10较最强基线提升71.6%–89.5%，学生单独保留84%–91%增益；Yelp上教师融合提升召回但降低重复消费目标的排序精度。",
+          "reason": "对LLM文本嵌入压缩与长尾精排有直接借鉴：证明被SVD丢弃的低方差语义方向携带长尾信号，且蒸馏可替代在线教师；但仅离线全目录评测，无线上A/B，且Yelp显示融合对重复消费有害。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 6,
+            "finding": "表1为离线全目录Raw测试结果（seed 212，三seed标准差≤0.0005），DualSpec在三个Amazon类目NDCG@10较最强基线ACE提升71.6%–89.5%，但Yelp上DualSpec-Lite的NDCG@10高于融合版，说明教师融合并非总有益。"
+          },
+          "tags": [
+            "LLM增强序列推荐",
+            "知识蒸馏",
+            "长尾推荐",
+            "谱压缩",
+            "文本嵌入"
+          ],
+          "institutions": [
+            "中国科学院大学计算机科学与技术学院"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 11
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 15,
+          "prompt_tokens": 351283,
+          "completion_tokens": 9757,
+          "total_tokens": 361040,
+          "prompt_cache_hit_tokens": 238848,
+          "prompt_cache_miss_tokens": 112435,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "349.70"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "349.70"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 15,
+        "prompt_tokens": 351283,
+        "completion_tokens": 9757,
+        "total_tokens": 361040,
+        "prompt_cache_hit_tokens": 238848,
+        "prompt_cache_miss_tokens": 112435,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "349.70"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "349.70"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -7580,15 +7790,19 @@
     "2612.31790",
     "2612.31943",
     "2612.33820",
+    "2612.34193",
     "2612.34227",
     "2612.34300",
     "2612.35210",
     "2612.35836",
+    "2612.36574",
     "2612.37739",
-    "2612.38114"
+    "2612.38114",
+    "2612.40698"
   ],
   "recommended_titles": [
     "approximatereverseindexingforephemeralcontentretrieval",
+    "bandrankintervalanchoredlistmleforthresholdtransferablepointwisereranking",
     "basepreservingboundarycalibrationforllmenhancedsequentialrecommendation",
     "betterrankersworseretrieversthehiddencostofrlposttrainingingenerativerecommendation",
     "beyondcodebookuniformitytripletlevelmetricsandtripletdrivensemanticidsforgenerativeretrieval",
@@ -7615,6 +7829,7 @@
     "distinctsemanticidsforgenerativeretrievalviacollisionseparationwithstageawarequantizedresiduals",
     "dnaunlockingdepthscalinginctrmodels",
     "dorerankingweightsselectedoninteractionlogsrespectanaccuracybudgetevidencefromkuairec",
+    "dualspecjointspectralinversionanddistillationforllmenhancedsequentialrecommendation",
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "efficientbusinesscontrollableautoregressivererankingforindustrialrecommendation",
     "evaluatingandimprovingsearchrelevanceintwosidedmarketplaceswithhumanalignedmultimodalllms",
@@ -7683,6 +7898,7 @@
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
     "stopsparsetaskorthogonalprojectionsforcontrolledsharinginmultitaskrecommendation",
     "structurediffusionquantizationlearningstablecoarsetofinesemanticidsforgenerativerecommendation",
+    "thescalpeledittargetedweighteditingforllmrankersintencentyuanbaosearch",
     "toposidtopologicalpairwisealignmentforsemanticidingenerativerecommendation",
     "trustmattersunbiasedinterleavingforrankerselectionunderusertrustbias",
     "unifiedslateandtopkusermodelingunderthemixedmultinomiallogitmodel",
