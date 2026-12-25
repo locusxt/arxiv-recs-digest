@@ -6169,5 +6169,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 9
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.40698v1": {
+    "id": "2612.40698",
+    "title": "The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search",
+    "abstract": "Tencent Yuanbao Search serves general queries alongside specialist requests in finance, medicine, and law. Adapting a shared search ranker to one vertical can hurt ranking quality on general queries. We introduce the Scalpel Edit, a post-training method that updates selected weights of an LLM ranker without changing how it scores documents at inference. We specify which score gaps to change and which to preserve. A regularized least-squares fit targets margins derived from satisfaction grades on vertical queries while penalizing changes to relative scores on separate reference queries. We evaluated the method on two checkpoints from Tencent Yuanbao Search. In Vertical 1, the edit changed 0.158\\% of the values stored in a 1.32B-parameter ranker. Relative to the base, the positive-to-negative ratio (PNR) rose by 4.90\\% on random target queries and fell by 0.36\\% on random general queries. Estimated GPU-hours were 87.5\\% lower than for one historical full fine-tuning run. In Vertical 2, we edited only the scoring head and screened candidates on four replay panels. After refitting, PNR rose by 1.62\\% on the primary collection and by 0.19\\% on random general queries. In a separate two-week online A/B test, expert-rated Good/Same/Bad (GSB) increased by 14.4\\% and the bad-case rate fell by 18.2\\% relative to the control. These findings highlight the potential of direct weight editing as an efficient alternative to full fine-tuning for vertical specialization in large-scale search systems.",
+    "authors": [
+      "Ganglin Bao",
+      "Dezhi Ye",
+      "Jiahao Cao",
+      "Aiting Liu",
+      "Chao Deng",
+      "Jie Liu",
+      "Haijin Liang",
+      "Haibo Shi",
+      "Jin Ma"
+    ],
+    "published": "2026-12-24T09:59:17Z",
+    "url": "https://arxiv.org/abs/2612.40698v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40698v1",
+    "explanation": {
+      "problem": "想让一个共享的LLM排序器在某个垂类上变好，同时尽量不破坏通用查询的排序质量。",
+      "method": "输入是目标垂类查询的文档对满意度等级，以及一批参考查询上原模型的相对分数。把“希望改变的分数差”和“希望保持的分数差”写成最小二乘目标，加正则项限制改动幅度，直接解出打分头、末层前馈单元和注意力值投影的权重增量。导出后仍按原方式逐文档打分，不增加路由或额外打分。",
+      "application": "电商推荐可推测借鉴：用类目或场景的标注偏好对精排打分头做小范围权重编辑，并用通用流量回放约束防止整体排序漂移。",
+      "caveat": "两个垂类使用不同私有checkpoint，垂类1评估为回顾性且组件选择受聚合结果影响，线上A/B未单独验证各编辑组件贡献。"
+    },
+    "title_zh": "手术刀式编辑：腾讯元宝搜索中LLM排序器的定向权重编辑",
+    "summary": "提出一种后训练权重编辑方法：用满意度等级指定目标查询上要改变的分数差，用参考查询惩罚对原有相对分数的改动，通过正则化最小二乘直接更新LLM排序器的打分头、末层FFN单元和注意力值投影，推理打分路径不变。在腾讯元宝搜索两个垂类上，垂类1目标查询PNR提升4.90%而通用随机查询仅降0.36%，垂类2仅改打分头后主集合PNR提升1.62%；另有两周线上A/B显示专家GSB提升14.4%、差例率下降18.2%。",
+    "reason": "为垂类适配共享LLM排序器提供了低成本、可保留通用流量的权重编辑方案，但证据限于私有checkpoint与历史查询，且线上A/B未单独归因到具体编辑组件。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 5,
+      "finding": "离线配对评估显示，Direct Edit在垂类1随机查询上PNR较Base提升0.1621（95%区间[0.0270,0.3001]），但通用随机查询变化区间包含零，且垂类1 Hard增益不显著。"
+    },
+    "tags": [
+      "权重编辑",
+      "LLM排序器",
+      "垂类适配",
+      "排序质量保持",
+      "线上A/B"
+    ],
+    "institutions": [
+      "腾讯元宝团队（Yuanbao Team, Tencent）"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 22
   }
 }
