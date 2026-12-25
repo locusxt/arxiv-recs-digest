@@ -6270,5 +6270,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 29
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.34193v1": {
+    "id": "2612.34193",
+    "title": "DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation",
+    "abstract": "A detail that varies little across product descriptions can determine what a user chooses next. Sequential recommenders that compress text embeddings before learning from behavior risk losing such details, especially for rare items with few interactions. We introduce DualSpec, which learns directed item relations before compression. A linear teacher uses the same coefficients to predict the next item and reconstruct the original language embeddings. The teacher can rank items directly, but each past item contributes a fixed score at a given position. We distill these scores into a neural student that also learns from observed choices how the influence of an item varies with its context. We test which semantic directions matter by fixing the student's initialization and varying the features available to the teacher. Restricting the teacher to the leading 128 of 3,072 principal components reduces long-tail NDCG@10 by 11.3% on Beauty and 5.4% on Toys. On both datasets, the remaining components alone outperform the leading 128 on rare targets. Across three Amazon categories, combining student and teacher scores improves NDCG@10 by 71.6% to 89.5% over the strongest baseline in each category. The student alone (DualSpec-Lite) retains 84% to 91% of these gains. On Yelp, adding teacher scores improves discovery of unseen items but lowers the ranks of repeat targets. This explains why the student achieves the highest NDCG while the combined model achieves the highest recall. Code is available at https://github.com/LIZESHENG13/DualSpec.",
+    "authors": [
+      "Zesheng Li",
+      "Yudian Wang",
+      "Chengchang Pan",
+      "Honggang Qi"
+    ],
+    "published": "2026-12-21T07:25:32Z",
+    "url": "https://arxiv.org/abs/2612.34193v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34193v1",
+    "explanation": {
+      "problem": "把高维LLM文本嵌入压到小维度时，会丢掉对长尾物品排序很关键、但方差很小的语义细节。",
+      "method": "先用完整文本嵌入和用户行为序列联合求解一个有向物品关系矩阵，同时预测下一物品并重构文本；再用该矩阵的排序分布蒸馏一个紧凑神经学生，并合成以冷门物品开头的短历史补充监督；推理时学生可单独服务，也可与稀疏教师分数加权融合。",
+      "application": "推测可用于电商精排：把LLM商品描述嵌入压缩进序列模型时，用行为引导的教师蒸馏保留长尾属性差异，并按是否重复购买决定是否融合教师分数。",
+      "caveat": "全部为离线全目录评测，无线上A/B；Yelp上教师融合降低重复消费目标NDCG，且5-core数据不含真正冷启动物品。"
+    },
+    "title_zh": "DualSpec：面向LLM增强序列推荐的联合谱反演与蒸馏",
+    "summary": "提出DualSpec：先在完整3072维文本空间用线性教师联合拟合有向物品转移与文本重构，再通过排序蒸馏把教师分布迁移到128维紧凑序列学生，并可选在推理时融合教师分数。在三个Amazon类目上NDCG@10较最强基线提升71.6%–89.5%，学生单独保留84%–91%增益；Yelp上教师融合提升召回但降低重复消费目标的排序精度。",
+    "reason": "对LLM文本嵌入压缩与长尾精排有直接借鉴：证明被SVD丢弃的低方差语义方向携带长尾信号，且蒸馏可替代在线教师；但仅离线全目录评测，无线上A/B，且Yelp显示融合对重复消费有害。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 6,
+      "finding": "表1为离线全目录Raw测试结果（seed 212，三seed标准差≤0.0005），DualSpec在三个Amazon类目NDCG@10较最强基线ACE提升71.6%–89.5%，但Yelp上DualSpec-Lite的NDCG@10高于融合版，说明教师融合并非总有益。"
+    },
+    "tags": [
+      "LLM增强序列推荐",
+      "知识蒸馏",
+      "长尾推荐",
+      "谱压缩",
+      "文本嵌入"
+    ],
+    "institutions": [
+      "中国科学院大学计算机科学与技术学院"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 11
   }
 }
