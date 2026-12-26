@@ -6316,5 +6316,53 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 11
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.33328v1": {
+    "id": "2612.33328",
+    "title": "JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval",
+    "abstract": "Typed decision models predict probability distributions over a specified answer set given an input state and a question. This makes them a natural fit for reranking in information retrieval, where these probabilities can provide relevance scores and candidate preferences. However, suitable ranking formulations and their effectiveness remain underexplored. In this paper, we introduce JevRerank with three formulations: pointwise relevance scoring, pairwise document comparison, and listwise ranking through windowed candidate selection. Experiments with Jev 1.13 (Jev) in the pointwise and listwise formulations show that it improves upon both BM25 and BGE-base-en-v1.5 retrieval baselines and achieves competitive ranking quality at substantially lower standardized reranking API cost than proprietary LLMs. In particular, pointwise Jev shows a clear advantage over the evaluated proprietary pointwise LLMs on reasoning-intensive retrieval tasks. These findings establish Jev as a viable reranker, with its effectiveness depending on both the ranking formulation and the retrieval scenario.",
+    "authors": [
+      "Yifan Simon Liu",
+      "Qianfeng Wen",
+      "Zexi Jin",
+      "Xin Liu",
+      "Difan Jiao",
+      "Zhenwei Tang"
+    ],
+    "published": "2026-12-20T14:40:22Z",
+    "url": "https://arxiv.org/abs/2612.33328v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.33328v1",
+    "explanation": {
+      "problem": "如何把输出概率分布的决策模型变成可用的文档重排器，并弄清哪种排序形式更有效、更省钱。",
+      "method": "输入是查询和第一阶段检索出的候选文档。逐点形式让模型对每篇文档单独判断是否相关并给出概率，按分数排序；列表形式把一组候选放进同一上下文，让模型选出最有用的一篇，再用重叠滑动窗口反复更新整体顺序；成对形式比较两篇文档并聚合偏好，但论文未做实验。",
+      "application": "推测可用于电商搜索精排：用逐点概率作为相关性打分，或用列表选择概率做生成式重排的候选筛选，并对比成本。",
+      "caveat": "仅评测Jev 1.13的逐点与列表两种形式，成对与分级形式未实验，且无线上A/B或业务指标验证。"
+    },
+    "title_zh": "JevRerank：将类型化决策模型用作信息检索中的重排智能体",
+    "summary": "论文提出JevRerank框架，把类型化决策模型（Jev 1.13）以逐点、成对、列表三种形式用于重排，并在TREC DL、BEIR、BRIGHT共23个数据集上评测。结果显示逐点Jev在推理密集型检索上优于所评测的专有逐点LLM，且标准化API成本远低于专有模型，但整体优势依赖排序形式与检索场景。",
+    "reason": "可借鉴其用概率化决策接口做重排的三种形式与成本-质量对比，但仅评测单一模型且未覆盖成对与分级形式，迁移到电商需自行验证。",
+    "score": 67,
+    "rubric": {
+      "fit": 3,
+      "evidence": 4,
+      "action": 3
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "在23个数据集上，逐点Jev将BM25候选的平均nDCG@10从25.80提升到38.93，且成本约为最强专有列表配置的1/51，但该0.58分差距的配对置信区间包含零。"
+    },
+    "tags": [
+      "重排",
+      "类型化决策模型",
+      "LLM重排",
+      "推理密集型检索",
+      "成本效率"
+    ],
+    "institutions": [
+      "University of Toronto"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 31
   }
 }
