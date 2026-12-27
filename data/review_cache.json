@@ -6364,5 +6364,63 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 31
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.37843v1": {
+    "id": "2612.37843",
+    "title": "RevLLM: Training LLMs as Judges for Web-Scale Search Relevance",
+    "abstract": "Accurately estimating query-document relevance is fundamental to delivering high-quality search experiences. In this work, we systematically investigate how to build reliable LLM-based relevance judges for web-scale search, addressing key industrial challenges such as noisy supervision, heterogeneous content, uneven data coverage, stringent inference latency requirements, and the high cost of human annotation. We introduce RevLLM, an LLM-based relevance judge trained via a two-stage curriculum learning process that progresses from large-scale LLM-generated supervision to challenging human-annotated samples guided by established relevance judgment guidelines. We further study prompt design and training strategies, and provide practical insights into building and deploying LLM-based judges at industrial scale. Extensive experiments and in-production analyses show that RevLLM consistently improves relevance accuracy, stability, and discriminative power, achieving significant gains over widely used baselines, including encoder-based models, frontier APIs, and vanilla SFT LLMs.",
+    "authors": [
+      "Zhaoqiong Huang",
+      "Shenyang Huang",
+      "Xiaodi Sun",
+      "Izzie Lau",
+      "Arpita Das",
+      "Thomas Reeves",
+      "Michelle Chang",
+      "Dongrong Xu",
+      "Xiaolong Huang",
+      "Siyue Huang",
+      "Zhaotai Pan",
+      "Shijie Zhou",
+      "Ming Li",
+      "Anbang Hu",
+      "Ethan C. Chau",
+      "Jingwen Lu"
+    ],
+    "published": "2026-12-22T19:20:53Z",
+    "url": "https://arxiv.org/abs/2612.37843v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37843v1",
+    "explanation": {
+      "problem": "如何低成本、稳定地训练一个能在大规模网页搜索中准确判断查询与文档相关性的LLM评判器。",
+      "method": "输入查询与文档的多源特征（文本、时间、位置、点击历史等），先在大规模LLM生成标签经语言、垃圾、点击信号过滤后的易样本上做监督微调，再用人工标注的难样本继续微调；训练时对同一对样本使用改写、正反框架、分数翻转等多种提示，并逐步随机遮蔽部分特征，同时混入仅训练期使用的思维链样本，推理时仍只输出单个分数token。",
+      "application": "推测：可用于电商搜索/推荐的相关性与价值标注模型训练，为精排提供高质量标签或离线质量监控指标，并可借鉴多提示与特征掩码提升对缺失特征的鲁棒性。",
+      "caveat": "证据主要来自单一内部人工标注评测集与离线稳定性/区分度分析，未验证在线A/B或下游排序的端到端收益。"
+    },
+    "title_zh": "RevLLM：将大语言模型训练为网页级搜索相关性评判者",
+    "summary": "提出两阶段课程学习训练LLM相关性评判器：先用大规模LLM生成标签过滤后的易样本，再用人工标注难样本精调，并加入多提示训练、增量特征掩码和仅训练期使用的思维链监督。在1万条人工标注评测集上，Qwen3-30B-A3B版本PointACC达57.23%、PairACC达71.99%，显著优于GPT-5.4等基线；线上分析显示其稳定性与区分度更强，但该模型仅用于离线打标与质量监控，未直接服务用户流量。",
+    "reason": "两阶段课程学习、多提示与特征掩码等训练技巧可直接迁移到电商相关性/价值标注模型，但证据限于离线评测与内部打标场景，无在线A/B或端到端排序收益。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 5,
+      "finding": "在1万条人工标注评测集上，RevLLM（Qwen3-30B-A3B）PointACC 57.23%、PairACC 71.99%，相对GPT-5.4的提升经配对bootstrap检验p<0.001，但仅为离线评测。"
+    },
+    "tags": [
+      "LLM-as-judge",
+      "相关性建模",
+      "课程学习",
+      "提示鲁棒性",
+      "搜索评测"
+    ],
+    "institutions": [
+      "Microsoft AI"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 17
   }
 }
