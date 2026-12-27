@@ -7797,6 +7797,174 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-28",
+      "candidates": 278,
+      "papers": [
+        {
+          "id": "2612.39298",
+          "title": "Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits",
+          "abstract": "Quantizing a generative language model's weights to 4 bits reduces memory to a third at little cost in accuracy. Retrieval pipelines now run LLM rerankers and embedders alongside the generator and may quantize them the same way. For sixteen such models, we ask how far they can be quantized while staying within +/-0.01 nDCG@10 of 16 bits, what repairs the loss beyond that point, and whether it can be predicted without relevance judgments. On deeply judged TREC DL pools, how far differs by model: from Q8_0 to Q3_K_M, for a median file 61% smaller. The common Q4_K_M already costs both Qwen3 rerankers 0.013, which shallow benchmarks miss. llama.cpp's importance matrix (imatrix), computed from MS MARCO text, is a free repair that removes up to nine tenths of the Q3_K_M loss; with a small low-rank adapter where needed, twelve models hold at Q3_K_M (median saving over all sixteen: 66%). Without judgments, the overlap of a quantized model's top 10 with its own 16-bit run predicts whether a level fails (AUC 0.93), also for unseen models, formats, engines and repairs (AUC 0.96, 89% right); on a new collection, its threshold must match the number of judged queries and the list depth.",
+          "authors": [
+            "Lorenz Wendlinger",
+            "Wissal Messikh",
+            "Michael Dinzinger",
+            "Florian Wahl"
+          ],
+          "published": "2026-12-23T15:11:41Z",
+          "url": "https://arxiv.org/abs/2612.39298v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.39298v1",
+          "explanation": {
+            "problem": "想知道把LLM重排器和嵌入器压到16位以下多少位仍不掉检索质量，掉了怎么修，以及没有人工标注时怎么发现掉点。",
+            "method": "对16个重排器和嵌入器用llama.cpp量化到不同位宽，在深度标注的TREC DL候选池上以±0.01 nDCG@10的等价检验判断是否安全；对掉点级别尝试两种修复：用MS MARCO文本算出的重要性矩阵（免费、不增体积）和低秩误差适配器；最后用量化模型与自身16位版本top-10的重叠率预测是否安全，无需相关性标注。",
+            "application": "推测：电商搜索/推荐可在上线前用自家深度标注样本对精排重排模型做等价检验，优先尝试imatrix修复，并用top-10重叠做无标注监控，但阈值需按自身标注量和候选深度重标定。",
+            "caveat": "结论基于单一llama.cpp版本、MS MARCO类深度标注列表，跨域（TREC-COVID、NeuCLIR、MIRACL-de）阈值迁移失败，且每个级别只测一个量化文件。"
+          },
+          "title_zh": "量化、修复、检验：LLM嵌入器与重排器能降到16位以下多远",
+          "summary": "论文在深度标注的TREC DL候选池上，对16个LLM重排器与嵌入器测试GGUF量化到Q2_K的等价性（±0.01 nDCG@10），并比较重要性矩阵与低秩适配器两种修复，以及无需相关性标注的top-10重叠检验。结论是安全量化级别因模型而异（Q8_0至Q3_K_M），常见Q4_K_M已使两个Qwen3重排器损失约0.013，浅标注基准会漏检；imatrix可免费挽回Q3_K_M损失的最多九成，top-10重叠预测失败AUC 0.93，但阈值需按标注查询数和列表深度校准。",
+          "reason": "为LLM重排/嵌入器选量化级别、做无标注上线前检验提供可操作依据，但结论限于MS MARCO类深度标注列表，跨域阈值需重标定。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 2,
+            "finding": "在深度标注的DL候选池上，Q4_K_M对两个Qwen3重排器分别损失0.0128和0.0131 nDCG@10，而浅标注BEIR池上判定为等价，说明浅标注基准会漏检4位重排器损失。"
+          },
+          "tags": [
+            "量化",
+            "LLM重排器",
+            "文本嵌入",
+            "无标注评估",
+            "检索效率"
+          ],
+          "institutions": [
+            "TH Deggendorf",
+            "Universität Passau"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 5
+        },
+        {
+          "id": "2612.37843",
+          "title": "RevLLM: Training LLMs as Judges for Web-Scale Search Relevance",
+          "abstract": "Accurately estimating query-document relevance is fundamental to delivering high-quality search experiences. In this work, we systematically investigate how to build reliable LLM-based relevance judges for web-scale search, addressing key industrial challenges such as noisy supervision, heterogeneous content, uneven data coverage, stringent inference latency requirements, and the high cost of human annotation. We introduce RevLLM, an LLM-based relevance judge trained via a two-stage curriculum learning process that progresses from large-scale LLM-generated supervision to challenging human-annotated samples guided by established relevance judgment guidelines. We further study prompt design and training strategies, and provide practical insights into building and deploying LLM-based judges at industrial scale. Extensive experiments and in-production analyses show that RevLLM consistently improves relevance accuracy, stability, and discriminative power, achieving significant gains over widely used baselines, including encoder-based models, frontier APIs, and vanilla SFT LLMs.",
+          "authors": [
+            "Zhaoqiong Huang",
+            "Shenyang Huang",
+            "Xiaodi Sun",
+            "Izzie Lau",
+            "Arpita Das",
+            "Thomas Reeves",
+            "Michelle Chang",
+            "Dongrong Xu",
+            "Xiaolong Huang",
+            "Siyue Huang",
+            "Zhaotai Pan",
+            "Shijie Zhou",
+            "Ming Li",
+            "Anbang Hu",
+            "Ethan C. Chau",
+            "Jingwen Lu"
+          ],
+          "published": "2026-12-22T19:20:53Z",
+          "url": "https://arxiv.org/abs/2612.37843v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.37843v1",
+          "explanation": {
+            "problem": "如何低成本、稳定地训练一个能在大规模网页搜索中准确判断查询与文档相关性的LLM评判器。",
+            "method": "输入查询与文档的多源特征（文本、时间、位置、点击历史等），先在大规模LLM生成标签经语言、垃圾、点击信号过滤后的易样本上做监督微调，再用人工标注的难样本继续微调；训练时对同一对样本使用改写、正反框架、分数翻转等多种提示，并逐步随机遮蔽部分特征，同时混入仅训练期使用的思维链样本，推理时仍只输出单个分数token。",
+            "application": "推测：可用于电商搜索/推荐的相关性与价值标注模型训练，为精排提供高质量标签或离线质量监控指标，并可借鉴多提示与特征掩码提升对缺失特征的鲁棒性。",
+            "caveat": "证据主要来自单一内部人工标注评测集与离线稳定性/区分度分析，未验证在线A/B或下游排序的端到端收益。"
+          },
+          "title_zh": "RevLLM：将大语言模型训练为网页级搜索相关性评判者",
+          "summary": "提出两阶段课程学习训练LLM相关性评判器：先用大规模LLM生成标签过滤后的易样本，再用人工标注难样本精调，并加入多提示训练、增量特征掩码和仅训练期使用的思维链监督。在1万条人工标注评测集上，Qwen3-30B-A3B版本PointACC达57.23%、PairACC达71.99%，显著优于GPT-5.4等基线；线上分析显示其稳定性与区分度更强，但该模型仅用于离线打标与质量监控，未直接服务用户流量。",
+          "reason": "两阶段课程学习、多提示与特征掩码等训练技巧可直接迁移到电商相关性/价值标注模型，但证据限于离线评测与内部打标场景，无在线A/B或端到端排序收益。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 5,
+            "finding": "在1万条人工标注评测集上，RevLLM（Qwen3-30B-A3B）PointACC 57.23%、PairACC 71.99%，相对GPT-5.4的提升经配对bootstrap检验p<0.001，但仅为离线评测。"
+          },
+          "tags": [
+            "LLM-as-judge",
+            "相关性建模",
+            "课程学习",
+            "提示鲁棒性",
+            "搜索评测"
+          ],
+          "institutions": [
+            "Microsoft AI"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 17
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 17,
+          "prompt_tokens": 362582,
+          "completion_tokens": 10481,
+          "total_tokens": 373063,
+          "prompt_cache_hit_tokens": 330752,
+          "prompt_cache_miss_tokens": 31830,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "345.74"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "345.74"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 17,
+        "prompt_tokens": 362582,
+        "completion_tokens": 10481,
+        "total_tokens": 373063,
+        "prompt_cache_hit_tokens": 330752,
+        "prompt_cache_miss_tokens": 31830,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "345.74"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "345.74"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -7909,7 +8077,9 @@
     "2612.35836",
     "2612.36574",
     "2612.37739",
+    "2612.37843",
     "2612.38114",
+    "2612.39298",
     "2612.40698"
   ],
   "recommended_titles": [
@@ -7998,9 +8168,11 @@
     "personalizedflowmatchingwithdualpreferencedynamicsforsequentialrecommendation",
     "preferenceoptimizationforllmnativemusicrecommendation",
     "prosperllmsassparseretrieversforfirststageproductsearch",
+    "quantizerepaircheckhowfarllmembeddersandrerankerscangobelow16bits",
     "radaresidualawaredualadaptationforonlinetrafficallocationinecommerce",
     "recformerunifiedfeatureinteractionandsequencemodelingfromcoscalingtoindustrialserving",
     "returnofthegraphcosteffectivelargekannsforproductionsearchandrecommendation",
+    "revllmtrainingllmsasjudgesforwebscalesearchrelevance",
     "rlefreinforcementlearningfromecosystemfeedbackforllmpoweredindustrialretrieval",
     "roblockwideanddeepscalingofrecommendersystemsviaembeddingcollapsemitigation",
     "robustcausalpredictthenoptimizelinkingshorttermandlongtermmetricsinecommerceforcostawareimpressionallocation",
