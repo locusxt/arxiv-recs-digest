@@ -6422,5 +6422,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 17
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.39298v1": {
+    "id": "2612.39298",
+    "title": "Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits",
+    "abstract": "Quantizing a generative language model's weights to 4 bits reduces memory to a third at little cost in accuracy. Retrieval pipelines now run LLM rerankers and embedders alongside the generator and may quantize them the same way. For sixteen such models, we ask how far they can be quantized while staying within +/-0.01 nDCG@10 of 16 bits, what repairs the loss beyond that point, and whether it can be predicted without relevance judgments. On deeply judged TREC DL pools, how far differs by model: from Q8_0 to Q3_K_M, for a median file 61% smaller. The common Q4_K_M already costs both Qwen3 rerankers 0.013, which shallow benchmarks miss. llama.cpp's importance matrix (imatrix), computed from MS MARCO text, is a free repair that removes up to nine tenths of the Q3_K_M loss; with a small low-rank adapter where needed, twelve models hold at Q3_K_M (median saving over all sixteen: 66%). Without judgments, the overlap of a quantized model's top 10 with its own 16-bit run predicts whether a level fails (AUC 0.93), also for unseen models, formats, engines and repairs (AUC 0.96, 89% right); on a new collection, its threshold must match the number of judged queries and the list depth.",
+    "authors": [
+      "Lorenz Wendlinger",
+      "Wissal Messikh",
+      "Michael Dinzinger",
+      "Florian Wahl"
+    ],
+    "published": "2026-12-23T15:11:41Z",
+    "url": "https://arxiv.org/abs/2612.39298v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39298v1",
+    "explanation": {
+      "problem": "想知道把LLM重排器和嵌入器压到16位以下多少位仍不掉检索质量，掉了怎么修，以及没有人工标注时怎么发现掉点。",
+      "method": "对16个重排器和嵌入器用llama.cpp量化到不同位宽，在深度标注的TREC DL候选池上以±0.01 nDCG@10的等价检验判断是否安全；对掉点级别尝试两种修复：用MS MARCO文本算出的重要性矩阵（免费、不增体积）和低秩误差适配器；最后用量化模型与自身16位版本top-10的重叠率预测是否安全，无需相关性标注。",
+      "application": "推测：电商搜索/推荐可在上线前用自家深度标注样本对精排重排模型做等价检验，优先尝试imatrix修复，并用top-10重叠做无标注监控，但阈值需按自身标注量和候选深度重标定。",
+      "caveat": "结论基于单一llama.cpp版本、MS MARCO类深度标注列表，跨域（TREC-COVID、NeuCLIR、MIRACL-de）阈值迁移失败，且每个级别只测一个量化文件。"
+    },
+    "title_zh": "量化、修复、检验：LLM嵌入器与重排器能降到16位以下多远",
+    "summary": "论文在深度标注的TREC DL候选池上，对16个LLM重排器与嵌入器测试GGUF量化到Q2_K的等价性（±0.01 nDCG@10），并比较重要性矩阵与低秩适配器两种修复，以及无需相关性标注的top-10重叠检验。结论是安全量化级别因模型而异（Q8_0至Q3_K_M），常见Q4_K_M已使两个Qwen3重排器损失约0.013，浅标注基准会漏检；imatrix可免费挽回Q3_K_M损失的最多九成，top-10重叠预测失败AUC 0.93，但阈值需按标注查询数和列表深度校准。",
+    "reason": "为LLM重排/嵌入器选量化级别、做无标注上线前检验提供可操作依据，但结论限于MS MARCO类深度标注列表，跨域阈值需重标定。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 2,
+      "finding": "在深度标注的DL候选池上，Q4_K_M对两个Qwen3重排器分别损失0.0128和0.0131 nDCG@10，而浅标注BEIR池上判定为等价，说明浅标注基准会漏检4位重排器损失。"
+    },
+    "tags": [
+      "量化",
+      "LLM重排器",
+      "文本嵌入",
+      "无标注评估",
+      "检索效率"
+    ],
+    "institutions": [
+      "TH Deggendorf",
+      "Universität Passau"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 5
   }
 }
