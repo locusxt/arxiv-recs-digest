@@ -7965,6 +7965,214 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-29",
+      "candidates": 221,
+      "papers": [
+        {
+          "id": "2612.36112",
+          "title": "Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1",
+          "abstract": "Rank-R1 trains Setwise LLM rerankers with Group Relative Policy Optimization (GRPO) so that they reason before selecting the most relevant document. Its authors report that GRPO training matches supervised fine-tuning (SFT) in-domain with a fraction of the training data, and that it generalises better to reasoning-intensive retrieval, with a 14B model surpassing a GPT-4-based listwise reranker on BRIGHT. We replicate these experiments with the released code and checkpoints on a single 24 GB consumer GPU, examine sources of variation that the original study does not report (document order inside comparisons, code revisions, inference-server defaults, first-stage settings), and test whether the conclusions carry over to two benchmarks released after the original work: TEMPO (temporal reasoning) and RECOR (conversational reasoning). The GRPO-SFT comparisons behind both claims reproduce: in-domain, the released checkpoints are within .03 nDCG@10 of each other, and on BRIGHT the 14B GRPO model improves on SFT by .040 (reported: .038), although the original's own zero-shot results attribute only a third of this gap to RL training. Which of the two leads in-domain at 7B changes with the shuffle seed and between the two published versions of the paper; with 43 and 54 test queries, such differences remain unresolved even over ten seeds. On the new benchmarks, GRPO shows no advantage over SFT on temporal queries or on RECOR's new conversational domains; its advantage is confined to RECOR's BRIGHT-derived domains, where the SFT model falls below BM25 and often falls back to the first-shown document.",
+          "authors": [
+            "Anpu Li",
+            "Wenlan Wei",
+            "Wenhe Li"
+          ],
+          "published": "2026-12-22T01:48:42Z",
+          "url": "https://arxiv.org/abs/2612.36112v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.36112v1",
+          "explanation": {
+            "problem": "想搞清楚用强化学习训练出的“先推理再选文档”重排器，是否真的比普通监督微调更泛化，还是只是原论文实验设置下的偶然结果。",
+            "method": "用作者发布的代码和检查点，在单张24GB显卡上重跑集合式重排（每次从20篇候选里选最相关的一篇，再用堆排序拼出前10）。系统改变文档打乱种子、代码版本、推理服务默认采样参数和首阶段BM25配置，观察结论是否稳定。再在时间推理和对话推理两个新基准上对比强化学习模型与监督微调模型，并统计生成token数、位置偏置和失败模式。",
+            "application": "电商推荐可借鉴其评测纪律：重排对比需多种子与置信区间、固定首阶段与采样配置、用答案标签分布诊断位置偏置，并在新场景上验证而非只看单一基准；此为推测。",
+            "caveat": "仅复现推理未复现训练，14B用FP8，新基准单种子且每域最多40条查询，RECOR分组为事后划分。"
+          },
+          "title_zh": "强化学习得到的推理能让LLM重排器泛化吗？Rank-R1的可复现性研究",
+          "summary": "该研究在单张24GB消费级GPU上复现Rank-R1的GRPO与SFT重排器对比，并检验文档顺序、代码版本、推理服务默认参数等未报告变量及TEMPO、RECOR两个新基准。结果显示域内GRPO与SFT差距在.03以内但7B胜负随shuffle种子翻转，BRIGHT上14B GRPO领先SFT .040（原文.038），但新基准上除RECOR的BRIGHT衍生域外无优势，且推理生成token数为SFT的16–24倍。",
+          "reason": "对做LLM重排的工程师有直接价值：揭示shuffle种子、推理服务默认参数、首阶段BM25参数等复现陷阱，并给出位置偏置诊断与多基准验证方法；但仅复现推理未复现训练，且新基准样本小、单种子。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 6,
+            "finding": "该页报告14B模型在BRIGHT上GRPO平均nDCG@10为.203、SFT为.163，差距+.040（95% CI [.030,.051]，p<.001），与原文+.038一致，但原文自身零样本结果显示仅约三分之一差距来自RL训练。"
+          },
+          "tags": [
+            "LLM重排",
+            "强化学习",
+            "可复现性",
+            "位置偏置",
+            "推理成本"
+          ],
+          "institutions": [
+            "Independent Researcher, United States"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 15
+        },
+        {
+          "id": "2612.38694",
+          "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+          "abstract": "DeepSeek's Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for $33.3\\%$ of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields Linear Indexer, a training-free method that folds the 64 weighted query heads exactly into one before the global scan, reducing 64 query-key dot products per key to one. The resulting linear score directly selects keys for attention; for higher retrieval recall, the original scorer can rerank an enlarged linear shortlist. Our analysis links the high recall to learned coupling between stable query-key signs and head weights, a pattern observed across domains, context lengths, checkpoints, and Indexer architectures. On V4-Flash, Linear Indexer maintains performance comparable to the original model on LongBench-v2 and RULER at context lengths up to 256K. At 256K on NVIDIA H20 GPUs, direct mode achieves a $10.4\\times$ indexer speedup and a $1.39\\times$ speedup in end-to-end prefill time to first token (TTFT). On DeepSeek-V3.2 at 128K, direct mode achieves a $1.73\\times$ TTFT speedup while retaining comparable quality and outperforming HISA and MISA in both quality and latency.",
+          "authors": [
+            "Wangyun Gu",
+            "Fangyun Zhou",
+            "Zhen Huang",
+            "Jintao Meng",
+            "Minwen Deng"
+          ],
+          "published": "2026-12-23T09:29:52Z",
+          "url": "https://arxiv.org/abs/2612.38694v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.38694v1",
+          "explanation": {
+            "problem": "长上下文预填充时，稀疏注意力里负责挑候选token的打分器要对每个查询扫描全部可见键，代价随长度平方增长。",
+            "method": "先观察到去掉逐头ReLU后检索几乎不变，于是把64个带权查询头在扫描前精确合并成一个查询向量，每个候选键只需一次点积而非64次。直接模式取线性Top-K；精排模式先取更大的线性候选集，再用原64头ReLU打分器重排。短前缀时回退到原索引器。",
+            "application": "推测：电商长序列场景（如超长用户行为序列的稀疏注意力召回/精排）可借鉴“先线性粗筛、再原打分器精排”的两阶段思路，并检查自身打分器是否存在类似冗余。",
+            "caveat": "机制解释为事后分析，且仅在DeepSeek系模型上验证，未加速解码，Triton实现未充分优化。"
+          },
+          "title_zh": "线性索引器：理解并加速DeepSeek稀疏注意力",
+          "summary": "论文发现DeepSeek Lightning Indexer的逐头ReLU可去掉而基本保持检索，于是提出免训练的Linear Indexer：把64个加权查询头折叠成一个再做全局扫描，必要时用原打分器对扩大候选集重排。在V4-Flash 256K上索引器加速最高10.4倍、端到端TTFT加速1.39倍，LongBench-v2与RULER质量相当；V3.2 128K上TTFT加速1.73倍。",
+          "reason": "对长上下文稀疏注意力索引器有直接加速价值，但仅验证于DeepSeek系模型且不加速解码。",
+          "score": 67,
+          "rubric": {
+            "fit": 3,
+            "evidence": 4,
+            "action": 3
+          },
+          "primary_topic": "systems",
+          "evidence": {
+            "page": 9,
+            "finding": "在V4-Flash 256K上，Linear Indexer索引器加速6.0–10.4倍、端到端TTFT加速1.33–1.39倍；V3.2 128K上TTFT从69.49秒降至40.08秒（1.73倍），优于HISA和MISA，属线上服务实测而非离线仿真。"
+          },
+          "tags": [
+            "稀疏注意力",
+            "长上下文推理",
+            "索引器加速",
+            "免训练",
+            "预填充效率"
+          ],
+          "institutions": [
+            "Tencent",
+            "Tongji University",
+            "Shenzhen Institutes of Advanced Technology, CAS"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 36
+        },
+        {
+          "id": "2612.37124",
+          "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+          "abstract": "Agentic retrieval-augmented generation (RAG) often assigns retrieval, reranking, and search planning to separate models. We ask how far these stages can specialize through their inputs and computational depth while sharing one set of weights. In multi-hop search, the agent's current query often names the entity that connects a passage to the original question. On identical candidate sets from later hops in MuSiQue, a 12-layer reranker given both the question and the query outperforms a 32-layer reranker given the question alone (54.0% vs. 50.0% recall@10 on previously uncited evidence). Masking that entity drops the 12-layer score to 43.5%. A shallow filter lets us rescore just 20 of 100 passages at full depth, cutting reranking time by 26% at similar final recall. We test parameter sharing in MAG, which uses the first four layers of one 4B model for retrieval, twelve for filtering, and all 32 for rescoring and planning. MAG achieves 94.85% final recall@10 on MuSiQue. Training separate task adapters improves test recall by 0.7 percentage points but raises peak GPU memory from 13.7 to 20.9 GB when the adapters are merged for inference.",
+          "authors": [
+            "Dongxu Yang",
+            "Yuyu Luo",
+            "Youmin Chen",
+            "Ying Zhao",
+            "Xiaojian Liao"
+          ],
+          "published": "2026-12-22T14:09:55Z",
+          "url": "https://arxiv.org/abs/2612.37124v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.37124v1",
+          "explanation": {
+            "problem": "多跳搜索中，重排器只看原始问题会丢掉中间实体，且检索、重排、规划各用独立模型成本高。",
+            "method": "用同一个4B模型：前4层做向量检索并与BM25融合，第12层对100个候选做浅层过滤，第32层只对前20个重排并规划下一轮查询；重排时同时读入原始问题、当前查询和记录已确认事实的关系链。所有阶段共享一个LoRA适配器联合训练，最后跨轮汇总证据并修补缺失跳。",
+            "application": "推测：电商多轮导购或复杂需求检索可借鉴“浅层粗筛+深层精排”的级联与把会话中已确认的约束（如品牌、型号）显式传给重排器；但需在自有数据上验证。",
+            "caveat": "仅在英文维基多跳问答（MuSiQue等）上评估，无电商数据、无线上A/B，且与SAG2的对比依赖其公开记录而非重跑。"
+          },
+          "title_zh": "MAG：通过共享参数统一检索、重排与搜索规划",
+          "summary": "MAG用同一个4B模型的不同层深分别承担检索（第4层）、过滤（第12层）与重排/规划（第32层），并让重排器读取智能体当前查询与关系链；在MuSiQue上最终recall@10达94.85%，与前沿API系统Agentic SAG2在recall@10上等价（差距在1.3点内），但recall@2与All@10显著更低。",
+          "reason": "对做多跳检索/重排的工程师有直接价值：证明浅层过滤+深层重排的级联可省26%重排时间，且共享权重比独立适配器省显存；但仅在英文维基多跳问答上验证，未涉及电商场景。",
+          "score": 67,
+          "rubric": {
+            "fit": 3,
+            "evidence": 4,
+            "action": 3
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 2,
+            "finding": "在MuSiQue开发集1320次后续跳搜索的相同候选上，12层重排器同时看问题与当前查询的recall@10为54.0%，高于只看问题的32层重排器50.0%，遮掉桥接实体后降至43.5%，说明查询中的桥接实体是主要信息来源。"
+          },
+          "tags": [
+            "多跳检索",
+            "重排",
+            "参数共享",
+            "早退级联",
+            "RAG"
+          ],
+          "institutions": [
+            "DeepLethe",
+            "The Hong Kong University of Science and Technology (Guangzhou)",
+            "Shanghai Jiao Tong University",
+            "Tsinghua University",
+            "Beihang University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 19
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 15,
+          "prompt_tokens": 324471,
+          "completion_tokens": 8671,
+          "total_tokens": 333142,
+          "prompt_cache_hit_tokens": 212224,
+          "prompt_cache_miss_tokens": 112247,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "344.88"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "344.88"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 15,
+        "prompt_tokens": 324471,
+        "completion_tokens": 8671,
+        "total_tokens": 333142,
+        "prompt_cache_hit_tokens": 212224,
+        "prompt_cache_miss_tokens": 112247,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "344.88"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "344.88"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -8075,10 +8283,13 @@
     "2612.34300",
     "2612.35210",
     "2612.35836",
+    "2612.36112",
     "2612.36574",
+    "2612.37124",
     "2612.37739",
     "2612.37843",
     "2612.38114",
+    "2612.38694",
     "2612.39298",
     "2612.40698"
   ],
@@ -8110,6 +8321,7 @@
     "directedupstreamlearningsteeringauxiliarymodelsforfrozenrecommenders",
     "distinctsemanticidsforgenerativeretrievalviacollisionseparationwithstageawarequantizedresiduals",
     "dnaunlockingdepthscalinginctrmodels",
+    "doesreinforcementlearnedreasoningmakellmrerankersgeneraliseareproducibilitystudyofrankr1",
     "dorerankingweightsselectedoninteractionlogsrespectanaccuracybudgetevidencefromkuairec",
     "dualspecjointspectralinversionanddistillationforllmenhancedsequentialrecommendation",
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
@@ -8144,11 +8356,13 @@
     "learningsemanticandcoengagementawareembeddingforitemtoitemrecommendation",
     "learningtheplatformnotthelearnersequencingshortcutsintheofflineevaluationofeducationalrecommendersystemsandllmrankers",
     "limporeplacingreinforcementlearningwithfinetuningforgenerativerecommendation",
+    "linearindexerunderstandingandacceleratingdeepseeksparseattention",
     "lorentzprefixentailmentconesforhyperbolicgenerativeproductretrieval",
     "lostinthefunnelselectioninducedmiscalibrationinrankinganddecisionsystems",
     "lqreclatequantizationforsequentialrecommendation",
     "ltvgptagenerativeframeworkforanyhorizoncustomerlifetimevalueprediction",
     "madrecreliablemultiagentreasoningwithevidencegroundeddebateforrecommendation",
+    "magunifyingretrievalrerankingandsearchplanningthroughsharedparameters",
     "marstechnicalreport",
     "melodisimilarityidentitydecouplingforlightweightranking",
     "mleagentsautonomousmlengineeringinlargescalerecommendationsystems",
