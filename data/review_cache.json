@@ -6520,5 +6520,50 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 19
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.36112v1": {
+    "id": "2612.36112",
+    "title": "Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1",
+    "abstract": "Rank-R1 trains Setwise LLM rerankers with Group Relative Policy Optimization (GRPO) so that they reason before selecting the most relevant document. Its authors report that GRPO training matches supervised fine-tuning (SFT) in-domain with a fraction of the training data, and that it generalises better to reasoning-intensive retrieval, with a 14B model surpassing a GPT-4-based listwise reranker on BRIGHT. We replicate these experiments with the released code and checkpoints on a single 24 GB consumer GPU, examine sources of variation that the original study does not report (document order inside comparisons, code revisions, inference-server defaults, first-stage settings), and test whether the conclusions carry over to two benchmarks released after the original work: TEMPO (temporal reasoning) and RECOR (conversational reasoning). The GRPO-SFT comparisons behind both claims reproduce: in-domain, the released checkpoints are within .03 nDCG@10 of each other, and on BRIGHT the 14B GRPO model improves on SFT by .040 (reported: .038), although the original's own zero-shot results attribute only a third of this gap to RL training. Which of the two leads in-domain at 7B changes with the shuffle seed and between the two published versions of the paper; with 43 and 54 test queries, such differences remain unresolved even over ten seeds. On the new benchmarks, GRPO shows no advantage over SFT on temporal queries or on RECOR's new conversational domains; its advantage is confined to RECOR's BRIGHT-derived domains, where the SFT model falls below BM25 and often falls back to the first-shown document.",
+    "authors": [
+      "Anpu Li",
+      "Wenlan Wei",
+      "Wenhe Li"
+    ],
+    "published": "2026-12-22T01:48:42Z",
+    "url": "https://arxiv.org/abs/2612.36112v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36112v1",
+    "explanation": {
+      "problem": "想搞清楚用强化学习训练出的“先推理再选文档”重排器，是否真的比普通监督微调更泛化，还是只是原论文实验设置下的偶然结果。",
+      "method": "用作者发布的代码和检查点，在单张24GB显卡上重跑集合式重排（每次从20篇候选里选最相关的一篇，再用堆排序拼出前10）。系统改变文档打乱种子、代码版本、推理服务默认采样参数和首阶段BM25配置，观察结论是否稳定。再在时间推理和对话推理两个新基准上对比强化学习模型与监督微调模型，并统计生成token数、位置偏置和失败模式。",
+      "application": "电商推荐可借鉴其评测纪律：重排对比需多种子与置信区间、固定首阶段与采样配置、用答案标签分布诊断位置偏置，并在新场景上验证而非只看单一基准；此为推测。",
+      "caveat": "仅复现推理未复现训练，14B用FP8，新基准单种子且每域最多40条查询，RECOR分组为事后划分。"
+    },
+    "title_zh": "强化学习得到的推理能让LLM重排器泛化吗？Rank-R1的可复现性研究",
+    "summary": "该研究在单张24GB消费级GPU上复现Rank-R1的GRPO与SFT重排器对比，并检验文档顺序、代码版本、推理服务默认参数等未报告变量及TEMPO、RECOR两个新基准。结果显示域内GRPO与SFT差距在.03以内但7B胜负随shuffle种子翻转，BRIGHT上14B GRPO领先SFT .040（原文.038），但新基准上除RECOR的BRIGHT衍生域外无优势，且推理生成token数为SFT的16–24倍。",
+    "reason": "对做LLM重排的工程师有直接价值：揭示shuffle种子、推理服务默认参数、首阶段BM25参数等复现陷阱，并给出位置偏置诊断与多基准验证方法；但仅复现推理未复现训练，且新基准样本小、单种子。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "该页报告14B模型在BRIGHT上GRPO平均nDCG@10为.203、SFT为.163，差距+.040（95% CI [.030,.051]，p<.001），与原文+.038一致，但原文自身零样本结果显示仅约三分之一差距来自RL训练。"
+    },
+    "tags": [
+      "LLM重排",
+      "强化学习",
+      "可复现性",
+      "位置偏置",
+      "推理成本"
+    ],
+    "institutions": [
+      "Independent Researcher, United States"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 15
   }
 }
