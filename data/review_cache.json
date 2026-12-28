@@ -6615,5 +6615,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 12
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.38694v1": {
+    "id": "2612.38694",
+    "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+    "abstract": "DeepSeek's Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for $33.3\\%$ of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields Linear Indexer, a training-free method that folds the 64 weighted query heads exactly into one before the global scan, reducing 64 query-key dot products per key to one. The resulting linear score directly selects keys for attention; for higher retrieval recall, the original scorer can rerank an enlarged linear shortlist. Our analysis links the high recall to learned coupling between stable query-key signs and head weights, a pattern observed across domains, context lengths, checkpoints, and Indexer architectures. On V4-Flash, Linear Indexer maintains performance comparable to the original model on LongBench-v2 and RULER at context lengths up to 256K. At 256K on NVIDIA H20 GPUs, direct mode achieves a $10.4\\times$ indexer speedup and a $1.39\\times$ speedup in end-to-end prefill time to first token (TTFT). On DeepSeek-V3.2 at 128K, direct mode achieves a $1.73\\times$ TTFT speedup while retaining comparable quality and outperforming HISA and MISA in both quality and latency.",
+    "authors": [
+      "Wangyun Gu",
+      "Fangyun Zhou",
+      "Zhen Huang",
+      "Jintao Meng",
+      "Minwen Deng"
+    ],
+    "published": "2026-12-23T09:29:52Z",
+    "url": "https://arxiv.org/abs/2612.38694v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38694v1",
+    "explanation": {
+      "problem": "长上下文预填充时，稀疏注意力里负责挑候选token的打分器要对每个查询扫描全部可见键，代价随长度平方增长。",
+      "method": "先观察到去掉逐头ReLU后检索几乎不变，于是把64个带权查询头在扫描前精确合并成一个查询向量，每个候选键只需一次点积而非64次。直接模式取线性Top-K；精排模式先取更大的线性候选集，再用原64头ReLU打分器重排。短前缀时回退到原索引器。",
+      "application": "推测：电商长序列场景（如超长用户行为序列的稀疏注意力召回/精排）可借鉴“先线性粗筛、再原打分器精排”的两阶段思路，并检查自身打分器是否存在类似冗余。",
+      "caveat": "机制解释为事后分析，且仅在DeepSeek系模型上验证，未加速解码，Triton实现未充分优化。"
+    },
+    "title_zh": "线性索引器：理解并加速DeepSeek稀疏注意力",
+    "summary": "论文发现DeepSeek Lightning Indexer的逐头ReLU可去掉而基本保持检索，于是提出免训练的Linear Indexer：把64个加权查询头折叠成一个再做全局扫描，必要时用原打分器对扩大候选集重排。在V4-Flash 256K上索引器加速最高10.4倍、端到端TTFT加速1.39倍，LongBench-v2与RULER质量相当；V3.2 128K上TTFT加速1.73倍。",
+    "reason": "对长上下文稀疏注意力索引器有直接加速价值，但仅验证于DeepSeek系模型且不加速解码。",
+    "score": 67,
+    "rubric": {
+      "fit": 3,
+      "evidence": 4,
+      "action": 3
+    },
+    "primary_topic": "systems",
+    "evidence": {
+      "page": 9,
+      "finding": "在V4-Flash 256K上，Linear Indexer索引器加速6.0–10.4倍、端到端TTFT加速1.33–1.39倍；V3.2 128K上TTFT从69.49秒降至40.08秒（1.73倍），优于HISA和MISA，属线上服务实测而非离线仿真。"
+    },
+    "tags": [
+      "稀疏注意力",
+      "长上下文推理",
+      "索引器加速",
+      "免训练",
+      "预填充效率"
+    ],
+    "institutions": [
+      "Tencent",
+      "Tongji University",
+      "Shenzhen Institutes of Advanced Technology, CAS"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 36
   }
 }
