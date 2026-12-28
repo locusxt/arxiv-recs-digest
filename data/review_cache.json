@@ -6469,5 +6469,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 5
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.37124v1": {
+    "id": "2612.37124",
+    "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+    "abstract": "Agentic retrieval-augmented generation (RAG) often assigns retrieval, reranking, and search planning to separate models. We ask how far these stages can specialize through their inputs and computational depth while sharing one set of weights. In multi-hop search, the agent's current query often names the entity that connects a passage to the original question. On identical candidate sets from later hops in MuSiQue, a 12-layer reranker given both the question and the query outperforms a 32-layer reranker given the question alone (54.0% vs. 50.0% recall@10 on previously uncited evidence). Masking that entity drops the 12-layer score to 43.5%. A shallow filter lets us rescore just 20 of 100 passages at full depth, cutting reranking time by 26% at similar final recall. We test parameter sharing in MAG, which uses the first four layers of one 4B model for retrieval, twelve for filtering, and all 32 for rescoring and planning. MAG achieves 94.85% final recall@10 on MuSiQue. Training separate task adapters improves test recall by 0.7 percentage points but raises peak GPU memory from 13.7 to 20.9 GB when the adapters are merged for inference.",
+    "authors": [
+      "Dongxu Yang",
+      "Yuyu Luo",
+      "Youmin Chen",
+      "Ying Zhao",
+      "Xiaojian Liao"
+    ],
+    "published": "2026-12-22T14:09:55Z",
+    "url": "https://arxiv.org/abs/2612.37124v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37124v1",
+    "explanation": {
+      "problem": "多跳搜索中，重排器只看原始问题会丢掉中间实体，且检索、重排、规划各用独立模型成本高。",
+      "method": "用同一个4B模型：前4层做向量检索并与BM25融合，第12层对100个候选做浅层过滤，第32层只对前20个重排并规划下一轮查询；重排时同时读入原始问题、当前查询和记录已确认事实的关系链。所有阶段共享一个LoRA适配器联合训练，最后跨轮汇总证据并修补缺失跳。",
+      "application": "推测：电商多轮导购或复杂需求检索可借鉴“浅层粗筛+深层精排”的级联与把会话中已确认的约束（如品牌、型号）显式传给重排器；但需在自有数据上验证。",
+      "caveat": "仅在英文维基多跳问答（MuSiQue等）上评估，无电商数据、无线上A/B，且与SAG2的对比依赖其公开记录而非重跑。"
+    },
+    "title_zh": "MAG：通过共享参数统一检索、重排与搜索规划",
+    "summary": "MAG用同一个4B模型的不同层深分别承担检索（第4层）、过滤（第12层）与重排/规划（第32层），并让重排器读取智能体当前查询与关系链；在MuSiQue上最终recall@10达94.85%，与前沿API系统Agentic SAG2在recall@10上等价（差距在1.3点内），但recall@2与All@10显著更低。",
+    "reason": "对做多跳检索/重排的工程师有直接价值：证明浅层过滤+深层重排的级联可省26%重排时间，且共享权重比独立适配器省显存；但仅在英文维基多跳问答上验证，未涉及电商场景。",
+    "score": 67,
+    "rubric": {
+      "fit": 3,
+      "evidence": 4,
+      "action": 3
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 2,
+      "finding": "在MuSiQue开发集1320次后续跳搜索的相同候选上，12层重排器同时看问题与当前查询的recall@10为54.0%，高于只看问题的32层重排器50.0%，遮掉桥接实体后降至43.5%，说明查询中的桥接实体是主要信息来源。"
+    },
+    "tags": [
+      "多跳检索",
+      "重排",
+      "参数共享",
+      "早退级联",
+      "RAG"
+    ],
+    "institutions": [
+      "DeepLethe",
+      "The Hong Kong University of Science and Technology (Guangzhou)",
+      "Shanghai Jiao Tong University",
+      "Tsinghua University",
+      "Beihang University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 19
   }
 }
