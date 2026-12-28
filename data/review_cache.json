@@ -6565,5 +6565,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 15
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.36907v1": {
+    "id": "2612.36907",
+    "title": "HighwayRAG: Compiling Entity-Mediated Walks into a Passage Graph for Millisecond Multi-Hop Retrieval",
+    "abstract": "Multi-hop question answering (QA) requires large language models to combine evidence from multiple passages. Graph-based retrieval-augmented generation (GraphRAG) links passages through entities and retrieves evidence using graph algorithms such as Personalized PageRank (PPR). However, iterative PPR repeatedly updates passage and entity scores, increasing online retrieval cost. To identify which evidence benefits most from graph propagation, we compare coverage across retrieval methods: graph propagation provides greater gains for evidence whose retrieval depends on intermediate answers, while dense retrieval already covers most evidence for initial reasoning steps at low cost. These complementary strengths motivate dense passage seeding followed by efficient passage-to-passage propagation. We therefore propose HighwayRAG, which compiles entity-mediated PPR walks offline into weighted passage highways. Each highway aggregates multi-step walk contributions, allowing a small, fixed number of online passage-level propagation steps without updating intermediate entities. Finally, candidates from graph propagation, dense retrieval, and lexical retrieval are fused for complementary evidence coverage. Controlled experiments on MuSiQue show a 13.3-fold propagation-module speedup over original-graph PPR with nearly unchanged coverage. Across three multi-hop QA benchmarks, HighwayRAG achieves leading retrieval and answer quality while accelerating retrieval. This efficiency advantage persists on a larger corpus pooling passages from all three benchmarks, with over $550\\times$ faster retrieval than LinearRAG, the fastest competing graph-based baseline.",
+    "authors": [
+      "Shuning Tang",
+      "Wei Peng",
+      "Xu Liu",
+      "Tingsong Jiang",
+      "Yang Yang",
+      "Benrong Zhang",
+      "Peng Wu",
+      "Wen Yao"
+    ],
+    "published": "2026-12-22T12:23:01Z",
+    "url": "https://arxiv.org/abs/2612.36907v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36907v1",
+    "explanation": {
+      "problem": "多跳问答需要串联多篇证据，但图检索在线反复迭代传播太慢，如何在保留证据扩展能力的同时把延迟压到毫秒级。",
+      "method": "离线用命名实体识别和名词短语抽取构建段落-实体图，通过消去实体变量并截断展开，把实体介导的多步游走聚合成段落间的加权边。在线用稠密检索的段落作种子，在编译好的段落图上做固定步数传播，再与稠密、词法及可选实体路径的候选按来源计数融合排序。",
+      "application": "推测可借鉴到电商多跳检索：离线把商品-属性-类目图上的游走编译为商品间加权边，在线用召回结果作种子做一步传播扩展，再与多路召回融合。",
+      "caveat": "仅在三个Wikipedia多跳QA基准离线评测，无线上A/B，且小预算下Recall@5仍低于部分图基线。"
+    },
+    "title_zh": "HighwayRAG：将实体介导的游走编译为段落图以实现毫秒级多跳检索",
+    "summary": "该文提出HighwayRAG，离线将段落-实体图上的个性化PageRank游走编译为加权段落“高速公路”边，在线仅用稠密检索段落作种子做固定步数段落级传播，再与稠密、词法检索结果按来源计数融合。在MuSiQue、HotpotQA、2Wiki三个多跳QA基准及合并语料上，Recall@20平均达91.14%，传播模块较原图PPR提速13.3倍，合并语料上较LinearRAG快550倍以上，但证据仅限Wikipedia多跳QA离线评测。",
+    "reason": "离线编译图传播的思路可迁移到电商多跳检索/召回扩展，但仅在Wikipedia多跳QA离线验证，无线上A/B，且小预算下Recall@5仍落后部分基线。",
+    "score": 67,
+    "rubric": {
+      "fit": 3,
+      "evidence": 4,
+      "action": 3
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 6,
+      "finding": "受控实验显示，在MuSiQue上关闭实体级路径后，编译传播模块耗时从5.020ms降至0.378ms（13.3倍加速），Recall@20与Hop@20仅下降0.18和0.27个百分点，接近原图PPR收敛结果。"
+    },
+    "tags": [
+      "GraphRAG",
+      "多跳检索",
+      "个性化PageRank",
+      "离线索引编译",
+      "检索效率"
+    ],
+    "institutions": [
+      "Intelligent Game and Decision Laboratory"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 12
   }
 }
