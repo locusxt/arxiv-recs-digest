@@ -6843,5 +6843,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 24
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.42165v1": {
+    "id": "2612.42165",
+    "title": "Exposure-Aware Generative Creator Ranking",
+    "abstract": "LLM-based generative rankers can produce ordered creator identifiers from project descriptions, but standard next-token prediction provides little control over how exposure is allocated across creators with different levels of prior visibility. We propose \\textsc{REDS}, an exposure-aware distribution shaping framework for generative creator ranking. \\textsc{REDS} regularizes the project-local creator distribution using KL-based objectives over visibility-aware group and creator-level exposure targets. Experiments on two creator leaderboards show that \\textsc{REDS} improves ranking relevance, shifts exposure toward less visible but relevant creators, and reduces visibility concentration across creator groups and individual creators.",
+    "authors": [
+      "Niloufar Naeeni",
+      "Shayan Alipour",
+      "Mehdi Kargar",
+      "Morteza Zihayat"
+    ],
+    "published": "2026-12-25T14:12:58Z",
+    "url": "https://arxiv.org/abs/2612.42165v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.42165v1",
+    "explanation": {
+      "problem": "生成式排序模型按下一个token概率生成创作者序列，容易把曝光集中给本来就高可见度的创作者，而不是真正相关的创作者。",
+      "method": "把每个项目候选创作者在生成第一步的得分转成项目内曝光概率分布。按历史可见度把创作者分成低中高三组，用KL散度把组曝光拉向由相关性构造的目标分布，并可选地压低高可见度组。再对单个创作者构造按相关性加权、按历史可见度打折的目标分布做KL正则，与常规下一token预测损失联合训练。",
+      "application": "推测可用于电商生成式重排或创作者/商家排序：把历史曝光或销量作为可见度信号，在训练期对候选分布加组级与个体级正则，缓解马太效应；需自行验证与GMV、点击等业务指标的权衡。",
+      "caveat": "仅在两个Web3榜单上做离线评测，无线上A/B或仿真，可见度信号与分组均为静态预设。"
+    },
+    "title_zh": "曝光感知的生成式创作者排序",
+    "summary": "提出REDS，在生成式排序训练中对首个创作者token的项目内分布施加组级与创作者级KL正则，使曝光向低可见度但相关的创作者倾斜。在Kaito与GiveRep两个Web3创作者榜单上，SUPPGROUP+CREATOR在多个Llama模型上同时提升NDCG@10并降低高可见度组曝光与组内基尼系数。",
+    "reason": "可借鉴其训练期分布正则思路，但仅离线榜单实验、无线上A/B，且依赖静态可见度分组。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 4,
+      "finding": "离线对比显示SUPPGROUP+CREATOR在Kaito与GiveRep的Llama 1B/3B/8B上均提升NDCG@10（如Kaito Llama 1B由0.3283升至0.4199），同时降低高可见度组曝光与高组基尼系数，但仅为离线榜单评测。"
+    },
+    "tags": [
+      "生成式排序",
+      "曝光公平",
+      "LLM4Rec",
+      "分布正则",
+      "创作者推荐"
+    ],
+    "institutions": [
+      "Toronto Metropolitan University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 10
   }
 }
