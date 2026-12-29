@@ -6707,5 +6707,88 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 5
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.41739v1": {
+    "id": "2612.41739",
+    "title": "AMScale-D Technical Report",
+    "abstract": "In this paper, we propose Advertising Model Scaling for Knowledge Distillation (AMScale-D), a comprehensive teacher-student distillation architecture that explores how to obtain stronger recommendation capability within practical serving constraints. We investigate three complementary scaling strategies to construct three distinct teachers. Specifically, we first explore model scaling in parameters, data, and features while keeping the architecture and training paradigm of the online-serving model unchanged, resulting in In-Domain Teacher. To alleviate label sparsity, we then incorporate data from multiple scenarios and investigate scenario scaling, resulting in Streaming LFM Teacher. To better capture users' long-term preferences, we replace the conventional streaming training paradigm with multi-epoch training, yielding Stationary LFM Teacher. We then develop a practical knowledge distillation framework that decouples teacher and student training and introduces multi-teacher auxiliary towers to ensure robust knowledge transfer. To further mitigate potential biases in teacher supervision, we incorporate a teacher debiasing module to calibrate teacher logits and introduce the adaptive Jensen-Shannon divergence (A-JSD) to improve the distillation objective. Finally, to facilitate more comprehensive knowledge transfer from teachers, we further introduce hidden-state distillation to exploit teachers' intermediate representations beyond logits-level supervision. Online AB tests across five advertising scenarios demonstrate consistent GMV improvements ranging from 0.6% to 4.3%. Furthermore, progressively incorporating multi-teacher supervision, teacher debiasing, A-JSD, and hidden-state distillation increases the knowledge transfer rate from 37% to 73%, while improving the Student's AUC gain from 0.344 percentage points (pp) to 0.745 pp.",
+    "authors": [
+      "Jiahua Luo",
+      "Liangbo Ning",
+      "Jushuo Chen",
+      "Shuo Yang",
+      "Lingyu Wu",
+      "Feng Zhang",
+      "Bo Fu",
+      "Anduin Jiang",
+      "Shijie Quan",
+      "Yafei Wang",
+      "Linghan Zhang",
+      "Jieying Lin",
+      "Zhiyan Xiao",
+      "Tong Yu",
+      "Shudong Huang",
+      "Jie Jiang",
+      "Jiangwei Zeng",
+      "Ao Sun",
+      "Wenhao Zhang",
+      "Ze'en Xu",
+      "Zijin Yang",
+      "Henghuan Wang",
+      "Zhenzhen Chai",
+      "Yunbin Tu",
+      "Chuntao Hu",
+      "Jinming Wang",
+      "Biao Li",
+      "Zhen Zhang",
+      "Wenlin Dong",
+      "Fuhuai Liang",
+      "Anan Liu",
+      "Zhaoren Wu",
+      "Tingyu Jiang",
+      "Lifeng Wang",
+      "Chengguo Yin",
+      "Zhangbin Zhu",
+      "Lei Xiao",
+      "Haijie Gu",
+      "Wenqi Fan",
+      "Xiangyu Zhao",
+      "Xiuqiang He"
+    ],
+    "published": "2026-12-25T04:09:07Z",
+    "url": "https://arxiv.org/abs/2612.41739v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.41739v1",
+    "explanation": {
+      "problem": "在线推荐模型受延迟和成本限制不能直接放大，如何把大模型学到的知识有效迁移给小模型。",
+      "method": "先构造三个互补教师：同场景放大参数的域内教师、跨多场景流式训练的教师、以及全局打乱多轮训练并去掉细粒度ID的稳态教师。教师输出和量化隐状态离线缓存，学生训练时读取；每个教师配独立辅助塔吸收监督，服务塔只用真实标签。再用去偏塔校准教师预测并按任务门控融合，用结合标签的自适应散度做logit蒸馏，并用专家路由对齐隐状态加批内对比损失。",
+      "application": "推测：电商精排可复用该解耦蒸馏架构，用离线大模型缓存logits和隐状态训练轻量在线模型，并以辅助塔隔离教师偏差。",
+      "caveat": "线上A/B只验证整体框架的GMV收益，各蒸馏模块的增益仅来自Moments单场景离线消融，且依赖腾讯内部多场景数据与缓存系统。"
+    },
+    "title_zh": "AMScale-D 技术报告",
+    "summary": "该报告提出 AMScale-D 多教师蒸馏框架：用域内放大教师、跨场景流式教师和全局打乱多轮训练的稳态教师，通过辅助塔、教师去偏、自适应JSD和隐状态蒸馏把知识迁移到轻量在线模型。腾讯广告五个场景的用户级A/B测试GMV提升0.6%–4.3%，Moments离线AUC迁移率从37%升至73%。",
+    "reason": "多教师蒸馏、教师去偏与隐状态对齐的完整工程方案可直接迁移到精排价值建模，但线上收益未逐模块单独验证，且依赖腾讯内部多场景数据与缓存基础设施。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "training",
+    "evidence": {
+      "page": 31,
+      "finding": "五个腾讯广告pCVR场景的用户级A/B测试（20%流量）均获正向GMV提升，范围+0.6%至+4.3%，但未对单个蒸馏模块做线上单独验证。"
+    },
+    "tags": [
+      "知识蒸馏",
+      "多教师蒸馏",
+      "推荐模型缩放",
+      "隐状态蒸馏",
+      "工业广告推荐"
+    ],
+    "institutions": [
+      "原文未说明"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 38
   }
 }
