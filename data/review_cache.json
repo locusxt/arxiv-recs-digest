@@ -6790,5 +6790,58 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 38
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.42006v1": {
+    "id": "2612.42006",
+    "title": "Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems",
+    "abstract": "Large language models (LLMs) have shown remarkable potential in recommendation through explicit reasoning over user behaviors. Meanwhile, accurately capturing the evolution of user interests remains challenging, as heterogeneous interactions may obscure stage-specific preferences, and evidence supporting individual interest states does not necessarily justify their transitions. To address these issues, we propose a noise-tolerant interest-chain distillation framework for LLM-based recommendation systems. Specifically, a Heterogeneous Evidence Profiling method is developed to organize interaction histories into temporal stages by jointly considering temporal, semantic, and feedback cues. Furthermore, a Noise-tolerant Interest-Chain Distillation method is proposed to decouple stage-specific interest inference from inter-stage evolution reasoning, while employing recommendation-guided assessment and uncertainty-aware local refinement to obtain reliable interest chains. Moreover, a Lightweight Interest-Chain Reasoning module is designed to distill the teacher LLM's reasoning capabilities into compact state and edge generators, enabling efficient interest-chain generation without repeated teacher reasoning. Extensive experiments and further analyses on MovieLens-1M and Amazon-Book demonstrate consistent improvements over existing competitive baselines.",
+    "authors": [
+      "Jing Gao",
+      "Zhi Cai",
+      "Ji-ao Zhang",
+      "Fangyuan Luo",
+      "Heng Deng",
+      "Fuzhen Li",
+      "Zhixiang Yang",
+      "Youru Li"
+    ],
+    "published": "2026-12-25T09:52:52Z",
+    "url": "https://arxiv.org/abs/2612.42006v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.42006v1",
+    "explanation": {
+      "problem": "用户历史里时间、语义和反馈信号互相矛盾，直接让大模型总结兴趣容易把证据归错、编出不存在的兴趣变化。",
+      "method": "先用时间间隔、语义差异和正负反馈变化给历史打分，自适应切成若干阶段并打包每段证据；教师大模型分阶段独立生成兴趣状态，再依据相邻两段证据单独推断演化边；用推荐判断器核对链能否预测训练标签，失败时按生成不确定性有限次替换边或状态；通过的链蒸馏成轻量状态生成器和边生成器，冻结后供下游推荐使用。",
+      "application": "推测可借鉴到电商精排：把用户行为按时间/类目/正负反馈切段，用大模型生成兴趣状态与演化描述，经点击标签筛选后蒸馏成小模型特征供精排或生成式重排使用。",
+      "caveat": "仅MovieLens-1M与Amazon-Book两个离线数据集，无线上A/B，且Book上UAUC低于ThinkRec，收益依赖证据异质性分组。"
+    },
+    "title_zh": "面向LLM推荐系统的异构证据噪声容忍兴趣链蒸馏",
+    "summary": "提出NICD框架：用时间、语义、反馈三信号自适应切分用户历史，由72B教师LLM分阶段生成兴趣状态与跨阶段演化边，经推荐引导评估与不确定性局部修复筛选后蒸馏到轻量生成器。在MovieLens-1M与Amazon-Book上多数指标优于ThinkRec等基线，但UAUC在Book上不及ThinkRec，且全部为离线评估。",
+    "reason": "对LLM4Rec精排/重排有直接借鉴：证据切分+教师链筛选+蒸馏到小模型可迁移，但仅离线两数据集、无线上A/B，且Book上UAUC未胜出。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 12,
+      "finding": "离线对比实验：NICD在ML-1M的UAUC/NDCG@5和Book的AUC/NDCG@5/MAP@5上最优，但Book的UAUC（0.5623）低于ThinkRec（0.5813），ML-1M的AUC也略低于ThinkRec。"
+    },
+    "tags": [
+      "LLM4Rec",
+      "兴趣演化",
+      "知识蒸馏",
+      "用户行为切分",
+      "序列推荐"
+    ],
+    "institutions": [
+      "北京工业大学计算机学院",
+      "北京工业大学信息科学技术学院",
+      "阿里巴巴集团 HUJING Digital Media & Entertainment",
+      "蚂蚁集团"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 24
   }
 }
