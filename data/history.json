@@ -8173,6 +8173,241 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2026-12-30",
+      "candidates": 265,
+      "papers": [
+        {
+          "id": "2612.41739",
+          "title": "AMScale-D Technical Report",
+          "abstract": "In this paper, we propose Advertising Model Scaling for Knowledge Distillation (AMScale-D), a comprehensive teacher-student distillation architecture that explores how to obtain stronger recommendation capability within practical serving constraints. We investigate three complementary scaling strategies to construct three distinct teachers. Specifically, we first explore model scaling in parameters, data, and features while keeping the architecture and training paradigm of the online-serving model unchanged, resulting in In-Domain Teacher. To alleviate label sparsity, we then incorporate data from multiple scenarios and investigate scenario scaling, resulting in Streaming LFM Teacher. To better capture users' long-term preferences, we replace the conventional streaming training paradigm with multi-epoch training, yielding Stationary LFM Teacher. We then develop a practical knowledge distillation framework that decouples teacher and student training and introduces multi-teacher auxiliary towers to ensure robust knowledge transfer. To further mitigate potential biases in teacher supervision, we incorporate a teacher debiasing module to calibrate teacher logits and introduce the adaptive Jensen-Shannon divergence (A-JSD) to improve the distillation objective. Finally, to facilitate more comprehensive knowledge transfer from teachers, we further introduce hidden-state distillation to exploit teachers' intermediate representations beyond logits-level supervision. Online AB tests across five advertising scenarios demonstrate consistent GMV improvements ranging from 0.6% to 4.3%. Furthermore, progressively incorporating multi-teacher supervision, teacher debiasing, A-JSD, and hidden-state distillation increases the knowledge transfer rate from 37% to 73%, while improving the Student's AUC gain from 0.344 percentage points (pp) to 0.745 pp.",
+          "authors": [
+            "Jiahua Luo",
+            "Liangbo Ning",
+            "Jushuo Chen",
+            "Shuo Yang",
+            "Lingyu Wu",
+            "Feng Zhang",
+            "Bo Fu",
+            "Anduin Jiang",
+            "Shijie Quan",
+            "Yafei Wang",
+            "Linghan Zhang",
+            "Jieying Lin",
+            "Zhiyan Xiao",
+            "Tong Yu",
+            "Shudong Huang",
+            "Jie Jiang",
+            "Jiangwei Zeng",
+            "Ao Sun",
+            "Wenhao Zhang",
+            "Ze'en Xu",
+            "Zijin Yang",
+            "Henghuan Wang",
+            "Zhenzhen Chai",
+            "Yunbin Tu",
+            "Chuntao Hu",
+            "Jinming Wang",
+            "Biao Li",
+            "Zhen Zhang",
+            "Wenlin Dong",
+            "Fuhuai Liang",
+            "Anan Liu",
+            "Zhaoren Wu",
+            "Tingyu Jiang",
+            "Lifeng Wang",
+            "Chengguo Yin",
+            "Zhangbin Zhu",
+            "Lei Xiao",
+            "Haijie Gu",
+            "Wenqi Fan",
+            "Xiangyu Zhao",
+            "Xiuqiang He"
+          ],
+          "published": "2026-12-25T04:09:07Z",
+          "url": "https://arxiv.org/abs/2612.41739v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.41739v1",
+          "explanation": {
+            "problem": "在线推荐模型受延迟和成本限制不能直接放大，如何把大模型学到的知识有效迁移给小模型。",
+            "method": "先构造三个互补教师：同场景放大参数的域内教师、跨多场景流式训练的教师、以及全局打乱多轮训练并去掉细粒度ID的稳态教师。教师输出和量化隐状态离线缓存，学生训练时读取；每个教师配独立辅助塔吸收监督，服务塔只用真实标签。再用去偏塔校准教师预测并按任务门控融合，用结合标签的自适应散度做logit蒸馏，并用专家路由对齐隐状态加批内对比损失。",
+            "application": "推测：电商精排可复用该解耦蒸馏架构，用离线大模型缓存logits和隐状态训练轻量在线模型，并以辅助塔隔离教师偏差。",
+            "caveat": "线上A/B只验证整体框架的GMV收益，各蒸馏模块的增益仅来自Moments单场景离线消融，且依赖腾讯内部多场景数据与缓存系统。"
+          },
+          "title_zh": "AMScale-D 技术报告",
+          "summary": "该报告提出 AMScale-D 多教师蒸馏框架：用域内放大教师、跨场景流式教师和全局打乱多轮训练的稳态教师，通过辅助塔、教师去偏、自适应JSD和隐状态蒸馏把知识迁移到轻量在线模型。腾讯广告五个场景的用户级A/B测试GMV提升0.6%–4.3%，Moments离线AUC迁移率从37%升至73%。",
+          "reason": "多教师蒸馏、教师去偏与隐状态对齐的完整工程方案可直接迁移到精排价值建模，但线上收益未逐模块单独验证，且依赖腾讯内部多场景数据与缓存基础设施。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "training",
+          "evidence": {
+            "page": 31,
+            "finding": "五个腾讯广告pCVR场景的用户级A/B测试（20%流量）均获正向GMV提升，范围+0.6%至+4.3%，但未对单个蒸馏模块做线上单独验证。"
+          },
+          "tags": [
+            "知识蒸馏",
+            "多教师蒸馏",
+            "推荐模型缩放",
+            "隐状态蒸馏",
+            "工业广告推荐"
+          ],
+          "institutions": [
+            "原文未说明"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 38
+        },
+        {
+          "id": "2612.42339",
+          "title": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation",
+          "abstract": "Generative recommenders replace flat million-scale item embedding tables with compact $L$-token Semantic IDs (SIDs) from residual quantization of pretrained content embeddings. Existing offline evaluations share a structural flaw: the SID tokenizer is fit on the full multi-year item catalog before leave-last-one-out splitting, leaking future item distributions and hiding longitudinal codebook drift. We introduce DriftSID-Bench, an open-source, strictly causal 12-window benchmark of 396,166 chronological interactions across 22,993 users and 12,259 items in three permissively licensed domains (fashion, media, knowledge), where 57.3% of items arrive after the $T_4$ tokenizer freeze, yielding 83,304 Day-0 cold-start events. Evaluating four tokenizers and six sequential recommenders across three seeds yields four findings. First, scale-aware orthogonal projection (SRQ-VAE) reduces inter-level residual coupling $|\\cos(e_l, r_{l+1})|$ by $1.9\\times$ to $6.7\\times$ vs. Euclidean RQ-VAE and achieves the lowest out-of-distribution collision rate in all domains. Second, continuous dense retrieval (Dense-SASRec) beats discrete SID models on zero-shot Day-0 cold recall by $1.9\\times$ to $6.7\\times$ as leaf collisions bury cold items behind warm incumbents, whereas discrete prefix-decoded SIDs sharpen Head-Repeat memorization by up to $2.1\\times$ in compact parameter footprints. Third, parallel Multi-Token Prediction with joint listwise ranking loss (MTP-Rank) cuts single-query GPU P99 decode latency by $1.3\\times$ to $2.3\\times$ over 3-step Trie Beam Search while leading discrete SID models on Day-0 cold recall. Fourth, refitting a codebook at $T_8$ mutates over 99% of historical tuples and collapses frozen-recommender accuracy by 34% to 92%, whereas retraining recommender weights over a frozen SRQ-VAE codebook recovers up to 97% of a full joint re-index.",
+          "authors": [
+            "Rishabh Misra"
+          ],
+          "published": "2026-12-25T19:00:54Z",
+          "url": "https://arxiv.org/abs/2612.42339v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.42339v1",
+          "explanation": {
+            "problem": "现有生成式推荐离线评测在切分前用全量目录训练语义ID分词器，泄漏未来物品分布，掩盖了码本随目录演化而漂移的问题。",
+            "method": "按时间戳把三个领域数据切成12个窗口，只用前4个窗口拟合分词器、标准化统计和序列模型，之后窗口严格按过去历史评估。比较四种语义ID分词器与六种序列推荐模型，按头部重复、近期热品、Day-0冷启动分层统计召回与排序指标，并测量GPU解码延迟和T8重拟合码本后的精度变化。",
+            "application": "推测：电商可用类似因果窗口切分评估语义ID分词器在商品上新下的稳定性，把Day-0冷启动召回与头部重复指标分开监控，并在码本更新时同步重训下游模型。",
+            "caveat": "实验为离线基准与单GPU延迟测量，目录规模仅1.5K至5.5K物品，无线上A/B或真实流量验证。"
+          },
+          "title_zh": "DriftSID-Bench：衡量生成式推荐中的语义ID码本漂移、头部与冷启动权衡及服务物理特性",
+          "summary": "论文构建了严格因果的12窗口基准，在时尚、媒体、知识三个领域比较四种语义ID分词器与六种序列推荐架构，发现尺度感知正交投影（SRQ-VAE）降低层间残差耦合与碰撞率，连续稠密检索在Day-0冷启动召回上领先离散语义ID模型1.9至6.7倍，而T8重拟合码本会使冻结模型精度崩塌34%至92%。",
+          "reason": "对做生成式重排与语义ID的工程师有直接价值：量化了码本漂移、冷启动与解码延迟的权衡，但实验限于中小规模目录与单GPU，未验证线上A/B。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 4,
+            "finding": "表3显示T8重拟合码本而冻结T4模型（R8/F4）使下游NDCG@10崩塌，而冻结码本重训模型（F4/T8）可恢复大部分联合重索引收益，属离线对照实验。"
+          },
+          "tags": [
+            "语义ID",
+            "生成式推荐",
+            "冷启动",
+            "码本漂移",
+            "离线评测"
+          ],
+          "institutions": [
+            "原文未说明"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 5
+        },
+        {
+          "id": "2612.42165",
+          "title": "Exposure-Aware Generative Creator Ranking",
+          "abstract": "LLM-based generative rankers can produce ordered creator identifiers from project descriptions, but standard next-token prediction provides little control over how exposure is allocated across creators with different levels of prior visibility. We propose \\textsc{REDS}, an exposure-aware distribution shaping framework for generative creator ranking. \\textsc{REDS} regularizes the project-local creator distribution using KL-based objectives over visibility-aware group and creator-level exposure targets. Experiments on two creator leaderboards show that \\textsc{REDS} improves ranking relevance, shifts exposure toward less visible but relevant creators, and reduces visibility concentration across creator groups and individual creators.",
+          "authors": [
+            "Niloufar Naeeni",
+            "Shayan Alipour",
+            "Mehdi Kargar",
+            "Morteza Zihayat"
+          ],
+          "published": "2026-12-25T14:12:58Z",
+          "url": "https://arxiv.org/abs/2612.42165v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.42165v1",
+          "explanation": {
+            "problem": "生成式排序模型按下一个token概率生成创作者序列，容易把曝光集中给本来就高可见度的创作者，而不是真正相关的创作者。",
+            "method": "把每个项目候选创作者在生成第一步的得分转成项目内曝光概率分布。按历史可见度把创作者分成低中高三组，用KL散度把组曝光拉向由相关性构造的目标分布，并可选地压低高可见度组。再对单个创作者构造按相关性加权、按历史可见度打折的目标分布做KL正则，与常规下一token预测损失联合训练。",
+            "application": "推测可用于电商生成式重排或创作者/商家排序：把历史曝光或销量作为可见度信号，在训练期对候选分布加组级与个体级正则，缓解马太效应；需自行验证与GMV、点击等业务指标的权衡。",
+            "caveat": "仅在两个Web3榜单上做离线评测，无线上A/B或仿真，可见度信号与分组均为静态预设。"
+          },
+          "title_zh": "曝光感知的生成式创作者排序",
+          "summary": "提出REDS，在生成式排序训练中对首个创作者token的项目内分布施加组级与创作者级KL正则，使曝光向低可见度但相关的创作者倾斜。在Kaito与GiveRep两个Web3创作者榜单上，SUPPGROUP+CREATOR在多个Llama模型上同时提升NDCG@10并降低高可见度组曝光与组内基尼系数。",
+          "reason": "可借鉴其训练期分布正则思路，但仅离线榜单实验、无线上A/B，且依赖静态可见度分组。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 4,
+            "finding": "离线对比显示SUPPGROUP+CREATOR在Kaito与GiveRep的Llama 1B/3B/8B上均提升NDCG@10（如Kaito Llama 1B由0.3283升至0.4199），同时降低高可见度组曝光与高组基尼系数，但仅为离线榜单评测。"
+          },
+          "tags": [
+            "生成式排序",
+            "曝光公平",
+            "LLM4Rec",
+            "分布正则",
+            "创作者推荐"
+          ],
+          "institutions": [
+            "Toronto Metropolitan University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 10
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 15,
+          "prompt_tokens": 279010,
+          "completion_tokens": 8773,
+          "total_tokens": 287783,
+          "prompt_cache_hit_tokens": 126976,
+          "prompt_cache_miss_tokens": 152034,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "343.56"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "343.56"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 15,
+        "prompt_tokens": 279010,
+        "completion_tokens": 8773,
+        "total_tokens": 287783,
+        "prompt_cache_hit_tokens": 126976,
+        "prompt_cache_miss_tokens": 152034,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "343.56"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "343.56"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -8291,9 +8526,13 @@
     "2612.38114",
     "2612.38694",
     "2612.39298",
-    "2612.40698"
+    "2612.40698",
+    "2612.41739",
+    "2612.42165",
+    "2612.42339"
   ],
   "recommended_titles": [
+    "amscaledtechnicalreport",
     "approximatereverseindexingforephemeralcontentretrieval",
     "bandrankintervalanchoredlistmleforthresholdtransferablepointwisereranking",
     "basepreservingboundarycalibrationforllmenhancedsequentialrecommendation",
@@ -8323,10 +8562,12 @@
     "dnaunlockingdepthscalinginctrmodels",
     "doesreinforcementlearnedreasoningmakellmrerankersgeneraliseareproducibilitystudyofrankr1",
     "dorerankingweightsselectedoninteractionlogsrespectanaccuracybudgetevidencefromkuairec",
+    "driftsidbenchmeasuringsemanticidcodebookdriftheadvscoldtradeoffsandservingphysicsingenerativerecommendation",
     "dualspecjointspectralinversionanddistillationforllmenhancedsequentialrecommendation",
     "duoformerparallelsharedandtaskspecificmodelingforindustrialmultitaskrecommendation",
     "efficientbusinesscontrollableautoregressivererankingforindustrialrecommendation",
     "evaluatingandimprovingsearchrelevanceintwosidedmarketplaceswithhumanalignedmultimodalllms",
+    "exposureawaregenerativecreatorranking",
     "fastcheapandfaithfularegionalsandboxforautonomousrecsysresearch",
     "figenfinegrainedgenerationforinteractionenhancedprerankinginshortvideosearch",
     "fillintheblanksefficientclozebaseduserprofilingforpersonalizedrecommendation",
