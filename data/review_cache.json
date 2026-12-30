@@ -6938,5 +6938,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 22
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.42157v1": {
+    "id": "2612.42157",
+    "title": "Who Gets Seen? Creator Visibility from Ranking to Generation",
+    "abstract": "Generative search increasingly shapes online visibility by deciding not only which sources are retrieved and ranked, but also which of them are ultimately selected and presented in generated responses. We study this problem in creator search, where prior attention is accumulated at the creator level while relevance varies across queries. This creates a visibility challenge: highly prominent creators may also be highly relevant, so exposure cannot be controlled by treating prominence itself as undesirable. We introduce Exposure-Aware Ranking (EAR), a pairwise learning framework that incorporates prior attention relative to query-specific ranking prominence while preserving relevance as the primary ranking signal. We then study how the resulting visibility patterns propagate through downstream generation. Our findings show that ranking-stage exposure can be controlled without necessarily sacrificing relevance, but generation remains an independent visibility-allocation stage that can reshape upstream effects. Creator visibility in generative search should therefore be evaluated across the full ranking--generation pipeline rather than from ranking alone.",
+    "authors": [
+      "Niloufar Naeeni",
+      "Shayan Alipour",
+      "Mehdi Kargar",
+      "Morteza Zihayat"
+    ],
+    "published": "2026-12-25T14:05:05Z",
+    "url": "https://arxiv.org/abs/2612.42157v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.42157v1",
+    "explanation": {
+      "problem": "生成式搜索里，历史热度高的创作者容易反复被选中，但热度高不等于当前查询更相关，需要在不牺牲相关性的前提下控制曝光。",
+      "method": "输入是项目查询、创作者档案、项目排行榜给出的分级相关标签，以及创作者跨查询累积的历史关注度。训练时把历史关注度与当前查询下的排序显著度相乘得到曝光信号，只在成对比较中提高低相关高关注候选所需的相关性间隔，推理时仍按原打分排序。随后把排序结果作为上下文交给大模型生成，比较生成前后的相关性与曝光变化。",
+      "application": "推测可用于电商推荐中把商家历史销量/曝光与当前请求相关性解耦，在精排损失里对高曝光低相关商家施加间隔约束，并在生成式重排或LLM摘要场景下评估曝光是否被下游改写。",
+      "caveat": "仅两个创作者数据集、三种生成模型的离线实验，作者明确说明关联不能解释为因果，且无线上A/B。"
+    },
+    "title_zh": "谁被看见？从排序到生成的创作者可见性",
+    "summary": "提出曝光感知排序（EAR），在成对排序损失中按创作者历史关注度与当前查询排序显著度调整低相关候选的间隔，并在两个创作者数据集、三种重排骨干与三种生成模型上追踪排序到生成的可见性传播。结果显示EAR在多数配置下同时提升nDCG并降低高关注度创作者的曝光，但生成阶段会独立重塑可见性，且分析仅为关联而非因果。",
+    "reason": "可借鉴其把历史热度与查询相关度解耦的成对损失设计及排序—生成全链路评估思路，但仅限两个创作者数据集、无线上A/B且为关联分析。",
+    "score": 60,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 3
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "离线重排实验中，EAR在Kaito上三种重排骨干均同时提升nDCG并降低Exp/DExp，BGE-base上nDCG@5达0.5697，高于最强基线0.4032；但GiveRep上ELECTRA-base在k=10时Boratto-reg的nDCG更高，说明收益依赖配置。"
+    },
+    "tags": [
+      "曝光公平",
+      "学习排序",
+      "生成式搜索",
+      "LLM重排",
+      "创作者可见性"
+    ],
+    "institutions": [
+      "Toronto Metropolitan University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 10
   }
 }
