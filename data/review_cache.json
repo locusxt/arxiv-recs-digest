@@ -6889,5 +6889,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.43339v1": {
+    "id": "2612.43339",
+    "title": "Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach",
+    "abstract": "Post-training adaptation has become the central paradigm for leveraging large language models (LLMs) in recommendation. While recent preference optimization methods, such as Direct Preference Optimization (DPO), enhance pairwise preference discrimination, they remain vulnerable to reward hacking: models exploit imperfections in reward signals, leading to inflated training metrics without genuine recommendation gains. We analyze this issue from a gradient perspective and formalize the concept of the $\\varepsilon$-insensitive region, where pairwise updates exert little influence on the ordering between positives and unsampled negatives. Under the Bradley-Terry model, we further show that these regions can occupy a substantial fraction of the preference space, inevitably leading to misaligned rankings. To address this issue, we propose Simulated Preference Optimization for Reward-hacking mitigation using Pseudo-negatives (SIRIUS). Our framework introduces pseudo-negative samples to enrich contrastive signals and reduce the prevalence of $\\varepsilon$-insensitive regions. Extensive experiments on three public benchmarks show that SIRIUS consistently improves ranking quality and effectively mitigates reward hacking, providing both theoretical and practical insights for advancing LLM-based recommendation. Our code is available at https://github.com/heyucchen/sirius",
+    "authors": [
+      "Heyu Chen",
+      "Junkang Wu",
+      "Guoqing Hu",
+      "Kexin Huang",
+      "Xiang Wang",
+      "Jiancan Wu"
+    ],
+    "published": "2026-12-27T07:54:46Z",
+    "url": "https://arxiv.org/abs/2612.43339v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.43339v1",
+    "explanation": {
+      "problem": "偏好优化训练时，模型只学会把正例和少量采样负例拉开，大量未采样负例的排序几乎不变，训练指标涨了但推荐质量没涨。",
+      "method": "先证明成对偏好模型必然存在梯度几乎为零的“不敏感区域”，采样负例的更新传不到未采样负例。再构造一个虚拟的伪负例作为锚点，其奖励被设定为高于所有未采样负例，使正例与伪负例的对比持续产生有效梯度。对DPO用依赖参考模型的输入相关锚点，对SimPO用固定锚点0，把伪负例加入原有偏好损失一起训练。",
+      "application": "推测可迁移到电商生成式重排的偏好对齐训练：在DPO/SimPO类损失中加入虚拟锚点负例，缓解只优化采样负例导致的排序不改善；需在自有候选集上验证。",
+      "caveat": "全部证据来自三个公开数据集的离线评估（20个候选、HR@1为主），无线上A/B，且伪负例奖励构造依赖具体偏好模型形式。"
+    },
+    "title_zh": "缓解基于LLM的推荐中的奖励黑客：一种偏好优化方法",
+    "summary": "论文从梯度角度形式化偏好优化中的ε-不敏感区域，指出采样负例的更新无法传播到未采样负例，导致训练奖励边际膨胀而排序不改善；提出SIRIUS，用伪负例作为虚拟锚点补充对比信号。在LastFM、Goodreads、Steam三个公开数据集上，SIRIUS使SimPO w/o LN的HR@1分别提升至0.7315、0.7857、0.8550，并延缓奖励黑客出现，但均为离线评估。",
+    "reason": "对LLM4Rec偏好对齐训练有直接价值：给出可实现的伪负例锚点构造与离线HR@1提升证据，但仅限离线小候选集评估，无线上A/B。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 8,
+      "finding": "离线对比实验显示，在LLaMA-2-7B骨干上，SimPO w/o LN + SIRIUS在三个数据集的HR@1分别为0.7315、0.7857、0.8550，均高于DPO、SimPO、S-DPO等基线，但仅为离线评估。"
+    },
+    "tags": [
+      "LLM4Rec",
+      "偏好优化",
+      "奖励黑客",
+      "负采样",
+      "生成式重排"
+    ],
+    "institutions": [
+      "University of Science and Technology of China",
+      "Shanghai Key Laboratory of Data Science"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 22
   }
 }
