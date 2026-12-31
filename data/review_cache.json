@@ -7231,5 +7231,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 5
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.45122v1": {
+    "id": "2612.45122",
+    "title": "Guaranteed Adaptive-K in Recommendations",
+    "abstract": "Recommender systems (RS) are crucial in offering personalized suggestions tailored to user preferences. While conventionally, Top-K recommendation approach is widely adopted to constitute a recommendation list, its reliance on fixed recommendation sizes overlooks the diverse needs of users, leading to some relevant items not being recommended or vice versa. While recent work has made progress, they determine K by searching over all possible recommendation sizes for each user during inference. In real-world scenarios, with large datasets and numerous users with diverse and extensive preferences, this process becomes computationally impractical. Moreover, there is no theoretical guarantee of improved performance with the personalized K. In this paper, we propose a novel framework, K-Adapt, which determines dynamic K-prediction set size for each user efficiently and effectively. Specifically, it reformulates per-user adaptive Top-K recommendation as a utility-based risk control problem, where a calibrated threshold based on current user utility metrics determines the prediction sets. A lightweight greedy optimization algorithm efficiently learns this threshold to generate dynamic recommendations. Theoretical analysis is provided by establishing upper bounds on expected risk as well as near-optimality and stability of learned threshold. Extensive experiments on multiple datasets demonstrate that K-Adapt framework outperforms baseline methods in both performance and time efficiency, offering a guaranteed solution to fixed Top-K challenges.",
+    "authors": [
+      "Nitin Bisht",
+      "Linjiang Guo",
+      "Guandong Xu"
+    ],
+    "published": "2026-12-28T16:38:54Z",
+    "url": "https://arxiv.org/abs/2612.45122v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45122v1",
+    "explanation": {
+      "problem": "固定Top-K对每个用户都用同一个推荐长度，导致有的用户漏掉相关商品、有的用户被塞入不相关商品。",
+      "method": "先用已有推荐模型给每个用户打分排序，再在验证集上搜索一个全局分数阈值，只保留分数高于阈值的商品作为推荐列表。阈值按Recall或MRR等效用指标对应的风险逐步下调，直到平均风险低于设定上限。测试时直接用该阈值截断，得到每个用户长度不同的推荐列表，并给出风险控制、近最优与稳定性的理论界。",
+      "application": "推测可用于电商精排后截断阶段，按Recall或MRR风险上限动态决定每个用户展示条数，也可替换效用函数以控制多样性或曝光公平。",
+      "caveat": "全部证据来自离线数据集实验，无线上A/B或真实点击/购买验证，且阈值是全局共享而非按用户或会话单独校准。"
+    },
+    "title_zh": "推荐系统中带保证的自适应K值",
+    "summary": "提出K-Adapt框架，将按用户自适应Top-K推荐重构为基于效用风险控制的预测集问题，用轻量贪心算法校准全局阈值λ，使Recall/MRR等效用风险以高概率控制在α以内。在MovieLens、Last.fm、AmazonOffice三个数据集和五种基座模型上，离线Recall/MRR优于AttnCut、MtCut、PerK等基线且运行时间显著更低，但未做线上A/B验证。",
+    "reason": "提供一种模型无关、可后置接入截断阶段的风险控制方法，离线优于PerK且快一个量级，但仅离线评估、阈值全局共享且依赖基座分数质量。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "离线对比实验显示K-Adapt在五个基座模型和三个数据集上Recall/MRR均优于Avg-K、AttnCut、MtCut、PerK，且平均运行时间比PerK低一个量级以上，但仅为离线评估。"
+    },
+    "tags": [
+      "自适应Top-K",
+      "风险控制",
+      "保形预测",
+      "列表截断",
+      "推荐系统"
+    ],
+    "institutions": [
+      "悉尼科技大学计算机科学学院",
+      "香港教育大学"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 13
   }
 }
