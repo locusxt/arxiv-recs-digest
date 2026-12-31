@@ -8619,6 +8619,213 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2027-01-01",
+      "candidates": 273,
+      "papers": [
+        {
+          "id": "2612.48404",
+          "title": "From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency",
+          "abstract": "Pretrained large language models (LLMs) offer new opportunities for industrial generative retrieval by generating semantic identifiers (SIDs) directly from user context. However, adapting them to production systems presents three challenges: acquiring domain knowledge and recommendation capabilities while preserving general-purpose abilities, effectively leveraging long textual user profiles under limited input budgets, and supporting high-throughput candidate generation. To address these challenges, we propose KAD, a unified LLM-based framework for industrial generative retrieval. First, WideTuning expands pretrained feed-forward networks with trainable channels to provide additional adaptation capacity. Combined with multi-task continued pretraining and retrieval supervised fine-tuning, it supports SID grounding, domain knowledge acquisition, and personalized retrieval while aiming to limit degradation of pretrained capabilities. Second, we compress long global user profiles into a small set of soft tokens and introduce InterGate, a lightweight interaction-driven gating mechanism that dynamically weights each soft token through intermediate-layer residual fusion. Third, GRBeam enables efficient wide-beam SID generation for hybrid-attention LLMs by exploiting stateless suffix replay to reduce decoding-state memory overhead. An online A/B test on Kuaishou shows that KAD increases revenue by 2.23% in e-commerce advertising scenarios. KAD is now deployed across these scenarios on the Kuaishou App, serving over 400 million users daily. Project page: https://github.com/Greek-Guardian/KADllm.",
+          "authors": [
+            "Zida Liang",
+            "Shuhang Chen",
+            "Wencai Ye",
+            "Chaoyi Wang",
+            "Wenbin Luo",
+            "Wenjin Wu",
+            "Peng Jiang"
+          ],
+          "published": "2026-12-30T13:07:31Z",
+          "url": "https://arxiv.org/abs/2612.48404v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.48404v1",
+          "explanation": {
+            "problem": "如何把通用大模型改造成能生成商品语义ID的工业级检索器，同时不丢通用能力、能用上长用户画像、还能高吞吐出候选。",
+            "method": "先用多任务继续预训练让模型把语义ID和商品文本对齐，期间只训练新增的前馈层通道、冻结原权重以减少干扰；再用真实交互微调预测下一个商品的语义ID。长用户画像离线编码成4个软token，解码时由当前隐状态动态加权后残差注入，不占输入长度。推理时共享用户上下文前缀，只重放很短的语义ID后缀来省显存。",
+            "application": "推测可借鉴：把长画像压缩成少量软token并按解码步动态门控，以及宽束搜索下共享前缀、重放短后缀的显存优化，可用于生成式重排或召回候选生成。",
+            "caveat": "线上A/B只验证整体系统收益，未单独验证各模块贡献，且部分对比缺少匹配训练预算与方差估计。"
+          },
+          "title_zh": "从预训练大模型到工业级生成式检索：适配、个性化与效率",
+          "summary": "提出KAD框架：用WideTuning扩展前馈层通道做多任务继续预训练以适配语义ID，用InterGate将长用户画像压缩为4个软token并按解码位置动态加权，用GRBeam以无状态后缀重放降低宽束搜索显存。离线实验显示各模块分别提升SID命中率与吞吐，快手电商广告线上A/B测试收入提升2.23%，但端到端收益未归因到单个模块。",
+          "reason": "对做生成式重排/检索的工程师有直接参考价值：画像软token动态门控与宽束显存优化均可迁移，但线上收益未做模块级归因。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 8,
+            "finding": "线上A/B测试（10%流量、约4000万用户）显示电商广告收入提升2.23%、订单支付率提升2.68%，但这是整体系统收益，未对WideTuning、InterGate、GRBeam做单独归因。"
+          },
+          "tags": [
+            "生成式检索",
+            "语义ID",
+            "用户画像压缩",
+            "宽束搜索",
+            "工业广告推荐"
+          ],
+          "institutions": [
+            "快手科技"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 16
+        },
+        {
+          "id": "2612.46318",
+          "title": "ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos",
+          "abstract": "A new commerce video needs an audience before it can collect feedback. We present ColdCast, a deployed system that predicts audiences from video transcripts, product details and any early interactions. A language model generates audience codes for a requested behaviour. We invert these predictions hourly so requests can retrieve videos without running the model. We replay the first prediction for 7,235 videos with no recorded feedback at entry. Under immediate indexing, the share of videos matching an audience that later clicked rose from 0.51% with a two-tower model to 0.78% with ColdCast. Across the full test set, the generator leads by 0.443 percentage points in click recall at equal storage. Matching list lengths by audience and hour reduces this lead to 0.210 points. In a replay of one million inputs with immediate indexing, losses on competing videos offset 71% of the gain at a limit of five videos per audience and 31% at a limit of 70. A separate 20-day two-sided experiment evaluated the full channel, including two vector routes. The seven-day share of videos with a sale rose 2.40%. Gross merchandise value per user rose 6.25% in initial distribution and fell 0.57% across recommended commerce videos. These relative changes lack confidence intervals and cannot isolate the generator's contribution.",
+          "authors": [
+            "Ling Li",
+            "Liu Chenxu",
+            "Chi Zhang",
+            "Yusi Zhang"
+          ],
+          "published": "2026-12-29T09:57:56Z",
+          "url": "https://arxiv.org/abs/2612.46318v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.46318v1",
+          "explanation": {
+            "problem": "新上线的电商视频还没有用户反馈，怎么提前判断它该推给哪类人群。",
+            "method": "先把用户行为向量量化成三段式受众码，固定一套受众词表；再用语言模型读视频文案、商品信息和早期互动，按点击或下单等行为分别生成受众码；每小时把视频按预测受众码写入倒排索引，线上请求只需查用户自己的受众码，不必实时跑模型。",
+            "application": "推测可用于新商品或新视频的冷启动分发：离线批量生成受众码建倒排，线上按用户受众码查表，并可与现有双塔召回并行做补充。",
+            "caveat": "线上实验混合了直接查表与两条向量召回路径，无法单独归因；离线回放依赖历史曝光，且等存储下优势大幅缩小。"
+          },
+          "title_zh": "ColdCast：为冷启动电商视频构建并运营生成式受众索引",
+          "summary": "用语言模型从视频文案、商品信息和早期互动生成用户语义标识（受众码），每小时离线倒排建索引，请求时直接查表；离线回放显示等存储下点击召回领先双塔模型，但线上双侧实验显示有销量的视频占比升2.40%、推荐电商视频人均GMV降0.57%。",
+          "reason": "冷启动视频找受众的生成式倒排思路可借鉴，但线上收益与人均GMV下降并存，且线上实验混合了三条召回路径。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 6,
+            "finding": "对7,235个入场无反馈视频的首次预测，立即建索引下ColdCast匹配到点击受众的比例为0.783%，双塔为0.507%，差+0.28pp（95%区间[0.11,0.44]），属离线回放而非线上实验。"
+          },
+          "tags": [
+            "冷启动推荐",
+            "生成式检索",
+            "受众定向",
+            "语义标识",
+            "电商视频"
+          ],
+          "institutions": [
+            "ByteDance"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 23
+        },
+        {
+          "id": "2612.44000",
+          "title": "Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation",
+          "abstract": "A generative recommender writes the semantic ID of the next item digit by digit with beam search. In production, items sell out, close or leave the catalog at any moment, and the list must not contain them. Deployed systems block the branches that hold no available item, but a surviving branch keeps the probability of its unavailable items, so the beam is spent on the wrong branches and good items are lost. We first show that a simple table repairs most of this loss without any training. It stores how often each item was purchased, and during the search the score of a branch is multiplied by the share of its best available item. With 90% of the items unavailable, the table raises the Recall@10 of six generative recommenders by 10-23% on average and brings TIGER to 98% of what a near-exhaustive search reaches. One table serves all users, however, and in existing codebooks the items of a group are wanted by different users, so the model still has to write every digit. We therefore propose BADGER, which builds a codebook for the table: items share a group only when the same users want them. A second head on the frozen encoder of the deployed model writes the first two digits of the new IDs, and the last digit is read from the table. Any filter is applied without retraining, and unfiltered traffic is still served by the original head. On three catalogs with more than 100k items and these six backbones, BADGER has a higher Recall@10 than blocking in all 90 settings (79 significant), by 8-21% on average without a filter and by 17-33% when 90% of the items are unavailable. It needs 21 decoder positions instead of 41 to 101, and it remains better in 86 settings when blocking gets a beam 2.5 times as wide. On a seventh backbone, whose two decoders lose almost nothing under blocking, the method does not help.",
+          "authors": [
+            "Jie Li",
+            "Dudu Luo",
+            "Jiayang Niu",
+            "Ke Deng",
+            "Yongli Ren"
+          ],
+          "published": "2026-12-27T22:34:10Z",
+          "url": "https://arxiv.org/abs/2612.44000v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.44000v1",
+          "explanation": {
+            "problem": "生成式推荐用束搜索逐位写出物品编号，但线上物品随时下架，现有屏蔽只删分支不修正分数，导致好物品被挤出候选。",
+            "method": "先统计每个物品的训练购买次数，作为与用户无关的占比表；搜索时把分支概率乘以该分支内最佳可用物品的占比，无需重训即可修正任意过滤。再按“同一批用户想要”把物品聚成新码本，使组内选择几乎不依赖用户，末位数字直接查表。最后在冻结的已部署编码器上加一个第二头，只写前两位数字，原头保持不变服务无过滤流量。",
+            "application": "电商推荐可借鉴：在生成式召回/重排的束搜索中接入实时库存占比表修正分支分数，并按用户偏好重建语义ID码本以省去末位解码；此为推测，需在自有目录上先测组内用户信息量。",
+            "caveat": "全部为离线Recall/NDCG实验，骨干为作者自实现，未做线上A/B，且系列类目录与EAGER骨干上方法失效。"
+          },
+          "title_zh": "仅靠屏蔽还不够：生成式推荐的实时物品过滤",
+          "summary": "论文指出生成式推荐在实时过滤下，屏蔽不可用分支仍保留其概率导致束搜索浪费，提出用购买占比表修正分支打分，并设计按用户偏好聚类的码本与冻结编码器上的第二头，使末位数字直接查表。在三个十万级目录、六个骨干上，Recall@10 在全部90个设置高于屏蔽（79显著），90%下架时平均提升17–33%，解码位置由41–101降至21；但EAGER骨干与系列类目录上无显著收益或变差。",
+          "reason": "对生成式重排/检索的实时过滤场景有直接可落地的查表修正与码本设计，且给出失败边界；但实验均为离线Recall，未验证线上A/B与精排价值。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "recommendation",
+          "evidence": {
+            "page": 6,
+            "finding": "表3显示在TIGER上90%下架时屏蔽Recall@10为7.00%，查表修正升至9.62%，BADGER达10.27%，接近近穷举上限9.79%；但EAGER骨干上BADGER在多个设置显著低于屏蔽。"
+          },
+          "tags": [
+            "生成式推荐",
+            "语义ID",
+            "束搜索过滤",
+            "码本设计",
+            "实时下架"
+          ],
+          "institutions": [
+            "Independent Researcher",
+            "University of Southern Queensland",
+            "RMIT University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 16
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 10,
+          "prompt_tokens": 216915,
+          "completion_tokens": 5402,
+          "total_tokens": 222317,
+          "prompt_cache_hit_tokens": 63232,
+          "prompt_cache_miss_tokens": 153683,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "343.11"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "343.11"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 216915,
+        "completion_tokens": 5402,
+        "total_tokens": 222317,
+        "prompt_cache_hit_tokens": 63232,
+        "prompt_cache_miss_tokens": 153683,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "343.11"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "343.11"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -8743,7 +8950,10 @@
     "2612.42157",
     "2612.42165",
     "2612.42339",
-    "2612.43339"
+    "2612.43339",
+    "2612.44000",
+    "2612.46318",
+    "2612.48404"
   ],
   "recommended_titles": [
     "amscaledtechnicalreport",
@@ -8758,11 +8968,13 @@
     "beyondtheclickpathcrossentryordersupervisionforconversionrateprediction",
     "bidirectionalacrossitemssequentialwithinidshierarchypreservingmaskeddiscretediffusionforgenerativerecommendation",
     "blitzrankwithdecisionmodelseffectivererankingatlowercost",
+    "blockingisnotenoughrealtimeitemfilteringforgenerativerecommendation",
     "bragbayesianretrievalaugmentedgeneration",
     "breakingthetiepersonalizedrerankingforrelevancesaturatededucationalusergeneratedcontentsearch",
     "cavecomparablevaluemixtureofexpertsforrankingheterogeneousconversions",
     "ccrankmixerviewcenteredtrainingofpertokenffnsforindustrialranking",
     "cemacrossentitymultimodalalignmentforlocallifenoteretrievalatamap",
+    "coldcastbuildingandoperatingagenerativeaudienceindexforcoldstartcommercevideos",
     "consensusanchoredexpansionfornoiseresilientreranking",
     "cotticontrastivetrainingandtimeawareinferenceforrobustindustrialrecommendationunderpromotionaldrift",
     "craftcorrectingcreditmisattributionthroughstructureguidedreallocationforfeatureselectioninrecommendersystems",
@@ -8786,6 +8998,7 @@
     "figenfinegrainedgenerationforinteractionenhancedprerankinginshortvideosearch",
     "fillintheblanksefficientclozebaseduserprofilingforpersonalizedrecommendation",
     "fromheadtotailllmaugmentedsequentialrecommendationandtradeoffoptimization",
+    "frompretrainedllmstoindustrialgenerativeretrievaladaptationpersonalizationandefficiency",
     "fromrelevancetoutilityrubricalignmentinyuanbaosearch",
     "fromrelevancetoutilityyuanbaosearchforllmagents",
     "fromsessionstoservingintegratingllmbasedembeddingsintoretrievalforproductioncontentrecommendation",
