@@ -7277,5 +7277,51 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 13
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.46318v1": {
+    "id": "2612.46318",
+    "title": "ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos",
+    "abstract": "A new commerce video needs an audience before it can collect feedback. We present ColdCast, a deployed system that predicts audiences from video transcripts, product details and any early interactions. A language model generates audience codes for a requested behaviour. We invert these predictions hourly so requests can retrieve videos without running the model. We replay the first prediction for 7,235 videos with no recorded feedback at entry. Under immediate indexing, the share of videos matching an audience that later clicked rose from 0.51% with a two-tower model to 0.78% with ColdCast. Across the full test set, the generator leads by 0.443 percentage points in click recall at equal storage. Matching list lengths by audience and hour reduces this lead to 0.210 points. In a replay of one million inputs with immediate indexing, losses on competing videos offset 71% of the gain at a limit of five videos per audience and 31% at a limit of 70. A separate 20-day two-sided experiment evaluated the full channel, including two vector routes. The seven-day share of videos with a sale rose 2.40%. Gross merchandise value per user rose 6.25% in initial distribution and fell 0.57% across recommended commerce videos. These relative changes lack confidence intervals and cannot isolate the generator's contribution.",
+    "authors": [
+      "Ling Li",
+      "Liu Chenxu",
+      "Chi Zhang",
+      "Yusi Zhang"
+    ],
+    "published": "2026-12-29T09:57:56Z",
+    "url": "https://arxiv.org/abs/2612.46318v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.46318v1",
+    "explanation": {
+      "problem": "新上线的电商视频还没有用户反馈，怎么提前判断它该推给哪类人群。",
+      "method": "先把用户行为向量量化成三段式受众码，固定一套受众词表；再用语言模型读视频文案、商品信息和早期互动，按点击或下单等行为分别生成受众码；每小时把视频按预测受众码写入倒排索引，线上请求只需查用户自己的受众码，不必实时跑模型。",
+      "application": "推测可用于新商品或新视频的冷启动分发：离线批量生成受众码建倒排，线上按用户受众码查表，并可与现有双塔召回并行做补充。",
+      "caveat": "线上实验混合了直接查表与两条向量召回路径，无法单独归因；离线回放依赖历史曝光，且等存储下优势大幅缩小。"
+    },
+    "title_zh": "ColdCast：为冷启动电商视频构建并运营生成式受众索引",
+    "summary": "用语言模型从视频文案、商品信息和早期互动生成用户语义标识（受众码），每小时离线倒排建索引，请求时直接查表；离线回放显示等存储下点击召回领先双塔模型，但线上双侧实验显示有销量的视频占比升2.40%、推荐电商视频人均GMV降0.57%。",
+    "reason": "冷启动视频找受众的生成式倒排思路可借鉴，但线上收益与人均GMV下降并存，且线上实验混合了三条召回路径。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 6,
+      "finding": "对7,235个入场无反馈视频的首次预测，立即建索引下ColdCast匹配到点击受众的比例为0.783%，双塔为0.507%，差+0.28pp（95%区间[0.11,0.44]），属离线回放而非线上实验。"
+    },
+    "tags": [
+      "冷启动推荐",
+      "生成式检索",
+      "受众定向",
+      "语义标识",
+      "电商视频"
+    ],
+    "institutions": [
+      "ByteDance"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 23
   }
 }
