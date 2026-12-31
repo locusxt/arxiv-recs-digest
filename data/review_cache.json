@@ -7082,5 +7082,57 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 16
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.48268v1": {
+    "id": "2612.48268",
+    "title": "Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation",
+    "abstract": "The dominant generative recommenders rely on serial decoding. They either emit discrete semantic identifiers (SIDs) autoregressively or recover them via multi-step denoising. Discrete diffusion improves generation consistency under bidirectional context. Yet inference remains sequential, requiring repeated backbone evaluations and incurring growing computational costs as the number of denoising steps or beam width increases. To address this, we propose SwiftDiff, a one-pass diffusion framework that shifts the modeling of cross-position dependence from serial denoising depth to parallel width. At its core, Joint User-Conditioned Mixture Prediction (JUMP) models the joint SID distribution through a user-conditioned mixture of parallel branches sharing a single backbone evaluation. FlashJUMP enables efficient full-catalog scoring through fused GPU operators, while History-Aware Tilting (HAT) further refines the distribution toward preferences learned from historical behavior. On six Amazon benchmarks, SwiftDiff achieves superior accuracy at orders-of-magnitude lower latency. Moreover, JUMP generalizes well as a plug-and-play decoder, accelerating three diffusion backbones by 23-140$\\times$ without accuracy loss.",
+    "authors": [
+      "Siran Chen",
+      "Songming Zhang",
+      "Yunqi Mi",
+      "Yuxiao Luo",
+      "Beibei Kong",
+      "Lei Cheng",
+      "Chengxiang Zhuo",
+      "Zang Li"
+    ],
+    "published": "2026-12-30T11:28:02Z",
+    "url": "https://arxiv.org/abs/2612.48268v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48268v1",
+    "explanation": {
+      "problem": "扩散式生成推荐要反复多轮去噪才能生成物品编码，推理慢且成本随步数和束宽增长。",
+      "method": "用户历史经一次双向Transformer前向得到共享目标表示；多个并行分支各自输出各编码位置的分布，再由用户条件门控加权混合，从而在一次前向中表达位置间依赖。历史感知倾斜用历史偏好对候选分数做指数修正，融合GPU算子把查表、求和与混合归约合并，直接对全目录精确打分取Top-k。",
+      "application": "推测可用于生成式重排或召回阶段：用并行混合头替代多步扩散解码，在候选集上做一次前向精确打分，并复用历史KV降低延迟。",
+      "caveat": "仅在六个Amazon公开数据集做离线留一法评估，无线上A/B、无真实流量与延迟分布验证。"
+    },
+    "title_zh": "用并行混合替代串行去噪的生成式推荐",
+    "summary": "提出SwiftDiff，用一次骨干前向的并行混合分支（JUMP）建模语义ID各位置的联合分布，配合历史感知倾斜（HAT）与融合GPU算子（FlashJUMP）实现全目录精确打分。在六个Amazon数据集上离线Recall/NDCG均优于自回归与扩散基线，单请求延迟降低23–140倍，但全部为离线留一法评估，无线上A/B。",
+    "reason": "一次前向并行混合解码可迁移到生成式重排/召回，但仅离线留一法验证，无线上A/B与真实流量证据。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 7,
+      "finding": "表3显示在Beauty上把JUMP作为即插即用解码器替换LLaDA-Rec/DiffuRec/DiffGRM的解码器后，Recall@10持平或提升，单请求延迟从20.02/121.61/17.60ms降至0.37/0.87/0.77ms，属离线单请求延迟测量而非线上A/B。"
+    },
+    "tags": [
+      "生成式推荐",
+      "扩散模型",
+      "语义ID",
+      "并行解码",
+      "推理加速"
+    ],
+    "institutions": [
+      "Tencent, China",
+      "Nanjing University, China",
+      "The Hong Kong Polytechnic University, Hong Kong"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 19
   }
 }
