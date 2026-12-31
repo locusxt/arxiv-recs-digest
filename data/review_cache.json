@@ -7179,5 +7179,57 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 28
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.48366v1": {
+    "id": "2612.48366",
+    "title": "CMR: Content-Anchored Selective Memory Retrieval for Long-Sequence Recommendation",
+    "abstract": "Long interaction histories are cheap to store and expensive to read. A user's record may hold thousands of entries, most of which bear on none of the next clicks, and every identifier in it is tied to the catalog that issued it. We study next-item prediction under a limited readout budget. The reader must read cheaply, keeping only B earlier entries in memory, and the rule it learns for reading them must carry over to a new catalog, where only the offline keys are rebuilt. No current recommender meets both demands, so gains from longer histories stay unattributable and retrieval does not survive a catalog change. We propose Content-Anchored Selective Memory Retrieval (CMR), a method for sequential recommendation that organizes the readout over a fixed budget as a controlled comparison and anchors the most selective readout on content keys that are frozen and built offline from interaction data. The controlled comparison makes the gain attributable to reading or to selection, the frozen keys make a catalog change cost only their rebuilding, and the content anchoring keeps the readout stable where learned identifier keys degenerate. On the Amazon Books and Yelp18 check-in datasets, CMR outperforms all baselines, and the code is available at https://github.com/wpb2007/CMR.",
+    "authors": [
+      "Pinbo Wang",
+      "Zhijie Lai",
+      "Yimei Zhang",
+      "Ruiji Xu",
+      "Linan Zhu",
+      "Zhi Liu",
+      "Guojiang Shen",
+      "Xiangjie Kong",
+      "Xiao Han"
+    ],
+    "published": "2026-12-30T12:35:27Z",
+    "url": "https://arxiv.org/abs/2612.48366v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48366v1",
+    "explanation": {
+      "problem": "用户历史动辄上千条，模型读不完也读不准，而且换一批商品后旧的检索键就失效了。",
+      "method": "把历史切成两段：最近若干条进注意力窗口，更早的若干条放进固定容量的记忆库。记忆库按与当前查询的相似度加权压成一个向量，权重来自离线算好并冻结的内容键，再经一个可学习门控与窗口打分相加。对照设置包括均匀读取同一记忆库和不读记忆库，从而把收益拆成“读旧历史”和“挑着读”两部分。",
+      "application": "推测可用于电商长行为序列的精排或召回：把近期行为进注意力、远期行为进固定容量记忆库，用离线内容向量做检索键，便于换类目或换商品池时只重建键。",
+      "caveat": "仅两个公开数据集上的离线全词表实验，无线上A/B，跨目录迁移未做真实新目录验证。"
+    },
+    "title_zh": "CMR：面向长序列推荐的内容锚定选择性记忆检索",
+    "summary": "CMR把长历史拆成近期窗口与固定容量的记忆库，用离线冻结的内容键做选择性检索，并以均匀读取和无记忆两个对照分离“读取”与“选择”的收益。在Amazon Books与Yelp18签到数据上全词表排序指标均优于八个基线，但仅离线实验、无线上A/B，且跨目录迁移只做了键重建的设定性论证。",
+    "reason": "用均匀读取与无记忆双对照拆解长历史收益，并给出冻结内容键的跨目录迁移思路，但仅离线全词表实验、无线上验证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "recommendation",
+    "evidence": {
+      "page": 4,
+      "finding": "表2显示Books上内容键读取HR@10为0.0331，高于均匀读取0.0166与无记忆0.0044，构成content>uniform>none的对照链，但仅为离线全词表评估。"
+    },
+    "tags": [
+      "长序列推荐",
+      "记忆检索",
+      "内容键",
+      "跨目录迁移",
+      "对照消融"
+    ],
+    "institutions": [
+      "浙江工业大学",
+      "浙江工业大学浙江省视觉信息智能处理重点实验室"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 5
   }
 }
