@@ -7134,5 +7134,50 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 19
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.42624v1": {
+    "id": "2612.42624",
+    "title": "From Treatment Effect Estimation to Actionable Policies: A Framework for Real-World Observational Data",
+    "abstract": "Treatment effect estimation from observational data presents fundamental challenges for real-world deployment, as the absence of ground-truth counterfactuals precludes standard supervised learning evaluation and translating model predictions into actionable policies requires systematic frameworks beyond model training. In this work, we propose a decision-oriented framework for evaluating candidate treatment-effect models on real-world observational data and determining whether their induced treatment policies satisfy pre-specified criteria for cautious policy translation. The proposed framework is composed of two phases: (i) quantitative evaluation, which enables policy-oriented model selection without ground-truth counterfactuals, and (ii) policy development, which translates the selected model's predictions into actionable recommendations through population-level effect estimation, subgroup identification and quantitative policy impact assessment. A large language model layer enforces rule governance via structured system prompts, constraining interpretation to pre-computed quantities and verdicts, with its fidelity audited automatically. The proposed framework is applied to two real-world use cases, from economic and healthcare policy as well as validated on semi-synthetic data, demonstrating how causal inference can support evidence-based decision making as well as assess the credibility of policy-oriented conclusions.",
+    "authors": [
+      "Niki Kiriakidou",
+      "Ioannis E. Livieris",
+      "Theodore Kotsilieris"
+    ],
+    "published": "2026-12-26T08:00:02Z",
+    "url": "https://arxiv.org/abs/2612.42624v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.42624v1",
+    "explanation": {
+      "problem": "在只有观察数据、看不到反事实结果时，如何判断哪个因果模型值得用、其给出的策略是否可信到可以落地。",
+      "method": "把数据切成训练、评估、策略三份。第一阶段先剔除策略退化或预测太差的模型，再用逆概率加权估计各模型所诱导策略的期望结果来排序，并用排序加权平均处理效应检查模型能否区分受益人群。第二阶段在独立数据上估计总体效应、高低受益亚组和相对现状的策略增益，用协变量平衡、双稳健交叉核对等门槛决定是否放行建议。大模型只按预设规则复述已算好的数值与结论。",
+      "application": "推测：可用于电商增益建模（如发券、补贴、推送）的离线模型选型与上线前证据门槛，把策略价值而非预测误差作为选择标准，并显式报告平衡性与估计器一致性。",
+      "caveat": "仅两个非电商真实用例加半合成验证，无线上A/B，因果假设不可检验且区间未传播模型选择不确定性。"
+    },
+    "title_zh": "从处理效应估计到可执行策略：面向真实世界观察数据的框架",
+    "summary": "提出两阶段因果推断框架：先用逆概率加权策略价值等指标在无真实反事实下筛选处理效应模型，再在独立数据上做总体效应、亚组与策略影响评估，并用受规则约束的大模型生成报告。在401(k)与右心导管两个真实用例及半合成数据上验证，能区分可谨慎转化与证据不足的情形，但结论依赖不可检验的因果假设。",
+    "reason": "为电商因果/增益建模提供无真实反事实下的模型选择与上线前证据门槛设计，但仅两个非电商用例且无线上A/B验证。",
+    "score": 65,
+    "rubric": {
+      "fit": 3,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "causal",
+    "evidence": {
+      "page": 19,
+      "finding": "半合成验证显示门槛在无真实增益时未误采纳策略，但在存在增益的75次重复中有33次未采纳（假阴性44%），且策略价值标志单独不可靠。"
+    },
+    "tags": [
+      "因果推断",
+      "处理效应估计",
+      "策略评估",
+      "增益建模",
+      "观察数据"
+    ],
+    "institutions": [
+      "University of Peloponnese"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 28
   }
 }
