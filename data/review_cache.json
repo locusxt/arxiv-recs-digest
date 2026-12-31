@@ -7033,5 +7033,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 16
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.44000v1": {
+    "id": "2612.44000",
+    "title": "Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation",
+    "abstract": "A generative recommender writes the semantic ID of the next item digit by digit with beam search. In production, items sell out, close or leave the catalog at any moment, and the list must not contain them. Deployed systems block the branches that hold no available item, but a surviving branch keeps the probability of its unavailable items, so the beam is spent on the wrong branches and good items are lost. We first show that a simple table repairs most of this loss without any training. It stores how often each item was purchased, and during the search the score of a branch is multiplied by the share of its best available item. With 90% of the items unavailable, the table raises the Recall@10 of six generative recommenders by 10-23% on average and brings TIGER to 98% of what a near-exhaustive search reaches. One table serves all users, however, and in existing codebooks the items of a group are wanted by different users, so the model still has to write every digit. We therefore propose BADGER, which builds a codebook for the table: items share a group only when the same users want them. A second head on the frozen encoder of the deployed model writes the first two digits of the new IDs, and the last digit is read from the table. Any filter is applied without retraining, and unfiltered traffic is still served by the original head. On three catalogs with more than 100k items and these six backbones, BADGER has a higher Recall@10 than blocking in all 90 settings (79 significant), by 8-21% on average without a filter and by 17-33% when 90% of the items are unavailable. It needs 21 decoder positions instead of 41 to 101, and it remains better in 86 settings when blocking gets a beam 2.5 times as wide. On a seventh backbone, whose two decoders lose almost nothing under blocking, the method does not help.",
+    "authors": [
+      "Jie Li",
+      "Dudu Luo",
+      "Jiayang Niu",
+      "Ke Deng",
+      "Yongli Ren"
+    ],
+    "published": "2026-12-27T22:34:10Z",
+    "url": "https://arxiv.org/abs/2612.44000v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.44000v1",
+    "explanation": {
+      "problem": "生成式推荐用束搜索逐位写出物品编号，但线上物品随时下架，现有屏蔽只删分支不修正分数，导致好物品被挤出候选。",
+      "method": "先统计每个物品的训练购买次数，作为与用户无关的占比表；搜索时把分支概率乘以该分支内最佳可用物品的占比，无需重训即可修正任意过滤。再按“同一批用户想要”把物品聚成新码本，使组内选择几乎不依赖用户，末位数字直接查表。最后在冻结的已部署编码器上加一个第二头，只写前两位数字，原头保持不变服务无过滤流量。",
+      "application": "电商推荐可借鉴：在生成式召回/重排的束搜索中接入实时库存占比表修正分支分数，并按用户偏好重建语义ID码本以省去末位解码；此为推测，需在自有目录上先测组内用户信息量。",
+      "caveat": "全部为离线Recall/NDCG实验，骨干为作者自实现，未做线上A/B，且系列类目录与EAGER骨干上方法失效。"
+    },
+    "title_zh": "仅靠屏蔽还不够：生成式推荐的实时物品过滤",
+    "summary": "论文指出生成式推荐在实时过滤下，屏蔽不可用分支仍保留其概率导致束搜索浪费，提出用购买占比表修正分支打分，并设计按用户偏好聚类的码本与冻结编码器上的第二头，使末位数字直接查表。在三个十万级目录、六个骨干上，Recall@10 在全部90个设置高于屏蔽（79显著），90%下架时平均提升17–33%，解码位置由41–101降至21；但EAGER骨干与系列类目录上无显著收益或变差。",
+    "reason": "对生成式重排/检索的实时过滤场景有直接可落地的查表修正与码本设计，且给出失败边界；但实验均为离线Recall，未验证线上A/B与精排价值。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "recommendation",
+    "evidence": {
+      "page": 6,
+      "finding": "表3显示在TIGER上90%下架时屏蔽Recall@10为7.00%，查表修正升至9.62%，BADGER达10.27%，接近近穷举上限9.79%；但EAGER骨干上BADGER在多个设置显著低于屏蔽。"
+    },
+    "tags": [
+      "生成式推荐",
+      "语义ID",
+      "束搜索过滤",
+      "码本设计",
+      "实时下架"
+    ],
+    "institutions": [
+      "Independent Researcher",
+      "University of Southern Queensland",
+      "RMIT University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 16
   }
 }
