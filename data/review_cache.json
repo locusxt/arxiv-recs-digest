@@ -6984,5 +6984,54 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 10
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.48404v1": {
+    "id": "2612.48404",
+    "title": "From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency",
+    "abstract": "Pretrained large language models (LLMs) offer new opportunities for industrial generative retrieval by generating semantic identifiers (SIDs) directly from user context. However, adapting them to production systems presents three challenges: acquiring domain knowledge and recommendation capabilities while preserving general-purpose abilities, effectively leveraging long textual user profiles under limited input budgets, and supporting high-throughput candidate generation. To address these challenges, we propose KAD, a unified LLM-based framework for industrial generative retrieval. First, WideTuning expands pretrained feed-forward networks with trainable channels to provide additional adaptation capacity. Combined with multi-task continued pretraining and retrieval supervised fine-tuning, it supports SID grounding, domain knowledge acquisition, and personalized retrieval while aiming to limit degradation of pretrained capabilities. Second, we compress long global user profiles into a small set of soft tokens and introduce InterGate, a lightweight interaction-driven gating mechanism that dynamically weights each soft token through intermediate-layer residual fusion. Third, GRBeam enables efficient wide-beam SID generation for hybrid-attention LLMs by exploiting stateless suffix replay to reduce decoding-state memory overhead. An online A/B test on Kuaishou shows that KAD increases revenue by 2.23% in e-commerce advertising scenarios. KAD is now deployed across these scenarios on the Kuaishou App, serving over 400 million users daily. Project page: https://github.com/Greek-Guardian/KADllm.",
+    "authors": [
+      "Zida Liang",
+      "Shuhang Chen",
+      "Wencai Ye",
+      "Chaoyi Wang",
+      "Wenbin Luo",
+      "Wenjin Wu",
+      "Peng Jiang"
+    ],
+    "published": "2026-12-30T13:07:31Z",
+    "url": "https://arxiv.org/abs/2612.48404v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48404v1",
+    "explanation": {
+      "problem": "如何把通用大模型改造成能生成商品语义ID的工业级检索器，同时不丢通用能力、能用上长用户画像、还能高吞吐出候选。",
+      "method": "先用多任务继续预训练让模型把语义ID和商品文本对齐，期间只训练新增的前馈层通道、冻结原权重以减少干扰；再用真实交互微调预测下一个商品的语义ID。长用户画像离线编码成4个软token，解码时由当前隐状态动态加权后残差注入，不占输入长度。推理时共享用户上下文前缀，只重放很短的语义ID后缀来省显存。",
+      "application": "推测可借鉴：把长画像压缩成少量软token并按解码步动态门控，以及宽束搜索下共享前缀、重放短后缀的显存优化，可用于生成式重排或召回候选生成。",
+      "caveat": "线上A/B只验证整体系统收益，未单独验证各模块贡献，且部分对比缺少匹配训练预算与方差估计。"
+    },
+    "title_zh": "从预训练大模型到工业级生成式检索：适配、个性化与效率",
+    "summary": "提出KAD框架：用WideTuning扩展前馈层通道做多任务继续预训练以适配语义ID，用InterGate将长用户画像压缩为4个软token并按解码位置动态加权，用GRBeam以无状态后缀重放降低宽束搜索显存。离线实验显示各模块分别提升SID命中率与吞吐，快手电商广告线上A/B测试收入提升2.23%，但端到端收益未归因到单个模块。",
+    "reason": "对做生成式重排/检索的工程师有直接参考价值：画像软token动态门控与宽束显存优化均可迁移，但线上收益未做模块级归因。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 8,
+      "finding": "线上A/B测试（10%流量、约4000万用户）显示电商广告收入提升2.23%、订单支付率提升2.68%，但这是整体系统收益，未对WideTuning、InterGate、GRBeam做单独归因。"
+    },
+    "tags": [
+      "生成式检索",
+      "语义ID",
+      "用户画像压缩",
+      "宽束搜索",
+      "工业广告推荐"
+    ],
+    "institutions": [
+      "快手科技"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 16
   }
 }
