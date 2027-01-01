@@ -7424,5 +7424,52 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 26
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.46070v1": {
+    "id": "2612.46070",
+    "title": "TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models",
+    "abstract": "Tabular foundation models (TFMs) enable in-context learning to rank, but their limited context windows hinder applications in large-scale search and recommendation. Per-query retrieval preserves local relevance but repeatedly encodes overlapping historical data, whereas a single shared context sacrifices query specificity. To address this trade-off, we propose TFM-Rank, which combines three components: (i) Adaptive Query Clustering to group historical queries with similar candidate features, (ii) Anchored Compression to construct compact, reusable contexts that preserve within-query relevance contrasts, and (iii) a Shared Ranking Adapter trained on pairwise preferences to refine the frozen TFM's predictions. We also introduce TFM-Rank Lite, a training-free variant that omits the adapter and substantially reduces offline preparation costs. Across eight search and recommendation benchmarks and seven context budgets, TFM-Rank ranks first among 28 configurations with a mean NDCG@10 of 0.7167, while TFM-Rank Lite reaches 0.7082 NDCG@10 at much higher efficiency, placing both variants on the accuracy-time Pareto frontier. With TabPFN-3.5, TFM-Rank and TFM-Rank Lite rank 160 queries 7.3x and 48.7x faster than per-query retrieval, respectively.",
+    "authors": [
+      "Maojun Sun",
+      "Yancheng Yuan",
+      "Binyan Jiang",
+      "Ruijian Han",
+      "Jian Huang"
+    ],
+    "published": "2026-12-29T06:59:07Z",
+    "url": "https://arxiv.org/abs/2612.46070v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.46070v1",
+    "explanation": {
+      "problem": "表格基础模型上下文窗口太小，历史排序数据放不下，逐查询检索又重复编码、太慢，需要在效果和速度间找平衡。",
+      "method": "先把历史查询按候选特征聚类，每个簇用锚点压缩挑出少量行组成紧凑上下文，保留最高和最低相关度样本以维持排序对比；新查询按最近簇中心路由到缓存上下文，冻结的表格基础模型直接打分；再用共享轻量适配器按NDCG加权的成对偏好修正分数，另有免训练的Lite版本。",
+      "application": "推测可用于精排或重排阶段，把历史曝光/点击样本压缩成可复用上下文，配合轻量适配器对齐排序目标，降低在线编码开销。",
+      "caveat": "证据全部来自离线基准的NDCG@10与运行时间，无线上A/B、无真实业务流量验证，且依赖特定表格基础模型与GPU环境。"
+    },
+    "title_zh": "TFM-Rank：基于表格基础模型的高效上下文学习排序",
+    "summary": "提出TFM-Rank，用查询聚类、锚点压缩构建可复用上下文，并用共享排序适配器微调冻结表格基础模型的打分；在8个搜索/推荐基准上平均NDCG@10达0.7167，优于逐查询检索且排序160条查询快7.3倍，但全部为离线基准评估，无线上A/B。",
+    "reason": "对精排工程师有直接价值：给出在上下文窗口受限时复用历史上下文并保留排序对比的可行方案，但仅有离线NDCG证据，无线上A/B与真实业务验证。",
+    "score": 73,
+    "rubric": {
+      "fit": 4,
+      "evidence": 3,
+      "action": 4
+    },
+    "primary_topic": "ranking",
+    "evidence": {
+      "page": 6,
+      "finding": "离线基准上TFM-Rank平均NDCG@10为0.7167，高于逐查询检索的0.6904，排序160条查询耗时18.85秒对138.26秒，但均为离线评估，无线上A/B。"
+    },
+    "tags": [
+      "上下文学习排序",
+      "表格基础模型",
+      "上下文压缩",
+      "排序适配器",
+      "NDCG"
+    ],
+    "institutions": [
+      "The Hong Kong Polytechnic University"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 18
   }
 }
