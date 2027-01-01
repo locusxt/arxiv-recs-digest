@@ -7373,5 +7373,56 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 23
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.49730v1": {
+    "id": "2612.49730",
+    "title": "SURF: Expressive Structural Adaptation for Billion-Scale Link Prediction with Graph Foundation Models",
+    "abstract": "In real-world recommendation systems, link prediction often takes the form of retrieval: identifying relevant items or entities from massive candidate populations. Graph Foundation Models (GFMs) can share predictive knowledge across relationships, tasks, and graph domains, but must capture diverse structural linking patterns while preserving efficient indexed retrieval. We identify three bottlenecks in retrieval-compatible GFMs: neighborhood sampling can discard predictive structural evidence, standard similarity readouts restrict its use, and shared structural mechanisms can suffer negative transfer across relationships. We introduce SURF, which augments a pretrained graph-transformer backbone (HGT by default) with precomputed full-neighborhood node signatures, lightweight relation-conditioned structural operators, and score fusion. Each domain-relationship task adapts and combines structural evidence without updating the shared backbone. By restricting relation-dependent computation to the query side, SURF preserves reusable candidate representations and indexed retrieval without online graph traversal or query-candidate-specific neural computation. We show that suitable signature channels and lightweight query-side operators can express neighborhood-overlap and finite random-walk heuristics. Across 16 datasets, SURF improves MRR over its HGT backbone on 14 under sampled large-candidate retrieval, including all six held-out domains after adaptation. On three real-world production tasks, SURF achieves 73.4-183.6% relative MRR gains across three backbones, each evaluated on over one billion query-candidate pairs. These results demonstrate that structural expressivity and large-scale indexed retrieval need not be competing objectives for GFMs.",
+    "authors": [
+      "João Pedro Rodrigues Mattos",
+      "Donald Loveland",
+      "Shubham Vij",
+      "Kyle Montemayor",
+      "Matthew Kolodner",
+      "Arlei Silva",
+      "Neil Shah",
+      "Yozen Liu"
+    ],
+    "published": "2026-12-31T04:03:22Z",
+    "url": "https://arxiv.org/abs/2612.49730v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.49730v1",
+    "explanation": {
+      "problem": "图基础模型做大规模候选检索时，要么只能算节点相似度、丢掉邻居重叠等结构证据，要么必须在线遍历图、无法用缓存向量索引。",
+      "method": "先用预训练图Transformer离线算出节点向量，并从完整观测图预计算一跳、两跳的哈希计数结构签名（原始与归一化两路）。再为每个领域-关系任务学一个极小的通道混合算子，决定查询与候选签名如何跨跳比较，并用校准后的分数融合权重把结构分与骨干分合并。所有关系相关变换都编译进查询向量，候选向量保持不变，因此仍是一次内积检索。",
+      "application": "推测：电商召回可把用户-商品共现、共同好友/共同购买等结构信号以离线签名形式接入现有向量索引，按关系（点击、购买、关注）分别学融合权重，避免在线图遍历。",
+      "caveat": "生产结果仅为采样负例的离线评估（每正例4092负例），无线上A/B；且结构签名增大索引、图更新需刷新签名。"
+    },
+    "title_zh": "SURF：面向十亿级链接预测的可表达结构适配图基础模型",
+    "summary": "SURF在冻结的图Transformer骨干（默认HGT）上，用离线预计算的全邻域结构签名、按关系学习的轻量结构算子与分数融合，把关系相关计算全部编译进查询向量，从而保留可索引的候选内积检索。在16个数据集上14个MRR提升，三个生产任务上三种骨干的MRR相对提升73.4–183.6%，但生产结果基于采样负例的离线评估，非线上A/B。",
+    "reason": "对做图召回/检索的工程师有直接价值：用极少量可训练参数把共同邻居等结构信号接入可索引内积检索，代价是签名存储与图更新成本。",
+    "score": 80,
+    "rubric": {
+      "fit": 4,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "retrieval",
+    "evidence": {
+      "page": 8,
+      "finding": "生产数据上三种骨干（GraphBFF/HGT/GraphGPS）在三个任务上MRR相对提升73.4–183.6%，但这是每正例4092固定负例的采样离线评估，非线上A/B。"
+    },
+    "tags": [
+      "图基础模型",
+      "链接预测",
+      "结构签名",
+      "内积检索",
+      "关系条件融合"
+    ],
+    "institutions": [
+      "Rice University",
+      "Snap Inc."
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 26
   }
 }
