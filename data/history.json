@@ -8826,6 +8826,217 @@
         ]
       },
       "usage_incomplete": false
+    },
+    {
+      "date": "2027-01-02",
+      "candidates": 291,
+      "papers": [
+        {
+          "id": "2612.49878",
+          "title": "Across the Beam, Along the Path: Learning to Survive Beam Search in Generative Recommendation",
+          "abstract": "Generative recommenders retrieve items by decoding their semantic identifiers with beam search. Cross-entropy training rewards the likelihood of the complete identifier. Yet beam search keeps at most $B$ prefixes alive at each step, so a single weak prefix can eliminate a target even when its overall likelihood is high. We introduce B-Alive, a training objective that promotes survival of the target path throughout decoding. At each depth, we compare the target prefix with the $B$-th best competitor across all retained parents. We show that the largest of these cumulative score gaps along the path determines whether the target survives. B-Alive turns this bottleneck gap into a smooth path loss. A lightweight proxy estimates the pruning boundary without an extra backbone pass and doubles as a draft model for faster decoding. We show that the loss yields a token-weighted cross-entropy gradient and bound the weight error from proxy scoring on a fixed frontier by $\\mathcal{O}(\\sqrtε)$, where $ε$ bounds the accumulated KL divergence. Across four benchmarks, two backbones, and three beam widths, B-Alive achieves the best Recall in all 24 settings, by up to 18.2%, while decoding 14%-32% faster. In a 7-day A/B test on the WeChat MiniApp Platform, B-Alive increased ad revenue by 2.7% in the generative retrieval branch.",
+          "authors": [
+            "Zishang Chen",
+            "Chunhao Tian",
+            "Caihua Yang",
+            "Shoujun Liu",
+            "Wei Wang",
+            "Haijie Gu",
+            "Qi Qi"
+          ],
+          "published": "2026-12-31T06:19:29Z",
+          "url": "https://arxiv.org/abs/2612.49878v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.49878v1",
+          "explanation": {
+            "problem": "训练时按整条物品编码的似然打分，但线上束搜索每步只保留B个前缀，早期前缀一旦被剪掉后面再准也救不回来。",
+            "method": "对每个样本，用轻量代理模型在线模拟束搜索前沿，找出目标前缀与第B名竞争者的累积分数差距，取路径上最大差距作为瓶颈；把该差距经平滑最大与Sigmoid松弛成路径损失，与交叉熵相加。梯度等价于按“是否接近边界、瓶颈在哪一层、哪些前缀token”给交叉熵token加权。代理同时充当投机解码草稿模型。",
+            "application": "推测：可用于任何用语义ID+束搜索的生成式召回/重排训练，按线上实际束宽训练并复用代理做解码加速；需先确认自身束宽与ID树结构。",
+            "caveat": "线上A/B仅覆盖微信小程序广告流量5%的生成式检索分支，未单独验证代理模块对线上收益的贡献，且离线实验均为公开数据集与从头训练的小规模骨干。"
+          },
+          "title_zh": "横跨束、沿路径：学习在生成式推荐中存活于束搜索",
+          "summary": "提出B-Alive训练目标，把目标路径与束搜索前沿第B名竞争者的累积分数差距（瓶颈差距）平滑成路径损失，并用轻量代理在线估计剪枝边界、兼作投机解码草稿模型。在4个数据集、2个骨干、3种束宽共24个设置中Recall全部最优（最高+18.2%），解码快14%–32%；微信小程序7天A/B中生成式检索分支广告收入+2.7%。",
+          "reason": "直接针对生成式推荐训练与束搜索解码不一致这一核心痛点，方法可落地且附带线上A/B证据，但线上收益仅来自生成式检索分支、未拆分代理模块贡献。",
+          "score": 88,
+          "rubric": {
+            "fit": 5,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "llm4rec",
+          "evidence": {
+            "page": 8,
+            "finding": "7天线上A/B（5%广告流量）显示生成式检索分支广告收入+2.7%、CTR+5.66%、GMV(Normal)+1.81%，但未拆分代理模块的独立贡献。"
+          },
+          "tags": [
+            "生成式推荐",
+            "束搜索",
+            "训练推理不一致",
+            "语义ID",
+            "投机解码"
+          ],
+          "institutions": [
+            "中国人民大学高瓴人工智能学院",
+            "腾讯公司"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 23
+        },
+        {
+          "id": "2612.49730",
+          "title": "SURF: Expressive Structural Adaptation for Billion-Scale Link Prediction with Graph Foundation Models",
+          "abstract": "In real-world recommendation systems, link prediction often takes the form of retrieval: identifying relevant items or entities from massive candidate populations. Graph Foundation Models (GFMs) can share predictive knowledge across relationships, tasks, and graph domains, but must capture diverse structural linking patterns while preserving efficient indexed retrieval. We identify three bottlenecks in retrieval-compatible GFMs: neighborhood sampling can discard predictive structural evidence, standard similarity readouts restrict its use, and shared structural mechanisms can suffer negative transfer across relationships. We introduce SURF, which augments a pretrained graph-transformer backbone (HGT by default) with precomputed full-neighborhood node signatures, lightweight relation-conditioned structural operators, and score fusion. Each domain-relationship task adapts and combines structural evidence without updating the shared backbone. By restricting relation-dependent computation to the query side, SURF preserves reusable candidate representations and indexed retrieval without online graph traversal or query-candidate-specific neural computation. We show that suitable signature channels and lightweight query-side operators can express neighborhood-overlap and finite random-walk heuristics. Across 16 datasets, SURF improves MRR over its HGT backbone on 14 under sampled large-candidate retrieval, including all six held-out domains after adaptation. On three real-world production tasks, SURF achieves 73.4-183.6% relative MRR gains across three backbones, each evaluated on over one billion query-candidate pairs. These results demonstrate that structural expressivity and large-scale indexed retrieval need not be competing objectives for GFMs.",
+          "authors": [
+            "João Pedro Rodrigues Mattos",
+            "Donald Loveland",
+            "Shubham Vij",
+            "Kyle Montemayor",
+            "Matthew Kolodner",
+            "Arlei Silva",
+            "Neil Shah",
+            "Yozen Liu"
+          ],
+          "published": "2026-12-31T04:03:22Z",
+          "url": "https://arxiv.org/abs/2612.49730v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.49730v1",
+          "explanation": {
+            "problem": "图基础模型做大规模候选检索时，要么只能算节点相似度、丢掉邻居重叠等结构证据，要么必须在线遍历图、无法用缓存向量索引。",
+            "method": "先用预训练图Transformer离线算出节点向量，并从完整观测图预计算一跳、两跳的哈希计数结构签名（原始与归一化两路）。再为每个领域-关系任务学一个极小的通道混合算子，决定查询与候选签名如何跨跳比较，并用校准后的分数融合权重把结构分与骨干分合并。所有关系相关变换都编译进查询向量，候选向量保持不变，因此仍是一次内积检索。",
+            "application": "推测：电商召回可把用户-商品共现、共同好友/共同购买等结构信号以离线签名形式接入现有向量索引，按关系（点击、购买、关注）分别学融合权重，避免在线图遍历。",
+            "caveat": "生产结果仅为采样负例的离线评估（每正例4092负例），无线上A/B；且结构签名增大索引、图更新需刷新签名。"
+          },
+          "title_zh": "SURF：面向十亿级链接预测的可表达结构适配图基础模型",
+          "summary": "SURF在冻结的图Transformer骨干（默认HGT）上，用离线预计算的全邻域结构签名、按关系学习的轻量结构算子与分数融合，把关系相关计算全部编译进查询向量，从而保留可索引的候选内积检索。在16个数据集上14个MRR提升，三个生产任务上三种骨干的MRR相对提升73.4–183.6%，但生产结果基于采样负例的离线评估，非线上A/B。",
+          "reason": "对做图召回/检索的工程师有直接价值：用极少量可训练参数把共同邻居等结构信号接入可索引内积检索，代价是签名存储与图更新成本。",
+          "score": 80,
+          "rubric": {
+            "fit": 4,
+            "evidence": 4,
+            "action": 4
+          },
+          "primary_topic": "retrieval",
+          "evidence": {
+            "page": 8,
+            "finding": "生产数据上三种骨干（GraphBFF/HGT/GraphGPS）在三个任务上MRR相对提升73.4–183.6%，但这是每正例4092固定负例的采样离线评估，非线上A/B。"
+          },
+          "tags": [
+            "图基础模型",
+            "链接预测",
+            "结构签名",
+            "内积检索",
+            "关系条件融合"
+          ],
+          "institutions": [
+            "Rice University",
+            "Snap Inc."
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 26
+        },
+        {
+          "id": "2612.46070",
+          "title": "TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models",
+          "abstract": "Tabular foundation models (TFMs) enable in-context learning to rank, but their limited context windows hinder applications in large-scale search and recommendation. Per-query retrieval preserves local relevance but repeatedly encodes overlapping historical data, whereas a single shared context sacrifices query specificity. To address this trade-off, we propose TFM-Rank, which combines three components: (i) Adaptive Query Clustering to group historical queries with similar candidate features, (ii) Anchored Compression to construct compact, reusable contexts that preserve within-query relevance contrasts, and (iii) a Shared Ranking Adapter trained on pairwise preferences to refine the frozen TFM's predictions. We also introduce TFM-Rank Lite, a training-free variant that omits the adapter and substantially reduces offline preparation costs. Across eight search and recommendation benchmarks and seven context budgets, TFM-Rank ranks first among 28 configurations with a mean NDCG@10 of 0.7167, while TFM-Rank Lite reaches 0.7082 NDCG@10 at much higher efficiency, placing both variants on the accuracy-time Pareto frontier. With TabPFN-3.5, TFM-Rank and TFM-Rank Lite rank 160 queries 7.3x and 48.7x faster than per-query retrieval, respectively.",
+          "authors": [
+            "Maojun Sun",
+            "Yancheng Yuan",
+            "Binyan Jiang",
+            "Ruijian Han",
+            "Jian Huang"
+          ],
+          "published": "2026-12-29T06:59:07Z",
+          "url": "https://arxiv.org/abs/2612.46070v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.46070v1",
+          "explanation": {
+            "problem": "表格基础模型上下文窗口太小，历史排序数据放不下，逐查询检索又重复编码、太慢，需要在效果和速度间找平衡。",
+            "method": "先把历史查询按候选特征聚类，每个簇用锚点压缩挑出少量行组成紧凑上下文，保留最高和最低相关度样本以维持排序对比；新查询按最近簇中心路由到缓存上下文，冻结的表格基础模型直接打分；再用共享轻量适配器按NDCG加权的成对偏好修正分数，另有免训练的Lite版本。",
+            "application": "推测可用于精排或重排阶段，把历史曝光/点击样本压缩成可复用上下文，配合轻量适配器对齐排序目标，降低在线编码开销。",
+            "caveat": "证据全部来自离线基准的NDCG@10与运行时间，无线上A/B、无真实业务流量验证，且依赖特定表格基础模型与GPU环境。"
+          },
+          "title_zh": "TFM-Rank：基于表格基础模型的高效上下文学习排序",
+          "summary": "提出TFM-Rank，用查询聚类、锚点压缩构建可复用上下文，并用共享排序适配器微调冻结表格基础模型的打分；在8个搜索/推荐基准上平均NDCG@10达0.7167，优于逐查询检索且排序160条查询快7.3倍，但全部为离线基准评估，无线上A/B。",
+          "reason": "对精排工程师有直接价值：给出在上下文窗口受限时复用历史上下文并保留排序对比的可行方案，但仅有离线NDCG证据，无线上A/B与真实业务验证。",
+          "score": 73,
+          "rubric": {
+            "fit": 4,
+            "evidence": 3,
+            "action": 4
+          },
+          "primary_topic": "ranking",
+          "evidence": {
+            "page": 6,
+            "finding": "离线基准上TFM-Rank平均NDCG@10为0.7167，高于逐查询检索的0.6904，排序160条查询耗时18.85秒对138.26秒，但均为离线评估，无线上A/B。"
+          },
+          "tags": [
+            "上下文学习排序",
+            "表格基础模型",
+            "上下文压缩",
+            "排序适配器",
+            "NDCG"
+          ],
+          "institutions": [
+            "The Hong Kong Polytechnic University"
+          ],
+          "source_type": "pdf_fulltext",
+          "pdf_pages": 18
+        }
+      ],
+      "usage_runs": [
+        {
+          "calls": 7,
+          "prompt_tokens": 150535,
+          "completion_tokens": 3760,
+          "total_tokens": 154295,
+          "prompt_cache_hit_tokens": 27776,
+          "prompt_cache_miss_tokens": 122759,
+          "missing_usage": 0,
+          "balance_before": [
+            {
+              "currency": "CNY",
+              "total_balance": "342.79"
+            }
+          ],
+          "balance_after": [
+            {
+              "currency": "CNY",
+              "total_balance": "342.79"
+            }
+          ],
+          "balance_change": [
+            {
+              "currency": "CNY",
+              "decrease": "0.00"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 150535,
+        "completion_tokens": 3760,
+        "total_tokens": 154295,
+        "prompt_cache_hit_tokens": 27776,
+        "prompt_cache_miss_tokens": 122759,
+        "missing_usage": 0,
+        "balance_before": [
+          {
+            "currency": "CNY",
+            "total_balance": "342.79"
+          }
+        ],
+        "balance_after": [
+          {
+            "currency": "CNY",
+            "total_balance": "342.79"
+          }
+        ],
+        "balance_change": [
+          {
+            "currency": "CNY",
+            "decrease": "0.00"
+          }
+        ]
+      },
+      "usage_incomplete": false
     }
   ],
   "recommended_ids": [
@@ -8952,10 +9163,14 @@
     "2612.42339",
     "2612.43339",
     "2612.44000",
+    "2612.46070",
     "2612.46318",
-    "2612.48404"
+    "2612.48404",
+    "2612.49730",
+    "2612.49878"
   ],
   "recommended_titles": [
+    "acrossthebeamalongthepathlearningtosurvivebeamsearchingenerativerecommendation",
     "amscaledtechnicalreport",
     "approximatereverseindexingforephemeralcontentretrieval",
     "bandrankintervalanchoredlistmleforthresholdtransferablepointwisereranking",
@@ -9067,6 +9282,8 @@
     "speculativedecodingforsemanticidbasedgenerativerecommendations",
     "stopsparsetaskorthogonalprojectionsforcontrolledsharinginmultitaskrecommendation",
     "structurediffusionquantizationlearningstablecoarsetofinesemanticidsforgenerativerecommendation",
+    "surfexpressivestructuraladaptationforbillionscalelinkpredictionwithgraphfoundationmodels",
+    "tfmrankefficientincontextlearningtorankwithtabularfoundationmodels",
     "thescalpeledittargetedweighteditingforllmrankersintencentyuanbaosearch",
     "toposidtopologicalpairwisealignmentforsemanticidingenerativerecommendation",
     "trustmattersunbiasedinterleavingforrankerselectionunderusertrustbias",
