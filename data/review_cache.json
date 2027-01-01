@@ -7323,5 +7323,55 @@
     ],
     "source_type": "pdf_fulltext",
     "pdf_pages": 23
+  },
+  "52613b5bcbddfb2e88fa3bf524a5bfbf1686a9b1417163ded27b744d7a82515d/2612.49878v1": {
+    "id": "2612.49878",
+    "title": "Across the Beam, Along the Path: Learning to Survive Beam Search in Generative Recommendation",
+    "abstract": "Generative recommenders retrieve items by decoding their semantic identifiers with beam search. Cross-entropy training rewards the likelihood of the complete identifier. Yet beam search keeps at most $B$ prefixes alive at each step, so a single weak prefix can eliminate a target even when its overall likelihood is high. We introduce B-Alive, a training objective that promotes survival of the target path throughout decoding. At each depth, we compare the target prefix with the $B$-th best competitor across all retained parents. We show that the largest of these cumulative score gaps along the path determines whether the target survives. B-Alive turns this bottleneck gap into a smooth path loss. A lightweight proxy estimates the pruning boundary without an extra backbone pass and doubles as a draft model for faster decoding. We show that the loss yields a token-weighted cross-entropy gradient and bound the weight error from proxy scoring on a fixed frontier by $\\mathcal{O}(\\sqrtε)$, where $ε$ bounds the accumulated KL divergence. Across four benchmarks, two backbones, and three beam widths, B-Alive achieves the best Recall in all 24 settings, by up to 18.2%, while decoding 14%-32% faster. In a 7-day A/B test on the WeChat MiniApp Platform, B-Alive increased ad revenue by 2.7% in the generative retrieval branch.",
+    "authors": [
+      "Zishang Chen",
+      "Chunhao Tian",
+      "Caihua Yang",
+      "Shoujun Liu",
+      "Wei Wang",
+      "Haijie Gu",
+      "Qi Qi"
+    ],
+    "published": "2026-12-31T06:19:29Z",
+    "url": "https://arxiv.org/abs/2612.49878v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.49878v1",
+    "explanation": {
+      "problem": "训练时按整条物品编码的似然打分，但线上束搜索每步只保留B个前缀，早期前缀一旦被剪掉后面再准也救不回来。",
+      "method": "对每个样本，用轻量代理模型在线模拟束搜索前沿，找出目标前缀与第B名竞争者的累积分数差距，取路径上最大差距作为瓶颈；把该差距经平滑最大与Sigmoid松弛成路径损失，与交叉熵相加。梯度等价于按“是否接近边界、瓶颈在哪一层、哪些前缀token”给交叉熵token加权。代理同时充当投机解码草稿模型。",
+      "application": "推测：可用于任何用语义ID+束搜索的生成式召回/重排训练，按线上实际束宽训练并复用代理做解码加速；需先确认自身束宽与ID树结构。",
+      "caveat": "线上A/B仅覆盖微信小程序广告流量5%的生成式检索分支，未单独验证代理模块对线上收益的贡献，且离线实验均为公开数据集与从头训练的小规模骨干。"
+    },
+    "title_zh": "横跨束、沿路径：学习在生成式推荐中存活于束搜索",
+    "summary": "提出B-Alive训练目标，把目标路径与束搜索前沿第B名竞争者的累积分数差距（瓶颈差距）平滑成路径损失，并用轻量代理在线估计剪枝边界、兼作投机解码草稿模型。在4个数据集、2个骨干、3种束宽共24个设置中Recall全部最优（最高+18.2%），解码快14%–32%；微信小程序7天A/B中生成式检索分支广告收入+2.7%。",
+    "reason": "直接针对生成式推荐训练与束搜索解码不一致这一核心痛点，方法可落地且附带线上A/B证据，但线上收益仅来自生成式检索分支、未拆分代理模块贡献。",
+    "score": 88,
+    "rubric": {
+      "fit": 5,
+      "evidence": 4,
+      "action": 4
+    },
+    "primary_topic": "llm4rec",
+    "evidence": {
+      "page": 8,
+      "finding": "7天线上A/B（5%广告流量）显示生成式检索分支广告收入+2.7%、CTR+5.66%、GMV(Normal)+1.81%，但未拆分代理模块的独立贡献。"
+    },
+    "tags": [
+      "生成式推荐",
+      "束搜索",
+      "训练推理不一致",
+      "语义ID",
+      "投机解码"
+    ],
+    "institutions": [
+      "中国人民大学高瓴人工智能学院",
+      "腾讯公司"
+    ],
+    "source_type": "pdf_fulltext",
+    "pdf_pages": 23
   }
 }
